@@ -28,7 +28,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold text-slate-700">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Multi-Cloud Resilience &amp; Assurance Platform
+            Unified Adaptive Cloud Resilience Framework (UACRF)
           </div>
 
           <h1 className="font-display mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl lg:leading-[1.06]">
@@ -38,8 +38,9 @@ export default function HomePage() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Discover hidden cross-cloud bottlenecks before outages hit, recover customer journeys
-            safely with automatic rollback, and generate tamper-proof audit compliance automatically.
+            UACRF goes beyond monitoring dashboards and static DR docs—continuously proving
+            cross-cloud failover independence, gating recovery behind automatic rollback, and
+            delivering audit-ready proof in one control plane.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -91,12 +92,12 @@ export default function HomePage() {
       {/* ASYMMETRIC BENTO FEATURE GRID */}
       <section className="light-grid px-6 py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
-              Platform Capabilities
+              What Makes UACRF Unique
             </p>
             <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-              Four guarantees built into one control plane.
+              Closed-loop operational resilience where monitoring, backups, and AI tools stop short.
             </h2>
           </div>
 
@@ -105,19 +106,19 @@ export default function HomePage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-xs lg:col-span-8">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 uppercase">
-                  <GitBranch className="h-4 w-4" /> 9-Domain Path Certification
+                  <GitBranch className="h-4 w-4" /> Unlike surface uptime checks
                 </span>
                 <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-                  Read-Only Discovery
+                  9-Domain Path Proof
                 </span>
               </div>
               <h3 className="font-display mt-3 text-2xl font-bold text-slate-950">
-                Catch shared encryption keys, IdPs, and DNS before an outage reveals them.
+                Catches hidden shared keys, identity, and DNS dependencies before failure strikes.
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                Multi-region architecture diagrams frequently overlook shared identity providers, KMS
-                keys, deployment pipelines, and AI vendors. UACRF tests all 9 failure domains before
-                issuing a readiness certificate.
+                Other tools ask &ldquo;Is Region B running?&rdquo; UACRF tests 9 full-stack fault
+                domains—proving backup paths don&apos;t silently share an identity provider, KMS key,
+                CI pipeline, or AI vendor with production.
               </p>
               <div className="mt-5 grid grid-cols-3 gap-2 text-xs font-medium text-slate-700 sm:grid-cols-5">
                 {["Region & Zone", "Kubernetes", "Identity (IdP)", "Encryption KMS", "AI Vendor"].map(
@@ -136,105 +137,154 @@ export default function HomePage() {
             {/* Bento Top Right */}
             <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#080e1a] p-7 text-white lg:col-span-4">
               <div>
-                <Lock className="h-5 w-5 text-emerald-400" />
+                <div className="flex items-center justify-between">
+                  <Lock className="h-5 w-5 text-emerald-400" />
+                  <span className="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">
+                    Fail-Closed Custody
+                  </span>
+                </div>
                 <h3 className="font-display mt-4 text-xl font-bold">
-                  Two-Person Recovery Custody
+                  Never runs blind when health signals lag
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                  Operators cannot self-approve high-risk failovers. Single-use tokens verify live
-                  blast radius right before execution.
+                  Dashboards stay green on stale caches. UACRF halts automation automatically when
+                  telemetry drops and requires independent two-person approval plus live blast-radius
+                  checks before recovery runs.
                 </p>
               </div>
               <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-emerald-300">
-                Stale telemetry automatically forces SAFE HOLD — zero blind automation.
+                Single-use tokens verify impact live — zero unverified runbook execution.
               </div>
             </div>
 
             {/* Bento Bottom 3 Cards */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
-              <RotateCcw className="h-5 w-5 text-emerald-600" />
+              <div className="flex items-center justify-between">
+                <RotateCcw className="h-5 w-5 text-emerald-600" />
+                <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                  Beyond &ldquo;200 OK&rdquo;
+                </span>
+              </div>
               <p className="font-display mt-3 text-3xl font-bold text-slate-950">&lt; 60s</p>
               <h3 className="mt-1 text-base font-bold text-slate-950">
-                Automatic Safe Rollback
+                8-Layer Customer Verification &amp; Undo
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Checks 8 live layers through synthetic checkout probes and reverts automatically if
-                customer journeys degrade.
+                Verifies infrastructure through real synthetic checkout probes after recovery—and
+                automatically restores prior state in under a minute if live journeys fail.
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
-              <Sparkles className="h-5 w-5 text-blue-600" />
+              <div className="flex items-center justify-between">
+                <Sparkles className="h-5 w-5 text-blue-600" />
+                <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                  Safe Adaptive Speed
+                </span>
+              </div>
               <p className="font-display mt-3 text-3xl font-bold text-slate-950">Sandboxed AI</p>
               <h3 className="mt-1 text-base font-bold text-slate-950">
-                Guardrailed AI Governance
+                AI That Accelerates Without Risking Policy
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Isolates external LLM advisors behind security firewalls while keeping blocking
-                critic findings transparent.
+                Predictive risk scoring and LLM advisors troubleshoot incidents fast behind privacy
+                firewalls—while strict policy gates keep final control.
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
-              <FileCheck2 className="h-5 w-5 text-emerald-600" />
+              <div className="flex items-center justify-between">
+                <FileCheck2 className="h-5 w-5 text-emerald-600" />
+                <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                  Zero Audit Hunts
+                </span>
+              </div>
               <p className="font-display mt-3 text-3xl font-bold text-slate-950">OSCAL 1.1.2</p>
               <h3 className="mt-1 text-base font-bold text-slate-950">
-                Watermarked Auditor Rooms
+                Tamper-Proof Auditor Rooms
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Replaces manual screenshot hunts with tamper-proof, digitally signed audit trails
-                mapped to DORA, SOC 2 &amp; ISO.
+                Turns live operations directly into digitally signed DORA, SOC 2, ISO &amp; FedRAMP
+                compliance dossiers—no manual screenshots required.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* BEFORE VS AFTER COMPARISON TABLE */}
+      {/* THREE-WAY COMPARISON — OBSERVABILITY vs BACKUPS vs UACRF */}
       <section className="border-y border-slate-200 bg-white px-6 py-20">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
-              Why UACRF Exists
+              Category Difference
             </p>
             <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-              Static dashboards observe outages. UACRF prevents bad recoveries.
+              Why existing tools still leave critical resilience blind spots.
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
               <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-                Legacy Monitoring &amp; Wikis
+                Monitoring &amp; APM Dashboards
               </p>
-              <ul className="mt-4 space-y-3 text-sm text-slate-600">
+              <h3 className="mt-1.5 text-base font-bold text-slate-900">
+                Alerts you after trouble starts
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-slate-600">
                 {[
-                  "Displays stale green status when monitoring collectors drop",
-                  "Hides shared KMS keys & identity providers across DR regions",
-                  "Relies on heroic manual runbooks during 3 AM incidents",
-                  "Forces weeks of manual screenshots before SOC 2 / DORA audits",
+                  "Observes metrics & logs rather than proving DR independence",
+                  "Can show misleading stale green status when agents lag",
+                  "Leaves failover execution and rollback to manual scripts",
+                  "Offers no ready-to-submit auditor compliance dossiers",
                 ].map((line) => (
-                  <li key={line} className="flex items-start gap-2.5">
-                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+                  <li key={line} className="flex items-start gap-2">
+                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
                     <span>{line}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-7">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                Static DR Docs &amp; Backups
+              </p>
+              <h3 className="mt-1.5 text-base font-bold text-slate-900">
+                Outdated the week after launch
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-slate-600">
+                {[
+                  "Manual wikis drift out of sync with live cloud changes",
+                  "Overlooks shared encryption keys, DNS & third-party vendors",
+                  "Treats cloud API '200 OK' as proof customer traffic works",
+                  "Forces frantic manual screenshot prep ahead of audits",
+                ].map((line) => (
+                  <li key={line} className="flex items-start gap-2">
+                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 p-6 shadow-sm">
               <p className="text-xs font-bold tracking-wider text-emerald-700 uppercase">
                 With UACRF Control Plane
               </p>
-              <ul className="mt-4 space-y-3 text-sm text-slate-800">
+              <h3 className="mt-1.5 text-base font-bold text-slate-950">
+                Continuous proof, safe recovery &amp; audit clarity
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-slate-800">
                 {[
-                  "Fails safely to HOLD whenever live telemetry signals are missing",
-                  "Continuously proves 9-domain independence before certifying DR",
-                  "Executes dual-approved recovery with 8-layer probe auto-rollback",
-                  "Generates write-once Auditor Rooms & OSCAL reports in real time",
+                  "Continuously proves 9-domain failover isolation before outages",
+                  "Fails safe on missing signals and requires two-person approval",
+                  "Verifies 8 full-stack layers and auto-reverts if probes fail",
+                  "Publishes tamper-proof Auditor Rooms & OSCAL exports live",
                 ].map((line) => (
-                  <li key={line} className="flex items-start gap-2.5 font-medium">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <li key={line} className="flex items-start gap-2 font-medium">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
                     <span>{line}</span>
                   </li>
                 ))}
