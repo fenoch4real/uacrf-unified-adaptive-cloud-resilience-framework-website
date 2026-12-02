@@ -17,7 +17,13 @@ export default function HomePage() {
     <div>
       {/* HERO SECTION — Deep Obsidian Executive Canvas */}
       <section className="grid-backdrop relative overflow-hidden border-b border-slate-800/80 bg-[#06090f] px-6 pt-20 pb-24">
-        <div className="mx-auto max-w-7xl">
+        <img
+          src="/images/hero-artwork.jpg"
+          alt="UACRF multi-cloud deterministic resilience topology"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-40"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06090f] via-[#06090f]/85 to-[#06090f]/35" />
+        <div className="relative mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1 text-xs font-medium text-slate-300">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Multi-Cloud Operational Resilience · Patents P1–P7 · Peer-Reviewed NJBEI 2026
@@ -60,7 +66,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-2xl border border-slate-800 bg-[#0b111c] p-5">
+            <div className="lg:col-span-4 rounded-2xl border border-slate-800/90 bg-[#0b111c]/88 p-5 backdrop-blur-md">
               <p className="text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
                 Architectural Boundary
               </p>
@@ -118,6 +124,22 @@ export default function HomePage() {
           </div>
 
           <InteractiveControlLoop />
+
+          <figure className="mt-8 overflow-hidden rounded-2xl border border-slate-800 bg-[#0b111c] p-5">
+            <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold tracking-wider text-slate-300 uppercase">
+                Reference Topology · S01–S14 Polyglot Control Plane
+              </span>
+              <Link href="/platform" className="font-medium text-blue-400 hover:text-blue-300">
+                Inspect P6 Validation DAG &amp; Storage Matrix &rarr;
+              </Link>
+            </figcaption>
+            <img
+              src="/images/platform-architecture.svg"
+              alt="UACRF 14-microservice polyglot control plane architecture"
+              className="h-auto w-full rounded-xl border border-slate-800/80"
+            />
+          </figure>
         </div>
       </section>
 
@@ -151,6 +173,18 @@ export default function HomePage() {
                   Request Auditor Dossier Sample
                 </Link>
               </div>
+
+              <figure className="mt-8 overflow-hidden rounded-2xl border border-[#e2dfd5] bg-white shadow-xs">
+                <img
+                  src="/images/trust-sculpture.jpg"
+                  alt="Cryptographic custody sculpture representing immutable UACRF assurance"
+                  className="aspect-video w-full object-cover"
+                />
+                <figcaption className="flex items-center justify-between border-t border-[#e2dfd5] bg-[#faf9f5] px-4 py-2 text-[11px] font-medium text-slate-600">
+                  <span>Zero-Trust Execution Custody</span>
+                  <span className="font-mono-code text-emerald-700">RFC 8785 · WORM</span>
+                </figcaption>
+              </figure>
             </div>
 
             <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">

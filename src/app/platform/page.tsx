@@ -24,6 +24,45 @@ export default function PlatformPage() {
           <InteractiveControlLoop />
         </div>
 
+        {/* Visual Architecture & Validation DAG Blueprints */}
+        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+          <figure className="rounded-2xl border border-slate-800 bg-[#0b111c] p-5">
+            <figcaption className="mb-4 flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-semibold tracking-widest text-emerald-400 uppercase">
+                  Polyglot Control Plane Blueprint
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-white">
+                  14 Deterministic Microservices + Toggle-Gated Ray/Keras Sidecar
+                </p>
+              </div>
+            </figcaption>
+            <img
+              src="/images/platform-architecture.svg"
+              alt="UACRF 14-microservice polyglot control plane architecture diagram"
+              className="h-auto w-full rounded-xl border border-slate-800/80"
+            />
+          </figure>
+
+          <figure className="rounded-2xl border border-slate-800 bg-[#0b111c] p-5">
+            <figcaption className="mb-4 flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-semibold tracking-widest text-blue-400 uppercase">
+                  Patent P6 Post-Action Verification
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-white">
+                  8-Layer Journey Validation DAG &amp; Automatic Compensation Undo
+                </p>
+              </div>
+            </figcaption>
+            <img
+              src="/images/p6-validation-dag.svg"
+              alt="Patent P6 8-layer post-action validation DAG and automatic compensation flow"
+              className="h-auto w-full rounded-xl border border-slate-800/80"
+            />
+          </figure>
+        </div>
+
         {/* Polyglot Storage Matrix */}
         <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {[
@@ -71,7 +110,7 @@ export default function PlatformPage() {
               Want a guided walkthrough against your cloud estate?
             </h3>
             <p className="mt-1 text-sm text-slate-400">
-              Share your target clouds (`AWS`, `GCP`, `Azure`, `OCI`, `Kubernetes`) and critical
+              Share your target clouds (AWS, GCP, Azure, OCI, Kubernetes) and critical
               journeys to receive a tailored rollout blueprint.
             </p>
           </div>
