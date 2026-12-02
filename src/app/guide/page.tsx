@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react";
+import { ChaosSandboxSimulator } from "@/components/ChaosSandboxSimulator";
 import { GuideCopyCode } from "@/components/GuideCopyCode";
 import { GuideLandscapeGallery } from "@/components/GuideLandscapeGallery";
 
@@ -268,16 +269,16 @@ export default function GuidePage() {
                 then verify builds cleanly.
               </p>
               <GuideCopyCode
-                label="Step 1 · Boot Backing Infrastructure"
+                label="Step 1 · Boot Backing Infrastructure Only"
                 code={`docker compose up -d postgres neo4j neo4j-init redpanda \\\n  minio minio-init keycloak opa temporal otel-collector`}
               />
               <GuideCopyCode
-                label="Step 2 · Run Full Maven + Testcontainers Suite"
-                code={`docker run --rm \\\n  --add-host=host.docker.internal:host-gateway \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v "$HOME/.m2:/root/.m2" -v "$(pwd):/workspace" -w /workspace \\\n  -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal \\\n  maven:3.9-eclipse-temurin-25 mvn -B verify`}
+                label="Step 2 · Boot Live UACRF Stack (Gateway :8080, Portal :8081, Workbench :8490)"
+                code={`docker compose --profile uacrf up -d --build edge-gateway experience-ui chaos-workbench catalog-service\n# Or boot all 14 UACRF microservices + workbench:\ndocker compose --profile uacrf up -d --build`}
               />
               <GuideCopyCode
-                label="Step 3 · Optional Keycloak OIDC + Strict OPA Env Flags"
-                code={`export UACRF_OPA_ENABLED=true\nexport UACRF_OPA_STRICT_FAIL_CLOSED=true\nexport UACRF_EDGE_SECURITY_JWT_ENABLED=true\nexport UACRF_UX_OIDC_ENABLED=true`}
+                label="Step 3 · Run Full Maven + Testcontainers Suite"
+                code={`docker run --rm \\\n  --add-host=host.docker.internal:host-gateway \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v "$HOME/.m2:/root/.m2" -v "$(pwd):/workspace" -w /workspace \\\n  -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal \\\n  maven:3.9-eclipse-temurin-25 mvn -B verify`}
               />
             </div>
 
@@ -333,7 +334,17 @@ export default function GuidePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <ChaosSandboxSimulator />
+
+          <p className="mt-8 text-xs font-medium text-slate-500">
+            Prefer running the real FastAPI &amp; Chaos Toolkit harness locally? Launch the standalone interactive workbench on{" "}
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800">
+              http://127.0.0.1:8490
+            </code>{" "}
+            or execute all 10 verification experiments via the commands below:
+          </p>
+
+          <div className="mt-4 grid gap-6 lg:grid-cols-2">
             <div className="space-y-4 rounded-3xl border border-slate-200 bg-slate-50/50 p-7">
               <div className="flex items-center gap-2">
                 <Terminal className="h-5 w-5 text-emerald-600" />
@@ -342,8 +353,8 @@ export default function GuidePage() {
                 </h3>
               </div>
               <GuideCopyCode
-                label="Setup Isolated Python Venv & Run Full Suite (from Repo Root)"
-                code={`python3 -m venv infra/chaos/.venv\ninfra/chaos/.venv/bin/pip install -r infra/chaos/requirements.txt\n(cd infra/chaos && .venv/bin/pytest -v)\ninfra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study all`}
+                label="Setup Isolated Python Venv, Run Suite & Launch Live Workbench"
+                code={`python3 -m venv infra/chaos/.venv\ninfra/chaos/.venv/bin/pip install -r infra/chaos/requirements.txt\n(cd infra/chaos && .venv/bin/pytest -v)\ninfra/chaos/.venv/bin/uvicorn uacrf_chaos.target_server:app --host 127.0.0.1 --port 8490 --app-dir infra/chaos`}
               />
             </div>
 
