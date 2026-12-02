@@ -97,7 +97,7 @@ export function TrustReceiptPreview() {
           <div className="rounded-xl border border-slate-800 bg-slate-950 p-5 text-slate-200">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400">
-                <Lock className="h-3.5 w-3.5" /> Immutable WORM Compliance Receipt
+                <Lock className="h-3.5 w-3.5" /> Tamper-Proof Signed Compliance Receipt
               </span>
               <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-300">
                 Signature Verified · Zero Tampering

@@ -6,7 +6,7 @@ import { AlertTriangle, CheckCircle2, Cloud, KeyRound, Lock, ShieldCheck } from 
 const VIEWS = [
   { id: "graph", label: "Topology & Path Proof" },
   { id: "approvals", label: "Two-Person Custody" },
-  { id: "audit", label: "WORM Audit Receipts" },
+  { id: "audit", label: "Verified Audit Receipts" },
 ] as const;
 
 type ViewId = (typeof VIEWS)[number]["id"];
@@ -164,7 +164,7 @@ export function CenteredCommandStage() {
                   <span className="inline-flex items-center gap-1.5 text-emerald-400">
                     <Lock className="h-3.5 w-3.5" /> Audit Integrity
                   </span>
-                  <p className="mt-1 font-semibold text-white">Signed · WORM Locked</p>
+                  <p className="mt-1 font-semibold text-white">Signed · Tamper-Proof</p>
                 </div>
               </div>
             </div>
@@ -211,7 +211,7 @@ export function CenteredCommandStage() {
                 {[
                   { title: "DORA ICT Readiness", stat: "98.6% Covered" },
                   { title: "SOC 2 Type II Controls", stat: "Verified Continuously" },
-                  { title: "Tamper Replay Check", stat: "100% Match (WORM)" },
+                  { title: "Integrity Check", stat: "100% Tamper-Free" },
                 ].map((card) => (
                   <div
                     key={card.title}

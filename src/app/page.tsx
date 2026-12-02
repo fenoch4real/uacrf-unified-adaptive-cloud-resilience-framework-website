@@ -182,8 +182,8 @@ export default function HomePage() {
                 Watermarked Auditor Rooms
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Replaces manual screenshot hunts with write-once cryptographic audit trails mapped to
-                DORA, SOC 2 &amp; ISO.
+                Replaces manual screenshot hunts with tamper-proof, digitally signed audit trails
+                mapped to DORA, SOC 2 &amp; ISO.
               </p>
             </div>
           </div>

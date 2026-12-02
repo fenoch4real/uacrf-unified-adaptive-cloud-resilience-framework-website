@@ -18,7 +18,7 @@ export default function TrustCenterPage() {
               </h1>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
                 Designed for regulated financial institutions, healthcare systems, and external
-                auditors who require cryptographic evidence instead of manual screenshots.
+                auditors who require verifiable, tamper-proof evidence instead of manual screenshots.
               </p>
             </div>
 
@@ -29,8 +29,8 @@ export default function TrustCenterPage() {
                 className="aspect-video w-full object-cover"
               />
               <figcaption className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-2.5 text-[11px] font-medium text-slate-600">
-                <span>Cryptographic Evidence Custody</span>
-                <span className="font-semibold text-emerald-700">Write-Once WORM Lock</span>
+                <span>Tamper-Proof Evidence Vault</span>
+                <span className="font-semibold text-emerald-700">Digitally Signed &amp; Locked</span>
               </figcaption>
             </figure>
           </div>
