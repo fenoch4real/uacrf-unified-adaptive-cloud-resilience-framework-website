@@ -11,6 +11,9 @@ import {
   XCircle,
 } from "lucide-react";
 import { CenteredCommandStage } from "@/components/CenteredCommandStage";
+import { ExecutiveFaq } from "@/components/ExecutiveFaq";
+import { OutageStoryWalkthrough } from "@/components/OutageStoryWalkthrough";
+import { ReadinessDiagnostic } from "@/components/ReadinessDiagnostic";
 
 export default function HomePage() {
   return (
@@ -51,12 +54,12 @@ export default function HomePage() {
               Request Demo &amp; Rollout
               <ArrowRight className="h-4 w-4 text-emerald-400" />
             </Link>
-            <Link
-              href="/platform"
+            <a
+              href="#readiness-check"
               className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300"
             >
-              Explore Platform Architecture
-            </Link>
+              Run 60-Second Readiness Check
+            </a>
           </div>
 
           <div className="mt-12">
@@ -212,8 +215,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* THREE-WAY COMPARISON — OBSERVABILITY vs BACKUPS vs UACRF */}
-      <section className="border-y border-slate-200 bg-white px-6 py-20">
+      {/* REAL-WORLD INCIDENT WALKTHROUGH */}
+      <section className="border-t border-slate-200 bg-white px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <OutageStoryWalkthrough />
+        </div>
+      </section>
+
+      {/* THREE-WAY CATEGORY COMPARISON */}
+      <section className="border-y border-slate-200 bg-slate-50/70 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
@@ -225,7 +235,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
               <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">
                 Monitoring &amp; APM Dashboards
               </p>
@@ -247,7 +257,7 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
               <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">
                 Static DR Docs &amp; Backups
               </p>
@@ -294,8 +304,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* INTERACTIVE READINESS DIAGNOSTIC */}
+      <section className="light-grid px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <ReadinessDiagnostic />
+        </div>
+      </section>
+
+      {/* BUYER & SECURITY FAQ */}
+      <section className="border-t border-slate-200 bg-white px-6 py-20">
+        <ExecutiveFaq />
+      </section>
+
       {/* BOTTOM CLEAN CTA */}
-      <section className="px-6 py-20">
+      <section className="bg-white px-6 pb-20">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 rounded-3xl bg-[#080e1a] p-8 text-white shadow-xl md:flex-row md:items-center md:p-12">
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-400 uppercase">

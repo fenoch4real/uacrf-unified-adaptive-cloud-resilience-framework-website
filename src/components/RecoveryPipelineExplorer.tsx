@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { AlertTriangle, CheckCircle2, RotateCcw, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertTriangle, CheckCircle2, Radio, RotateCcw, ShieldCheck } from "lucide-react";
 
 const STAGES = [
   { id: 1, name: "Infrastructure", detail: "Multi-region compute, routing & VPC reachability" },
@@ -16,14 +16,34 @@ const STAGES = [
 
 export function RecoveryPipelineExplorer() {
   const [failedLayer, setFailedLayer] = useState<number | null>(null);
+  const [telemetryMode, setTelemetryMode] = useState<"LIVE" | "SANDBOX">("SANDBOX");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/live-status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { mode?: "LIVE" | "SANDBOX" } | null) => {
+        if (active && data?.mode) setTelemetryMode(data.mode);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-blue-600 uppercase">
-            Post-Recovery Safety Simulator
-          </span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-blue-600 uppercase">
+              Post-Recovery Safety Simulator
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+              <Radio className="h-3 w-3 text-emerald-600" />
+              {telemetryMode === "LIVE" ? "Live Telemetry Mode" : "Interactive Preview · Sample Data"}
+            </span>
+          </div>
           <h3 className="font-display mt-1 text-2xl font-bold text-slate-950">
             8-Layer Verification &amp; Instant Rollback Protection
           </h3>

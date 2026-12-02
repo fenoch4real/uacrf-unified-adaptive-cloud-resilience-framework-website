@@ -65,7 +65,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/ops" className="transition hover:text-emerald-700">
-                Operator Command Desk
+                Operator Sign-In (/ops)
               </Link>
             </li>
           </ul>

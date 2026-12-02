@@ -44,6 +44,8 @@ const FRAMEWORKS = [
 export function RequestIntakeForm() {
   const searchParams = useSearchParams();
   const initialType = (searchParams.get("type") as RequestType | null) || "IMPLEMENTATION";
+  const initialJourney = searchParams.get("journey") || "";
+  const initialGaps = searchParams.get("gaps") || "";
 
   const [requestType, setRequestType] = useState<RequestType>(
     REQUEST_TYPES.some((t) => t.key === initialType) ? initialType : "IMPLEMENTATION",
@@ -54,8 +56,10 @@ export function RequestIntakeForm() {
   const [contactRole, setContactRole] = useState("VP Platform / SRE");
   const [cloudProviders, setCloudProviders] = useState<string[]>(["AWS", "Kubernetes"]);
   const [complianceTargets, setComplianceTargets] = useState<string[]>(["SOC 2 Type II"]);
-  const [criticalJourney, setCriticalJourney] = useState("");
-  const [fundedProblem, setFundedProblem] = useState("");
+  const [criticalJourney, setCriticalJourney] = useState(initialJourney);
+  const [fundedProblem, setFundedProblem] = useState(
+    initialGaps ? `Priority gaps identified via Readiness Check: ${initialGaps}` : "",
+  );
   const [targetTimeline, setTargetTimeline] = useState("30–60 days");
   const [currentTools, setCurrentTools] = useState("");
   const [securityBlockers, setSecurityBlockers] = useState("");
