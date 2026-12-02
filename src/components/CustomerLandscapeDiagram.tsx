@@ -98,7 +98,7 @@ export function CustomerLandscapeDiagram() {
 
       <div className="p-6 md:p-8">
         {/* Visual Flow Pipeline Cards */}
-        <div className="grid gap-3 lg:grid-cols-11 lg:items-stretch">
+        <div className="grid gap-3 lg:grid-cols-12 lg:items-stretch">
           {/* Step 1: Customer Estate */}
           <button
             type="button"
