@@ -7,6 +7,7 @@ type TabId = "PATH" | "RECEIPT" | "OSCAL";
 
 export function TrustReceiptPreview() {
   const [tab, setTab] = useState<TabId>("PATH");
+  const [verifiedPulse, setVerifiedPulse] = useState(false);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -24,7 +25,7 @@ export function TrustReceiptPreview() {
           {[
             { id: "PATH" as TabId, label: "9-Domain Path Proof" },
             { id: "RECEIPT" as TabId, label: "Sealed Receipt" },
-            { id: "OSCAL" as TabId, label: "Regulatory Export" },
+            { id: "OSCAL" as TabId, label: "OSCAL 1.1.2 Export" },
           ].map((item) => (
             <button
               key={item.id}
@@ -81,13 +82,13 @@ export function TrustReceiptPreview() {
                   Checkout &amp; Card Settlement · Production Certificate
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  Auditors verify at a glance that disaster recovery tests actually isolate KMS
-                  encryption keys, identity providers, DNS routing, and cloud failure zones.
+                  Auditors verify directly that disaster recovery paths genuinely isolate KMS
+                  encryption keys, identity providers, DNS routing, and cloud zones.
                 </p>
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-emerald-200 pt-3 text-xs font-semibold text-emerald-900">
                 <span>Signed Two-Person Sign-Off</span>
-                <span>Valid for DORA / SOC 2</span>
+                <span>EU DORA &amp; SOC 2 Mapped</span>
               </div>
             </div>
           </div>
@@ -99,9 +100,15 @@ export function TrustReceiptPreview() {
               <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400">
                 <Lock className="h-3.5 w-3.5" /> Tamper-Proof Signed Compliance Receipt
               </span>
-              <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-                Signature Verified · Zero Tampering
-              </span>
+              <button
+                type="button"
+                onClick={() => setVerifiedPulse(true)}
+                className="rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/30"
+              >
+                {verifiedPulse
+                  ? "Verified Clean (SHA-256 Digest Matched)"
+                  : "Verify Digest Integrity"}
+              </button>
             </div>
             <div className="mt-4 grid gap-3 text-xs sm:grid-cols-3">
               <div className="rounded-lg bg-slate-900 p-3">
@@ -113,8 +120,8 @@ export function TrustReceiptPreview() {
                 <p className="mt-1 font-semibold text-emerald-300">8 / 8 Layers Healthy</p>
               </div>
               <div className="rounded-lg bg-slate-900 p-3">
-                <p className="text-slate-400">Retention Custody</p>
-                <p className="mt-1 font-semibold text-white">Write-Once Cloud Lock</p>
+                <p className="text-slate-400">Retention Lock</p>
+                <p className="mt-1 font-semibold text-white">Immutable Cloud Object Lock</p>
               </div>
             </div>
           </div>
@@ -124,16 +131,16 @@ export function TrustReceiptPreview() {
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               {
-                title: "OSCAL 1.1.2 Package",
-                desc: "Machine-readable System Security Plan & live control status exportable in seconds.",
+                title: "OSCAL 1.1.2 Baseline SSP",
+                desc: "Machine-readable System Security Plan & live implemented control statuses ready for compliance review.",
               },
               {
-                title: "Watermarked Evidence PDF",
-                desc: "Executive summary bundle tailored per external auditor with expiry timestamp.",
+                title: "Watermarked Auditor Room",
+                desc: "Time-bounded, read-only portal view branded per external auditor organization and expiry window.",
               },
               {
-                title: "Gap & Remediation Feed",
-                desc: "Transparently flags unverified or drifting controls alongside remediation plans.",
+                title: "SBOM & Drift Verification",
+                desc: "Bundles supply-chain CycloneDX SBOM artifacts, Trivy scan results, and live drift status checks.",
               },
             ].map((card) => (
               <div key={card.title} className="rounded-xl border border-slate-200 bg-slate-50 p-4">

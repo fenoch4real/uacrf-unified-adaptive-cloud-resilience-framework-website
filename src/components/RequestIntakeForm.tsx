@@ -20,7 +20,7 @@ const REQUEST_TYPES: { key: RequestType; label: string; desc: string }[] = [
   {
     key: "ASSURANCE_PREVIEW",
     label: "Assurance Room Walkthrough",
-    desc: "Preview live SOC 2, DORA, ISO 42001, FedRAMP crosswalks & OSCAL exports.",
+    desc: "Preview live SOC 2, ISO 27001, DORA, HIPAA, ISO 42001 & FedRAMP/OSCAL exports.",
   },
   {
     key: "ARCHITECTURE_REVIEW",
@@ -33,12 +33,10 @@ const CLOUDS = ["AWS", "GCP", "Azure", "OCI", "Kubernetes", "AI Agents / LLMs"];
 const FRAMEWORKS = [
   "SOC 2 Type II",
   "ISO 27001",
-  "ISO 22301",
-  "ISO 42001",
+  "ISO 42001 (AI)",
   "EU DORA",
   "HIPAA",
-  "PCI DSS v4.0",
-  "FedRAMP / FIPS 140-3",
+  "FedRAMP / OSCAL",
 ];
 
 export function RequestIntakeForm() {

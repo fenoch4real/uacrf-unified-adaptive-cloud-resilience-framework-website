@@ -28,6 +28,19 @@ interface ThreadMessage {
   createdAt: string;
 }
 
+const STAGES = [
+  { key: "NEW", label: "Request Submitted" },
+  { key: "IN_REVIEW", label: "Engineering Review" },
+  { key: "PROPOSAL_SENT", label: "Proposal & Scope" },
+  { key: "PROMOTED_TO_S14", label: "Onboarding Active" },
+];
+
+function getStageIndex(status: string): number {
+  if (status === "RESOLVED" || status === "PROMOTED_TO_S14") return 3;
+  const idx = STAGES.findIndex((s) => s.key === status);
+  return idx >= 0 ? idx : 0;
+}
+
 function TrackThreadInner() {
   const params = useParams<{ code: string }>();
   const searchParams = useSearchParams();
@@ -138,6 +151,28 @@ function TrackThreadInner() {
               <ShieldCheck className="h-4 w-4" /> Onboarding Workspace Active
             </div>
           )}
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-5 sm:grid-cols-4">
+          {STAGES.map((stage, idx) => {
+            const activeIdx = getStageIndex(request.status);
+            const reached = idx <= activeIdx;
+            return (
+              <div
+                key={stage.key}
+                className={`rounded-xl border px-3 py-2.5 text-xs transition ${
+                  reached
+                    ? "border-emerald-200 bg-emerald-50/70 text-emerald-950"
+                    : "border-slate-200 bg-slate-50 text-slate-400"
+                }`}
+              >
+                <span className="block text-[10px] font-bold tracking-wider uppercase">
+                  Step 0{idx + 1}
+                </span>
+                <span className="mt-0.5 block font-semibold">{stage.label}</span>
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">

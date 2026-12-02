@@ -47,7 +47,7 @@ const JOURNEYS: JourneyScenario[] = [
     faultLabel: "Shared KMS Encryption Key",
     proposer: "Site Reliability On-Call",
     approvalAction: "Requested AWS Checkout Failover",
-    frameworkCoverage: "DORA & PCI DSS Ready",
+    frameworkCoverage: "EU DORA & SOC 2 Mapped",
   },
   {
     id: "wire",
@@ -60,7 +60,7 @@ const JOURNEYS: JourneyScenario[] = [
     faultLabel: "Shared Authoritative DNS Provider",
     proposer: "Payments Infra Lead",
     approvalAction: "Requested OCI Clearing Shift",
-    frameworkCoverage: "FFIEC & ISO 22301 Ready",
+    frameworkCoverage: "EU DORA & ISO 27001 Mapped",
   },
   {
     id: "clinical",
@@ -73,7 +73,7 @@ const JOURNEYS: JourneyScenario[] = [
     faultLabel: "Single-Tenant Identity Provider",
     proposer: "Cloud Platform Engineer",
     approvalAction: "Requested Central Region Failover",
-    frameworkCoverage: "HIPAA & HITRUST Ready",
+    frameworkCoverage: "HIPAA Controls Mapped",
   },
   {
     id: "ai-gateway",
@@ -86,7 +86,7 @@ const JOURNEYS: JourneyScenario[] = [
     faultLabel: "Shared Upstream AI Quota Dependency",
     proposer: "MLOps Duty Engineer",
     approvalAction: "Requested Bedrock Model Failover",
-    frameworkCoverage: "ISO 42001 & EU AI Act",
+    frameworkCoverage: "ISO 42001 AI Controls Mapped",
   },
 ];
 

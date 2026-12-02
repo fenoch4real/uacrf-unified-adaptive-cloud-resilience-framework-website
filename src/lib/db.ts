@@ -97,7 +97,7 @@ function seedSampleRequests(db: SqliteDatabase): void {
     "elena.vance@northbridge-clearing.example",
     "VP of Platform Engineering",
     JSON.stringify(["AWS", "GCP", "Kubernetes"]),
-    JSON.stringify(["EU DORA", "SOC 2 Type II", "ISO 22301"]),
+    JSON.stringify(["EU DORA", "SOC 2 Type II", "ISO 27001"]),
     "Real-Time Cross-Border Wire & Settlement",
     "Need P5 path independence verification across GCP/AWS and two-person approval gates before automated failover.",
     "30–60 days (Pre-DORA Audit)",

@@ -1,14 +1,66 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   Cloud,
   Cpu,
   GitBranch,
   Lock,
+  Minus,
   ShieldCheck,
 } from "lucide-react";
+import { ClosedLoopWorkflow } from "@/components/ClosedLoopWorkflow";
 import { RecoveryPipelineExplorer } from "@/components/RecoveryPipelineExplorer";
+
+const COMPARISON_ROWS = [
+  {
+    feature: "Read-only 9-domain dependency discovery",
+    pilot: true,
+    enterprise: true,
+    sovereign: true,
+  },
+  {
+    feature: "Shared encryption key, IdP & vendor detection",
+    pilot: true,
+    enterprise: true,
+    sovereign: true,
+  },
+  {
+    feature: "Continuous release drift & pre-deploy guardrails",
+    pilot: false,
+    enterprise: true,
+    sovereign: true,
+  },
+  {
+    feature: "Two-person recovery gates & < 60s auto-rollback",
+    pilot: false,
+    enterprise: true,
+    sovereign: true,
+  },
+  {
+    feature: "Watermarked Auditor Rooms & OSCAL exports",
+    pilot: "Sample",
+    enterprise: true,
+    sovereign: true,
+  },
+  {
+    feature: "Single-tenant VPC & customer-managed FIPS keys",
+    pilot: false,
+    enterprise: false,
+    sovereign: true,
+  },
+];
+
+function CellValue({ val }: { val: boolean | string }) {
+  if (val === true) {
+    return <Check className="mx-auto h-4 w-4 text-emerald-600" />;
+  }
+  if (val === false) {
+    return <Minus className="mx-auto h-4 w-4 text-slate-300" />;
+  }
+  return <span className="text-xs font-semibold text-blue-600">{val}</span>;
+}
 
 export default function PlatformPage() {
   return (
@@ -24,11 +76,17 @@ export default function PlatformPage() {
               Every failover verified end-to-end before traffic trusts it.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-              See how UACRF combines 8-layer post-recovery probes, drop-in cloud &amp; GitOps
-              integrations, and flexible deployment editions built for regulated scale.
+              Explore the closed-loop UACRF workflow, simulate 8-layer post-recovery probes, review
+              supported integrations, and compare deployment editions.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-2.5 text-xs font-semibold">
+              <a
+                href="#workflow"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+              >
+                4-Stage Workflow
+              </a>
               <a
                 href="#recovery"
                 className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
@@ -39,21 +97,28 @@ export default function PlatformPage() {
                 href="#integrations"
                 className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
               >
-                Ecosystem Integrations
+                Integrations Hub
               </a>
               <a
                 href="#editions"
                 className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
               >
-                Deployment Editions
+                Editions &amp; Comparison
               </a>
             </div>
           </div>
         </div>
       </section>
 
+      {/* CLOSED-LOOP 4-STAGE PLATFORM WORKFLOW */}
+      <section id="workflow" className="light-grid px-6 pt-16 pb-10">
+        <div className="mx-auto max-w-7xl">
+          <ClosedLoopWorkflow />
+        </div>
+      </section>
+
       {/* INTERACTIVE 8-LAYER RECOVERY VERIFICATION */}
-      <section id="recovery" className="light-grid px-6 py-16">
+      <section id="recovery" className="light-grid px-6 pt-6 pb-16">
         <div className="mx-auto max-w-7xl">
           <RecoveryPipelineExplorer />
         </div>
@@ -62,17 +127,22 @@ export default function PlatformPage() {
       {/* CONNECTED INTEGRATIONS HUB */}
       <section id="integrations" className="border-y border-slate-200 bg-white px-6 py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
-              Ecosystem Compatibility
-            </p>
-            <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-              Connects to your existing clouds, pipelines, and GRC tools in minutes.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              No custom proprietary agents required on production workloads. Deploy cleanly with
-              native cloud identity roles and signed webhooks.
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
+                Ecosystem Compatibility
+              </p>
+              <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+                Connects to your existing clouds, pipelines, and GRC tools in minutes.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Zero agents on production application workloads. Authenticate cleanly over read-only
+                cloud roles and signed webhooks.
+              </p>
+            </div>
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
+              Typical Pilot Setup: &lt; 15 Minutes
+            </span>
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -107,7 +177,7 @@ export default function PlatformPage() {
                   "Microsoft Entra ID",
                   "AWS KMS, Cloud KMS & HSM",
                   "Two-Person Approval Gates",
-                  "Write-Once Object Lock Vaults",
+                  "Tamper-Proof Audit Vaults",
                 ],
               },
               {
@@ -124,7 +194,7 @@ export default function PlatformPage() {
             ].map((group) => (
               <div
                 key={group.title}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6"
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-slate-300 hover:bg-white"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-900 shadow-xs ring-1 ring-slate-200">
                   <group.icon className="h-4 w-4 text-emerald-600" />
@@ -144,9 +214,9 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      {/* DEPLOYMENT EDITIONS */}
+      {/* DEPLOYMENT EDITIONS + MATRIX */}
       <section id="editions" className="px-6 py-20">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl space-y-12">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
               Deployment Editions
@@ -156,7 +226,7 @@ export default function PlatformPage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 lg:grid-cols-3">
             {[
               {
                 name: "Readiness Assessment",
@@ -257,6 +327,45 @@ export default function PlatformPage() {
                 </Link>
               </div>
             ))}
+          </div>
+
+          {/* Crisp Capability Comparison Table */}
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="border-b border-slate-200 bg-slate-50 px-6 py-4">
+              <h3 className="font-display text-base font-bold text-slate-950">
+                Capability Matrix Across Editions
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 bg-white text-slate-500 uppercase">
+                  <tr>
+                    <th className="px-6 py-3.5 font-semibold">Capability</th>
+                    <th className="px-4 py-3.5 text-center font-semibold">Assessment Pilot</th>
+                    <th className="px-4 py-3.5 text-center font-semibold text-emerald-700">
+                      Enterprise
+                    </th>
+                    <th className="px-4 py-3.5 text-center font-semibold">Sovereign VPC</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.feature} className="hover:bg-slate-50/70">
+                      <td className="px-6 py-3.5 font-medium text-slate-800">{row.feature}</td>
+                      <td className="px-4 py-3.5 text-center">
+                        <CellValue val={row.pilot} />
+                      </td>
+                      <td className="bg-emerald-50/30 px-4 py-3.5 text-center">
+                        <CellValue val={row.enterprise} />
+                      </td>
+                      <td className="px-4 py-3.5 text-center">
+                        <CellValue val={row.sovereign} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

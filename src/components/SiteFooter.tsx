@@ -18,7 +18,15 @@ export function SiteFooter() {
             estates.
           </p>
           <p className="mt-4 text-xs text-slate-400">
-            Grounded in peer-reviewed operational resilience research (Fabiyi &amp; Yeboah, 2026).
+            Grounded in peer-reviewed operational resilience research (Fabiyi &amp; Yeboah, 2026).{" "}
+            <a
+              href="https://github.com/fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-slate-600 underline underline-offset-4 hover:text-slate-950"
+            >
+              GitHub Repository
+            </a>
           </p>
         </div>
 

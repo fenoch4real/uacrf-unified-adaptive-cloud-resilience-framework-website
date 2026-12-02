@@ -7,9 +7,11 @@ import {
   CheckCircle2,
   ExternalLink,
   LogOut,
+  Radio,
   RefreshCw,
   Rocket,
   Save,
+  Search,
   Send,
   ShieldCheck,
 } from "lucide-react";
@@ -37,9 +39,32 @@ export function OpsCommandDesk({
   const [metrics, setMetrics] = useState(initialMetrics);
   const [requests, setRequests] = useState<OpsRequestItem[]>(initialRequests);
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [bridgeMode, setBridgeMode] = useState<"LIVE" | "SANDBOX">("SANDBOX");
   const [selectedId, setSelectedId] = useState<string | null>(initialRequests[0]?.id || null);
 
-  const selected = requests.find((r) => r.id === selectedId) || requests[0] || null;
+  const visibleRequests = requests.filter((r) => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      r.organization.toLowerCase().includes(q) ||
+      r.trackingCode.toLowerCase().includes(q) ||
+      r.contactName.toLowerCase().includes(q) ||
+      r.criticalJourney.toLowerCase().includes(q)
+    );
+  });
+
+  const selected =
+    visibleRequests.find((r) => r.id === selectedId) || visibleRequests[0] || null;
+
+  useEffect(() => {
+    fetch("/api/live-status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { mode?: "LIVE" | "SANDBOX" } | null) => {
+        if (d?.mode) setBridgeMode(d.mode);
+      })
+      .catch(() => {});
+  }, []);
 
   const [editStatus, setEditStatus] = useState<RequestStatus>(selected?.status || "NEW");
   const [editNotes, setEditNotes] = useState<string>(selected?.internalNotes || "");
@@ -156,7 +181,17 @@ export function OpsCommandDesk({
             </h1>
             <p className="text-xs text-slate-500">Signed in as {operatorName}</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                bridgeMode === "LIVE"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : "border-slate-200 bg-white text-slate-600"
+              }`}
+            >
+              <Radio className="h-3.5 w-3.5 text-emerald-600" />
+              {bridgeMode === "LIVE" ? "Control Plane Connected" : "Local SQLite Queue Mode"}
+            </span>
             <button
               type="button"
               onClick={() => reload()}
@@ -230,12 +265,22 @@ export function OpsCommandDesk({
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Request List */}
           <div className="space-y-2.5 lg:col-span-4">
-            {requests.length === 0 ? (
+            <div className="relative">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search org, code, contact..."
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-9 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+
+            {visibleRequests.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-6 text-xs text-slate-500">
-                No requests matching this filter yet.
+                No requests matching this filter or search query.
               </div>
             ) : (
-              requests.map((item) => (
+              visibleRequests.map((item) => (
                 <button
                   key={item.id}
                   type="button"

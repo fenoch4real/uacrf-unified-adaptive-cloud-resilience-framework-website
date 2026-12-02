@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageSquare, Search, ShieldCheck } from "lucide-react";
 
 export default function TrackLookupPage() {
   const router = useRouter();
@@ -16,52 +16,103 @@ export default function TrackLookupPage() {
   }
 
   return (
-    <div className="light-grid px-6 py-20">
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
-          <Search className="h-3.5 w-3.5" /> Customer Request Portal
-        </div>
-        <h1 className="font-display mt-4 text-3xl font-bold text-slate-950">
-          Track Your Implementation Request
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Enter your ticket code and private access PIN to view live onboarding updates and message
-          our solutions team directly. Pre-filled with a sample engagement so you can preview it
-          right away.
-        </p>
+    <div className="light-grid px-6 py-16">
+      <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-12">
+        {/* Left Ticket Access Form */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm lg:col-span-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
+            <Search className="h-3.5 w-3.5" /> Customer Request Portal
+          </div>
+          <h1 className="font-display mt-4 text-3xl font-bold text-slate-950">
+            Track Your Implementation Request
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Enter your tracking code and private PIN to view milestone progress and message our
+            solutions engineering team directly.
+          </p>
 
-        <form onSubmit={handleLookup} className="mt-6 space-y-4">
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Tracking Code
-            </label>
-            <input
-              required
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              placeholder="UACRF-2026-XXXX"
-              className="font-mono-code w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
-            />
+          <form onSubmit={handleLookup} className="mt-6 space-y-4">
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                Tracking Code
+              </label>
+              <input
+                required
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                placeholder="UACRF-2026-XXXX"
+                className="font-mono-code w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                Private Access PIN / Token
+              </label>
+              <input
+                required
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+                placeholder="e.g. demo-pin-1042"
+                className="font-mono-code w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Open Live Thread <ArrowRight className="h-4 w-4 text-emerald-400" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCode("UACRF-2026-1042");
+                  setToken("demo-pin-1042");
+                }}
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300"
+              >
+                Use Sample Ticket
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Right Portal Capabilities & Milestones Overview */}
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-[#080e1a] p-7 text-white lg:col-span-5">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+            <ShieldCheck className="h-4 w-4" /> Portal Collaboration
           </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Private Access PIN / Token
-            </label>
-            <input
-              required
-              value={token}
-              onChange={(e) => setToken(e.target.value)}
-              placeholder="e.g. demo-pin-1042"
-              className="font-mono-code w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
-            />
+          <h2 className="font-display text-xl font-bold">
+            Transparent kickoff from inquiry through go-live
+          </h2>
+
+          <div className="space-y-3 border-t border-slate-800 pt-4 text-xs">
+            {[
+              { step: "1. Request Logged", desc: "Private code & access PIN generated immediately." },
+              { step: "2. Engineering Review", desc: "Cloud providers & critical journeys scoped cleanly." },
+              { step: "3. Proposal & Timeline", desc: "Rollout milestones shared directly inside this thread." },
+              { step: "4. Workspace Provisioned", desc: "Seamless handoff into your dedicated UACRF tenant." },
+            ].map((item) => (
+              <div key={item.step} className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <div>
+                  <span className="font-semibold text-white">{item.step}</span>
+                  <p className="text-slate-400">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
-          <button
-            type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-          >
-            Open Live Thread <ArrowRight className="h-4 w-4 text-emerald-400" />
-          </button>
-        </form>
+
+          <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 text-xs text-slate-300">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300">
+              <MessageSquare className="h-3.5 w-3.5" /> Direct Architect Thread
+            </span>
+            <p className="mt-1 text-slate-400">
+              Ask security questions or update scheduling windows without losing email context.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
