@@ -55,11 +55,11 @@ export function TrustReceiptPreview() {
                   "Region: Disjoint",
                   "Zone: Disjoint",
                   "Cluster: Disjoint",
-                  "Identity: Isolated",
+                  "IdP: Isolated",
                   "KMS Key: Isolated",
                   "DNS: Independent",
-                  "Data Sync: Verified",
-                  "CI/CD: Decoupled",
+                  "Data Store: Verified",
+                  "Release: Decoupled",
                   "AI Vendor: Dual",
                 ].map((axis) => (
                   <div
@@ -95,15 +95,15 @@ export function TrustReceiptPreview() {
         )}
 
         {tab === "RECEIPT" && (
-          <div className="rounded-xl border border-slate-800 bg-slate-950 p-5 text-slate-200">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-5 text-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700">
                 <Lock className="h-3.5 w-3.5" /> Tamper-Proof Signed Compliance Receipt
               </span>
               <button
                 type="button"
                 onClick={() => setVerifiedPulse(true)}
-                className="rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/30"
+                className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800 transition hover:bg-emerald-100"
               >
                 {verifiedPulse
                   ? "Verified Clean (SHA-256 Digest Matched)"
@@ -111,17 +111,17 @@ export function TrustReceiptPreview() {
               </button>
             </div>
             <div className="mt-4 grid gap-3 text-xs sm:grid-cols-3">
-              <div className="rounded-lg bg-slate-900 p-3">
-                <p className="text-slate-400">Approvers Verified</p>
-                <p className="mt-1 font-semibold text-white">2 Independent Operators</p>
+              <div className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-slate-500">Approvers Verified</p>
+                <p className="mt-1 font-semibold text-slate-950">2 Independent Operators</p>
               </div>
-              <div className="rounded-lg bg-slate-900 p-3">
-                <p className="text-slate-400">Post-Action Proof</p>
-                <p className="mt-1 font-semibold text-emerald-300">8 / 8 Layers Healthy</p>
+              <div className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-slate-500">Post-Action Proof</p>
+                <p className="mt-1 font-semibold text-emerald-700">8 / 8 Layers Healthy</p>
               </div>
-              <div className="rounded-lg bg-slate-900 p-3">
-                <p className="text-slate-400">Retention Lock</p>
-                <p className="mt-1 font-semibold text-white">Immutable Cloud Object Lock</p>
+              <div className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-slate-500">Retention Lock</p>
+                <p className="mt-1 font-semibold text-slate-950">Immutable Cloud Object Lock</p>
               </div>
             </div>
           </div>

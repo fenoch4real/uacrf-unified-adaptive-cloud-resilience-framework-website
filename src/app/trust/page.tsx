@@ -60,17 +60,27 @@ export default function TrustCenterPage() {
               },
               {
                 icon: Cpu,
+                badge: "63% lack AI policy · IBM 2025",
                 title: "Safe AI Boundary",
                 desc: "External AI advisors run behind privacy & network firewalls and can never override deterministic security policies.",
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
               >
-                <item.icon className="h-5 w-5 text-emerald-700" />
-                <h2 className="mt-3 text-base font-bold text-slate-950">{item.title}</h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.desc}</p>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <item.icon className="h-5 w-5 text-emerald-700" />
+                    {"badge" in item && item.badge && (
+                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="mt-3 text-base font-bold text-slate-950">{item.title}</h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -79,22 +89,27 @@ export default function TrustCenterPage() {
 
           <ComplianceCrosswalkExplorer />
 
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#080e1a] p-8 text-white shadow-xl md:p-10">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-sky-50/90 p-8 text-slate-950 shadow-sm md:p-10">
             <div className="max-w-xl">
-              <p className="text-xs font-semibold tracking-wider text-emerald-400 uppercase">
-                Live Auditor Walkthrough
-              </p>
-              <h3 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
+                  Live Auditor Walkthrough
+                </p>
+                <span className="rounded-full border border-emerald-200 bg-white px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+                  EU DORA Art. 35(8): up to 1% daily turnover penalties
+                </span>
+              </div>
+              <h3 className="font-display mt-2 text-2xl font-bold text-slate-950 sm:text-3xl">
                 Need a sample Assurance Room or OSCAL 1.1.2 SSP export?
               </h3>
-              <p className="mt-2 text-sm text-slate-300">
+              <p className="mt-2 text-sm text-slate-600">
                 Share your target regulatory mandates and we will provision an interactive Assurance
                 Room walkthrough for your security and audit leadership.
               </p>
             </div>
             <Link
               href="/request?type=ASSURANCE_PREVIEW"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
             >
               Request Assurance Dossier <ArrowRight className="h-4 w-4" />
             </Link>

@@ -79,15 +79,15 @@ export default function TrackLookupPage() {
         </div>
 
         {/* Right Portal Capabilities & Milestones Overview */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-[#080e1a] p-7 text-white lg:col-span-5">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 p-7 text-slate-900 shadow-sm lg:col-span-5">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-700 uppercase">
             <ShieldCheck className="h-4 w-4" /> Portal Collaboration
           </div>
-          <h2 className="font-display text-xl font-bold">
+          <h2 className="font-display text-xl font-bold text-slate-950">
             Transparent kickoff from inquiry through go-live
           </h2>
 
-          <div className="space-y-3 border-t border-slate-800 pt-4 text-xs">
+          <div className="space-y-3 border-t border-slate-200 pt-4 text-xs">
             {[
               { step: "1. Request Logged", desc: "Private code & access PIN generated immediately." },
               { step: "2. Engineering Review", desc: "Cloud providers & critical journeys scoped cleanly." },
@@ -95,20 +95,20 @@ export default function TrackLookupPage() {
               { step: "4. Workspace Provisioned", desc: "Seamless handoff into your dedicated UACRF tenant." },
             ].map((item) => (
               <div key={item.step} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
                 <div>
-                  <span className="font-semibold text-white">{item.step}</span>
-                  <p className="text-slate-400">{item.desc}</p>
+                  <span className="font-semibold text-slate-950">{item.step}</span>
+                  <p className="text-slate-600">{item.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 text-xs text-slate-300">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300">
+          <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-slate-700">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
               <MessageSquare className="h-3.5 w-3.5" /> Direct Architect Thread
             </span>
-            <p className="mt-1 text-slate-400">
+            <p className="mt-1 text-slate-600">
               Ask security questions or update scheduling windows without losing email context.
             </p>
           </div>

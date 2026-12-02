@@ -11,6 +11,7 @@ const REPO_URL =
 
 const NAV_LINKS = [
   { href: "/platform", label: "Platform" },
+  { href: "/guide", label: "Guide" },
   { href: "/#readiness-check", label: "Readiness Check" },
   { href: "/trust", label: "Trust & Compliance" },
   { href: "/track", label: "Track Request" },

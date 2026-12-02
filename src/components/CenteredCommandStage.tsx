@@ -97,8 +97,8 @@ const ALL_AXES = [
   "IdP",
   "KMS Key",
   "DNS",
-  "Database",
-  "Pipeline",
+  "Data Store",
+  "Release",
   "AI Vendor",
 ] as const;
 
@@ -129,26 +129,26 @@ export function CenteredCommandStage() {
   const journey = JOURNEYS.find((j) => j.id === selectedJourneyId) || JOURNEYS[0];
 
   return (
-    <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-[#0b1220] text-white shadow-2xl shadow-slate-900/15 ring-1 ring-slate-900/5">
+    <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-lg shadow-slate-900/5">
       {/* Application Top Chrome */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#070b14] px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </div>
-          <span className="font-mono-code text-xs text-slate-400">
+          <span className="font-mono-code text-xs text-slate-500">
             app.uacrf.io / workspace / {journey.id}
           </span>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
               liveStatus.mode === "LIVE"
-                ? "bg-emerald-500/15 text-emerald-300"
-                : "border border-slate-700 bg-slate-900 text-slate-300"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : "border-slate-200 bg-white text-slate-600"
             }`}
           >
-            <Radio className="h-3 w-3" />
+            <Radio className="h-3 w-3 text-emerald-600" />
             {liveStatus.mode === "LIVE" ? "Live Telemetry Connected" : "Interactive Sample Scenario"}
           </span>
         </div>
@@ -161,8 +161,8 @@ export function CenteredCommandStage() {
               onClick={() => setView(item.id)}
               className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                 view === item.id
-                  ? "bg-emerald-500 text-slate-950"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  ? "bg-emerald-600 text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-950"
               }`}
             >
               {item.label}
@@ -174,7 +174,7 @@ export function CenteredCommandStage() {
       {/* Console Grid Body */}
       <div className="grid text-left lg:grid-cols-12">
         {/* Left Interactive Journey Selector */}
-        <div className="border-b border-slate-800 bg-[#080d17] p-5 text-xs lg:col-span-3 lg:border-r lg:border-b-0">
+        <div className="border-b border-slate-200 bg-slate-50/70 p-5 text-xs lg:col-span-3 lg:border-r lg:border-b-0">
           <p className="text-[10px] font-bold tracking-widest text-slate-500 uppercase">
             Select Customer Journey
           </p>
@@ -189,8 +189,8 @@ export function CenteredCommandStage() {
                   onClick={() => setSelectedJourneyId(j.id)}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${
                     isSelected
-                      ? "border border-slate-700 bg-slate-900 text-white shadow-xs"
-                      : "border border-transparent text-slate-400 hover:bg-slate-900/50 hover:text-slate-200"
+                      ? "border border-emerald-500/60 bg-white text-slate-950 shadow-xs ring-1 ring-emerald-500/20"
+                      : "border border-transparent text-slate-600 hover:bg-white/80 hover:text-slate-950"
                   }`}
                 >
                   <div>
@@ -199,7 +199,7 @@ export function CenteredCommandStage() {
                   </div>
                   <span
                     className={`h-2 w-2 rounded-full ${
-                      isHealthy ? "bg-emerald-400" : "bg-rose-400"
+                      isHealthy ? "bg-emerald-500" : "bg-rose-500"
                     }`}
                   />
                 </button>
@@ -212,8 +212,8 @@ export function CenteredCommandStage() {
             onClick={() => setFaultActive((v) => !v)}
             className={`mt-5 w-full rounded-xl border px-3 py-2 text-[11px] font-semibold transition ${
               faultActive
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
-                : "border-rose-500/40 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20"
+                ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                : "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
             }`}
           >
             {faultActive ? `Resolve ${journey.faultAxis} Fault` : `Inject ${journey.faultAxis} Fault`}
@@ -221,25 +221,25 @@ export function CenteredCommandStage() {
         </div>
 
         {/* Main Workspace Canvas */}
-        <div className="flex flex-col justify-between p-6 lg:col-span-9">
+        <div className="flex flex-col justify-between bg-white p-6 lg:col-span-9">
           {view === "graph" && (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">
+                  <span className="text-[11px] font-semibold tracking-wider text-emerald-700 uppercase">
                     Live Continuity Certification
                   </span>
-                  <h3 className="font-display mt-0.5 text-xl font-bold text-white">
+                  <h3 className="font-display mt-0.5 text-xl font-bold text-slate-950">
                     {journey.title}
                   </h3>
                 </div>
                 {faultActive ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
                     <AlertTriangle className="h-3.5 w-3.5" /> HOLD · {journey.faultLabel}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> CERTIFIED · 9 / 9 Domains Disjoint
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> CERTIFIED · 9 / 9 Domains Disjoint
                   </span>
                 )}
               </div>
@@ -252,11 +252,11 @@ export function CenteredCommandStage() {
                       key={axis}
                       className={`rounded-xl border p-2.5 text-center text-[11px] font-semibold transition ${
                         fail
-                          ? "border-rose-500/70 bg-rose-500/20 text-rose-200"
-                          : "border-slate-800 bg-[#080d17] text-slate-200"
+                          ? "border-rose-300 bg-rose-50 text-rose-800"
+                          : "border-slate-200 bg-slate-50/80 text-slate-800"
                       }`}
                     >
-                      <span className="block text-[10px] font-normal text-slate-400">Domain</span>
+                      <span className="block text-[10px] font-normal text-slate-500">Domain</span>
                       <span className="mt-0.5 block">{axis}</span>
                     </div>
                   );
@@ -264,27 +264,27 @@ export function CenteredCommandStage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-slate-800 bg-[#080d17] p-3.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-blue-400">
+                <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-blue-700">
                     <Cloud className="h-3.5 w-3.5" /> Failover Pairing
                   </span>
-                  <p className="mt-1 font-semibold text-white">
+                  <p className="mt-1 font-semibold text-slate-950">
                     {journey.primaryRegion} &rarr; {journey.standbyRegion}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-[#080d17] p-3.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
                     <KeyRound className="h-3.5 w-3.5" /> Approval Policy
                   </span>
-                  <p className="mt-1 font-semibold text-white">
+                  <p className="mt-1 font-semibold text-slate-950">
                     {faultActive ? "Paused (Manual Review Required)" : "Dual Approval + Auto-Undo"}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-[#080d17] p-3.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
                     <Lock className="h-3.5 w-3.5" /> Compliance Scope
                   </span>
-                  <p className="mt-1 font-semibold text-white">{journey.frameworkCoverage}</p>
+                  <p className="mt-1 font-semibold text-slate-950">{journey.frameworkCoverage}</p>
                 </div>
               </div>
             </div>
@@ -292,7 +292,7 @@ export function CenteredCommandStage() {
 
           {view === "approvals" && (
             <div className="space-y-4 text-xs">
-              <h3 className="font-display text-lg font-bold text-white">
+              <h3 className="font-display text-lg font-bold text-slate-950">
                 Two-Person Custody &amp; Safe Recovery Timeline · {journey.name}
               </h3>
               <div className="space-y-2.5">
@@ -316,15 +316,15 @@ export function CenteredCommandStage() {
                 ].map((row) => (
                   <div
                     key={row.step}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#080d17] px-4 py-3"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3"
                   >
-                    <span className="font-semibold text-emerald-400">{row.step}</span>
-                    <span className="text-slate-300">{row.actor}</span>
+                    <span className="font-semibold text-emerald-700">{row.step}</span>
+                    <span className="text-slate-700">{row.actor}</span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         faultActive && row.step !== "1. Proposer"
-                          ? "bg-amber-500/15 text-amber-300"
-                          : "bg-emerald-500/15 text-emerald-300"
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-emerald-100 text-emerald-800"
                       }`}
                     >
                       {row.status}
@@ -338,11 +338,11 @@ export function CenteredCommandStage() {
           {view === "audit" && (
             <div className="space-y-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-slate-950">
                   Watermarked Auditor Dossier · {journey.name}
                 </h3>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-300">
-                  <ShieldCheck className="h-3.5 w-3.5" /> OSCAL 1.1.2 Validated
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-semibold text-emerald-800">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> OSCAL 1.1.2 Validated
                 </span>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -356,10 +356,10 @@ export function CenteredCommandStage() {
                 ].map((card) => (
                   <div
                     key={card.title}
-                    className="rounded-xl border border-slate-800 bg-[#080d17] p-4"
+                    className="rounded-xl border border-slate-200 bg-slate-50/80 p-4"
                   >
-                    <p className="text-slate-400">{card.title}</p>
-                    <p className="mt-1.5 text-sm font-bold text-white">{card.stat}</p>
+                    <p className="text-slate-500">{card.title}</p>
+                    <p className="mt-1.5 text-sm font-bold text-slate-950">{card.stat}</p>
                   </div>
                 ))}
               </div>
@@ -367,11 +367,11 @@ export function CenteredCommandStage() {
           )}
 
           {/* Contextual Funnel Footer */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4 text-xs">
-            <span className="text-slate-400">{liveStatus.detail}</span>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 text-xs">
+            <span className="text-slate-500">{liveStatus.detail}</span>
             <Link
               href={`/request?type=PILOT_ASSESSMENT&journey=${encodeURIComponent(journey.name)}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-emerald-400 transition hover:text-emerald-300"
+              className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 transition hover:text-emerald-800"
             >
               Assess your own &ldquo;{journey.name}&rdquo; path <ArrowRight className="h-3.5 w-3.5" />
             </Link>

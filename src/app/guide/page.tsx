@@ -1,0 +1,394 @@
+import Link from "next/link";
+import {
+  Activity,
+  ArrowRight,
+  BookOpen,
+  BrainCircuit,
+  FlaskConical,
+  GitBranch,
+  Layers,
+  Lock,
+  Server,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
+import { GuideCopyCode } from "@/components/GuideCopyCode";
+import { GuideLandscapeGallery } from "@/components/GuideLandscapeGallery";
+
+const TRAINING_PILLARS = [
+  {
+    step: "01",
+    title: "Air-Traffic Control Metaphor",
+    summary:
+      "Monitoring tools watch one server at a time. UACRF acts like air-traffic control: it observes multi-cloud signals, verifies telemetry freshness, maintains a live Neo4j dependency map, and blocks blind actions.",
+    accent: "text-emerald-700 bg-emerald-50 border-emerald-200",
+    icon: Activity,
+  },
+  {
+    step: "02",
+    title: "Fail-Closed UNKNOWN (Never Fake Green)",
+    summary:
+      "When metrics stop arriving or go stale, dashboards often stay green on cached values. UACRF immediately shifts risk state to UNKNOWN and rejects static docs or LLM guesses (SYNTHETIC_FALLBACK_FORBIDDEN).",
+    accent: "text-amber-800 bg-amber-50 border-amber-200",
+    icon: ShieldCheck,
+  },
+  {
+    step: "03",
+    title: "Strict OPA + Two-Person Custody",
+    summary:
+      "The Policy Gate runs OPA 1.0.0 fail-closed in production: non-prod rules can preauthorize within blast limits, production actions require a distinct second human approver, and a widened Neo4j delta invalidates stale approvals.",
+    accent: "text-emerald-700 bg-emerald-50 border-emerald-200",
+    icon: Lock,
+  },
+  {
+    step: "04",
+    title: "Durable Sagas & 8-Layer Auto-Undo",
+    summary:
+      "The Recovery Orchestrator consumes a single-use signed RS256 token on Temporal workflows, executes bounded recovery, and proves all 8 layers (Infra -> Kubernetes -> App -> Data -> Security -> AI -> SLO -> Synthetic Checkout Probe)—rolling back automatically on failure.",
+    accent: "text-blue-700 bg-blue-50 border-blue-200",
+    icon: GitBranch,
+  },
+  {
+    step: "05",
+    title: "Advisory AI != Recovery Authority",
+    summary:
+      "AI advisors and optional Keras 3 + Ray (ml-trainer) forecasters stay strictly read-only in shadow mode. Blocking Critic objections remain visible, prompt injections are blocked (422), and model drift > 0.15 auto-demotes back to shadow.",
+    accent: "text-blue-700 bg-blue-50 border-blue-200",
+    icon: BrainCircuit,
+  },
+  {
+    step: "06",
+    title: "5 Sectors, Learn->Adapt & 13 Crosswalks",
+    summary:
+      "Pre-configured profiles for Finance, Healthcare, Government, Telecom, and Energy cap autonomy levels, while Knowledge turns post-incident lessons into dual-approved adaptations and Reporting exports SOC 2 / DORA / ISO / HIPAA / FedRAMP OSCAL proof.",
+    accent: "text-slate-700 bg-slate-100 border-slate-200",
+    icon: Layers,
+  },
+];
+
+const CASE_STUDY_CARDS = [
+  {
+    key: "northstar",
+    badge: "Case 0 · Baseline",
+    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    title: "Northstar Checkout",
+    repo: "Canonical UACRF Baseline",
+    cmd: "infra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study northstar",
+    proves:
+      "Exercises baseline safety drills: telemetry blackout UNKNOWN, OPA outage DENY, Keycloak JWT/tenant spoof blocks, mid-approval topology widening (409), shared KMS/IdP detection, 8-layer auto-undo, and AI prompt/drift gates.",
+  },
+  {
+    key: "aws-retail",
+    badge: "Case 1 · AWS",
+    badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
+    title: "AWS Retail Store Sample App",
+    repo: "aws-containers/retail-store-sample-app",
+    cmd: "infra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study aws-retail",
+    proves:
+      "Models retail-ui -> checkout -> orders (RDS Postgres) + carts (DynamoDB) + RabbitMQ: verifies CRITICAL detection on RDS throttling / queue backpressure and shared KMS/AZ failover coupling.",
+  },
+  {
+    key: "gcp-boutique",
+    badge: "Case 2 · Google Cloud",
+    badgeClass: "border-blue-200 bg-blue-50 text-blue-700",
+    title: "GCP Online Boutique",
+    repo: "GoogleCloudPlatform/microservices-demo",
+    cmd: "infra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study gcp-boutique",
+    proves:
+      "Models frontend -> checkoutservice -> Redis cart + payment + Vertex AI recommender: verifies ELEVATED latency detection, AI prompt firewall, and automatic SHADOW model demotion on drift.",
+  },
+  {
+    key: "azure-store",
+    badge: "Case 3 · Azure",
+    badgeClass: "border-sky-200 bg-sky-50 text-sky-700",
+    title: "Azure AKS Store Demo",
+    repo: "Azure-Samples/aks-store-demo",
+    cmd: "infra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study azure-store",
+    proves:
+      "Models store-front -> order-service -> Cosmos DB + Service Bus + Azure OpenAI: verifies CRITICAL RU throttling detection and mid-approval graph-widening 409 rejection before cutover.",
+  },
+];
+
+export default function GuidePage() {
+  return (
+    <div>
+      {/* HERO HEADER */}
+      <section className="border-b border-slate-200 bg-white px-6 py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
+              <BookOpen className="h-3.5 w-3.5" /> Interactive Guide, Training &amp; Sandbox Playbook
+            </div>
+            <h1 className="font-display mt-4 text-4xl font-bold text-slate-950 sm:text-5xl lg:text-6xl">
+              Understand UACRF, set it up, and run chaos drills cleanly.
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              A plain-English walkthrough of the UACRF ecosystem, visual architecture blueprints,
+              step-by-step platform setup (Docker Compose &amp; Helm), and how to launch the Chaos
+              Toolkit simulation sandbox across AWS, Google Cloud, and Azure commerce case studies.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-2.5 text-xs font-semibold">
+              <a
+                href="#training"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+              >
+                1. Overview &amp; Training
+              </a>
+              <a
+                href="#landscapes"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+              >
+                2. System &amp; Architecture Landscapes
+              </a>
+              <a
+                href="#setup-uacrf"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+              >
+                3. Set Up UACRF Platform
+              </a>
+              <a
+                href="#setup-chaos"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+              >
+                4. Chaos Sandbox &amp; Case Studies
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1. PLAIN-ENGLISH OVERVIEW & TRAINING */}
+      <section id="training" className="light-grid border-b border-slate-200 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+              Part 1 · UACRF Training in 5 Minutes
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+              Six core rules that keep autonomous resilience safe.
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              Every module in UACRF—across telemetry discovery, evidence verification, policy
+              gating, durable recovery, AI advisory, and compliance reporting—follows one invariant:{" "}
+              <strong>advice never bypasses policy authority or proof</strong>.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {TRAINING_PILLARS.map((p) => {
+              const Icon = p.icon;
+              return (
+                <div
+                  key={p.step}
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold ${p.accent}`}
+                      >
+                        <Icon className="h-3.5 w-3.5" /> Pillar {p.step}
+                      </span>
+                    </div>
+                    <h3 className="font-display mt-4 text-lg font-bold text-slate-950">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.summary}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. SYSTEM & ARCHITECTURE LANDSCAPE GALLERY */}
+      <section id="landscapes" className="border-b border-slate-200 bg-white px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+              Part 2 · System &amp; Architecture Landscapes
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+              Inspect the ecosystem, control plane, zero-trust boundaries, and chaos sandbox.
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              Each visual below uses the same unified UACRF landscape format so engineers,
+              operators, and auditors can share one mental model.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <GuideLandscapeGallery />
+          </div>
+        </div>
+      </section>
+
+      {/* 3. HOW TO SET UP UACRF */}
+      <section id="setup-uacrf" className="light-grid border-b border-slate-200 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+              Part 3 · Platform Setup Guide
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+              Set up UACRF locally or deploy to Kubernetes via Helm.
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              Prerequisites: <strong>Docker Desktop</strong>,{" "}
+              <strong>Python 3.11–3.13 (3.12 recommended)</strong>, and{" "}
+              <strong>Java 25 / Maven</strong> (or run builds inside{" "}
+              <code className="font-mono-code rounded bg-slate-200/70 px-1.5 py-0.5 text-xs">
+                maven:3.9-eclipse-temurin-25
+              </code>
+              ).
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <Server className="h-5 w-5 text-emerald-600" />
+                <h3 className="font-display text-xl font-bold text-slate-950">
+                  Option A · Local Workbench &amp; Backing Services
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Boot PostgreSQL 17 (12 isolated service databases with RLS), Neo4j 5.26,
+                Redpanda/Kafka, LocalStack S3 Object Lock (via{" "}
+                <code className="font-mono-code rounded bg-slate-100 px-1 py-0.5 text-xs">
+                  minio
+                </code>{" "}
+                /{" "}
+                <code className="font-mono-code rounded bg-slate-100 px-1 py-0.5 text-xs">
+                  minio-init
+                </code>{" "}
+                compose services), Keycloak 26, OPA 1.0.0, Temporal 1.25, and the OTel Collector,
+                then verify builds cleanly.
+              </p>
+              <GuideCopyCode
+                label="Step 1 · Boot Backing Infrastructure"
+                code={`docker compose up -d postgres neo4j neo4j-init redpanda \\\n  minio minio-init keycloak opa temporal otel-collector`}
+              />
+              <GuideCopyCode
+                label="Step 2 · Run Full Maven + Testcontainers Suite"
+                code={`docker run --rm \\\n  --add-host=host.docker.internal:host-gateway \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v "$HOME/.m2:/root/.m2" -v "$(pwd):/workspace" -w /workspace \\\n  -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal \\\n  maven:3.9-eclipse-temurin-25 mvn -B verify`}
+              />
+              <GuideCopyCode
+                label="Step 3 · Optional Keycloak OIDC + Strict OPA Env Flags"
+                code={`export UACRF_OPA_ENABLED=true\nexport UACRF_OPA_STRICT_FAIL_CLOSED=true\nexport UACRF_EDGE_SECURITY_JWT_ENABLED=true\nexport UACRF_UX_OIDC_ENABLED=true`}
+              />
+            </div>
+
+            <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="h-5 w-5 text-blue-600" />
+                <h3 className="font-display text-xl font-bold text-slate-950">
+                  Option B · Production Kubernetes Helm Chart
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Helm defaults enable Istio <strong>STRICT mTLS</strong>, default-deny{" "}
+                <strong>NetworkPolicy</strong>, strict fail-closed{" "}
+                <strong>OPA 1.0.0 localhost sidecars</strong> on the Policy Service, and{" "}
+                <strong>Keycloak PKCE OIDC</strong> on the Operations Portal.
+              </p>
+              <GuideCopyCode
+                label="Deploy Core Control Plane (infra/helm/uacrf)"
+                code={`helm upgrade --install uacrf ./infra/helm/uacrf \\\n  --namespace uacrf-prod --create-namespace \\\n  --set global.imageRegistry=<your-signed-registry> \\\n  --set global.imageTag=<pinned-release> \\\n  --set oauth2.jwtEnabled=true \\\n  --set oauth2.uxOidcEnabled=true \\\n  --set oauth2.oidcIssuerUri=https://<idp-host>/realms/uacrf \\\n  --set opa.enabled=true --set opa.strictFailClosed=true`}
+              />
+              <GuideCopyCode
+                label="Optional · Enable ml-trainer (Parquet/SQL + Keras 3 + Ray)"
+                code={`helm upgrade --install uacrf ./infra/helm/uacrf \\\n  --namespace uacrf-prod --reuse-values \\\n  --set mlTrainer.enabled=true \\\n  --set mlTrainer.datasetBaseUri=s3://<bucket>/verified-windows`}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. HOW TO SET UP & RUN THE CHAOS SANDBOX */}
+      <section id="setup-chaos" className="bg-white px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+                Part 4 · Chaos Simulation Sandbox Setup
+              </p>
+              <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+                Run 10 Chaos Toolkit experiments across 4 multi-cloud shopping apps.
+              </h2>
+              <p className="mt-3 text-base text-slate-600">
+                Powered by Python <strong>Chaos Toolkit</strong> (<code className="font-mono-code rounded bg-slate-100 px-1.5 py-0.5 text-xs">chaostoolkit</code>) and{" "}
+                <strong>Shopify Toxiproxy</strong>. Run everything locally in seconds with zero
+                cloud spend, or aim the suite at live UACRF containers and upstream AWS/GCP/Azure
+                commerce deployments.
+              </p>
+            </div>
+            <Link
+              href="/platform"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-slate-300"
+            >
+              Inspect Recovery Pipeline <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div className="space-y-4 rounded-3xl border border-slate-200 bg-slate-50/50 p-7">
+              <div className="flex items-center gap-2">
+                <Terminal className="h-5 w-5 text-emerald-600" />
+                <h3 className="font-display text-lg font-bold text-slate-950">
+                  1. Install &amp; Run All 10 Chaos Experiments Locally
+                </h3>
+              </div>
+              <GuideCopyCode
+                label="Setup Isolated Python Venv & Run Full Suite (from Repo Root)"
+                code={`python3 -m venv infra/chaos/.venv\ninfra/chaos/.venv/bin/pip install -r infra/chaos/requirements.txt\n(cd infra/chaos && .venv/bin/pytest -v)\ninfra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study all`}
+              />
+            </div>
+
+            <div className="space-y-4 rounded-3xl border border-slate-200 bg-slate-50/50 p-7">
+              <div className="flex items-center gap-2">
+                <FlaskConical className="h-5 w-5 text-blue-600" />
+                <h3 className="font-display text-lg font-bold text-slate-950">
+                  2. Run With Live Toxiproxy Container &amp; Export Scorecard
+                </h3>
+              </div>
+              <GuideCopyCode
+                label="Boot Toxiproxy + Target Simulator Container"
+                code={`docker compose -f infra/chaos/docker-compose.chaos.yml up -d\nUACRF_CHAOS_SANDBOX_URL=http://127.0.0.1:8490 \\\nUACRF_TOXIPROXY_URL=http://127.0.0.1:8474 \\\n  infra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study all\n# View: infra/chaos/artifacts/scorecard.html`}
+              />
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {CASE_STUDY_CARDS.map((cs) => (
+              <div
+                key={cs.key}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className={`rounded-full border px-3 py-1 text-[11px] font-bold ${cs.badgeClass}`}
+                    >
+                      {cs.badge}
+                    </span>
+                    <span className="font-mono-code text-[11px] text-slate-400">{cs.repo}</span>
+                  </div>
+                  <h3 className="font-display mt-3 text-lg font-bold text-slate-950">
+                    {cs.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{cs.proves}</p>
+                </div>
+                <div className="mt-4">
+                  <GuideCopyCode label={`Run ${cs.key} profile`} code={cs.cmd} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

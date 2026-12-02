@@ -39,6 +39,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/guide" className="transition hover:text-slate-950">
+                Guide &amp; Chaos Sandbox
+              </Link>
+            </li>
+            <li>
               <Link href="/platform#editions" className="transition hover:text-slate-950">
                 Deployment Editions
               </Link>

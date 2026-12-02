@@ -12,8 +12,10 @@ import {
 } from "lucide-react";
 import { CenteredCommandStage } from "@/components/CenteredCommandStage";
 import { ExecutiveFaq } from "@/components/ExecutiveFaq";
+import { InfrastructureBadges } from "@/components/InfrastructureBadges";
 import { OutageStoryWalkthrough } from "@/components/OutageStoryWalkthrough";
 import { ReadinessDiagnostic } from "@/components/ReadinessDiagnostic";
+import { UacrfOperatingLandscape } from "@/components/UacrfOperatingLandscape";
 
 export default function HomePage() {
   return (
@@ -72,23 +74,7 @@ export default function HomePage() {
       <section className="border-b border-slate-200 bg-slate-50/70 px-6 py-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 text-xs font-semibold text-slate-500">
           <span className="tracking-wider uppercase">Built For Modern Infrastructure</span>
-          <div className="flex flex-wrap items-center gap-3 text-slate-700">
-            {[
-              "AWS & EKS",
-              "Google Cloud & GKE",
-              "Azure & AKS",
-              "OCI & OKE",
-              "SOC 2 · ISO 27001 · DORA",
-              "ISO 42001 · FedRAMP",
-            ].map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
+          <InfrastructureBadges />
         </div>
       </section>
 
@@ -135,27 +121,33 @@ export default function HomePage() {
                   ),
                 )}
               </div>
+              <p className="mt-4 border-t border-slate-100 pt-3 text-[11px] leading-relaxed text-slate-500">
+                <strong className="text-slate-700">Industry benchmark:</strong> Roughly{" "}
+                <strong>two-thirds (~66%)</strong> of publicly reported major infrastructure outages
+                involve third-party cloud, network, or hosting providers{" "}
+                <span className="text-slate-400">· Uptime Institute</span>
+              </p>
             </div>
 
             {/* Bento Top Right */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#080e1a] p-7 text-white lg:col-span-4">
+            <div className="flex flex-col justify-between rounded-2xl border border-blue-200 bg-gradient-to-br from-sky-50/80 via-white to-emerald-50/70 p-7 text-slate-950 shadow-xs lg:col-span-4">
               <div>
                 <div className="flex items-center justify-between">
-                  <Lock className="h-5 w-5 text-emerald-400" />
-                  <span className="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">
+                  <Lock className="h-5 w-5 text-emerald-700" />
+                  <span className="text-[11px] font-semibold tracking-wider text-emerald-700 uppercase">
                     Fail-Closed Custody
                   </span>
                 </div>
-                <h3 className="font-display mt-4 text-xl font-bold">
+                <h3 className="font-display mt-4 text-xl font-bold text-slate-950">
                   Never runs blind when health signals lag
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
                   Dashboards stay green on stale caches. UACRF halts automation automatically when
                   telemetry drops and requires independent two-person approval plus live blast-radius
                   checks before recovery runs.
                 </p>
               </div>
-              <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-emerald-300">
+              <div className="mt-6 rounded-xl border border-emerald-200 bg-white/90 p-3 text-xs font-medium text-emerald-800">
                 Single-use tokens verify impact live — zero unverified runbook execution.
               </div>
             </div>
@@ -178,20 +170,28 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
-              <div className="flex items-center justify-between">
-                <Sparkles className="h-5 w-5 text-blue-600" />
-                <span className="text-[11px] font-semibold text-slate-400 uppercase">
-                  Safe Adaptive Speed
-                </span>
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
+              <div>
+                <div className="flex items-center justify-between">
+                  <Sparkles className="h-5 w-5 text-blue-600" />
+                  <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                    Safe Adaptive Speed
+                  </span>
+                </div>
+                <p className="font-display mt-3 text-3xl font-bold text-slate-950">Sandboxed AI</p>
+                <h3 className="mt-1 text-base font-bold text-slate-950">
+                  AI That Accelerates Without Risking Policy
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Predictive risk scoring and LLM advisors troubleshoot incidents fast behind
+                  privacy firewalls—while strict policy gates keep final control.
+                </p>
               </div>
-              <p className="font-display mt-3 text-3xl font-bold text-slate-950">Sandboxed AI</p>
-              <h3 className="mt-1 text-base font-bold text-slate-950">
-                AI That Accelerates Without Risking Policy
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Predictive risk scoring and LLM advisors troubleshoot incidents fast behind privacy
-                firewalls—while strict policy gates keep final control.
+              <p className="mt-4 border-t border-slate-100 pt-3 text-[11px] leading-relaxed text-slate-500">
+                <strong className="text-slate-700">20%</strong> of breached firms had shadow-AI
+                incidents (+up to <strong className="text-slate-700">$670K</strong> cost);{" "}
+                <strong className="text-slate-700">63%</strong> lacked AI governance{" "}
+                <span className="text-slate-400">· IBM, 2025</span>
               </p>
             </div>
 
@@ -207,11 +207,32 @@ export default function HomePage() {
                 Tamper-Proof Auditor Rooms
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Turns live operations directly into digitally signed DORA, SOC 2, ISO &amp; FedRAMP
-                compliance dossiers—no manual screenshots required.
+                Turns live operations directly into digitally signed dossiers across 13 frameworks
+                (SOC 2, ISO 27001/22301/42001, DORA, PCI DSS, HIPAA, NIST AI RMF &amp; FedRAMP)—no
+                manual screenshots required.
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* UACRF CLOSED-LOOP OPERATING MODEL & CRITICAL SECTOR LANDSCAPE */}
+      <section id="operating-model" className="border-t border-slate-200 bg-slate-50/70 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 max-w-3xl">
+            <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+              Full Operating Landscape · NJBEI 2026 Framework
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+              How every UACRF component &amp; industry works together.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Based directly on the published UACRF operating model, this interactive map shows how
+              observability, resilience intelligence, human-gated policy, multi-layer orchestration,
+              learning, and governance protect critical digital services.
+            </p>
+          </div>
+          <UacrfOperatingLandscape />
         </div>
       </section>
 
@@ -227,11 +248,77 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
-              Category Difference
+              Category Difference · Industry Outage Context
             </p>
             <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
               Why existing tools still leave critical resilience blind spots.
             </h2>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+              <div>
+                <p className="font-display text-3xl font-bold text-slate-950">57%</p>
+                <p className="mt-0.5 text-xs font-semibold text-emerald-700">
+                  Major outages &gt; $100K
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  Up from 54% in 2024, while <strong>~1 in 5 (20%)</strong> major outages exceed{" "}
+                  <strong>$1M</strong>.
+                </p>
+              </div>
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                Uptime Institute · 2024–2025
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+              <div>
+                <p className="font-display text-3xl font-bold text-slate-950">60%</p>
+                <p className="mt-0.5 text-xs font-semibold text-blue-700">
+                  Resolve lag over 30 min
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  And <strong>44%</strong> take 30+ min just to detect high-impact outages (
+                  <strong>$2M/hr</strong> median cost halved by full-stack visibility).
+                </p>
+              </div>
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                New Relic Forecast · 2025
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+              <div>
+                <p className="font-display text-3xl font-bold text-slate-950">85%</p>
+                <p className="mt-0.5 text-xs font-semibold text-amber-700">
+                  Tied to procedure gaps
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  Human-error major outages rooted in flawed/unfollowed runbooks;{" "}
+                  <strong>87%</strong> of impactful outages were avoidable overall.
+                </p>
+              </div>
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                Uptime Institute · 2024–2025
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+              <div>
+                <p className="font-display text-3xl font-bold text-slate-950">~66%</p>
+                <p className="mt-0.5 text-xs font-semibold text-slate-700">
+                  Third-party disruptions
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  Major public outages involving third-party cloud, internet, telecom, or hosting
+                  infrastructure dependencies.
+                </p>
+              </div>
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                Uptime Institute Analysis
+              </p>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -318,28 +405,28 @@ export default function HomePage() {
 
       {/* BOTTOM CLEAN CTA */}
       <section className="bg-white px-6 pb-20">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 rounded-3xl bg-[#080e1a] p-8 text-white shadow-xl md:flex-row md:items-center md:p-12">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-sky-50/90 p-8 text-slate-950 shadow-sm md:flex-row md:items-center md:p-12">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-700 uppercase">
               <ShieldCheck className="h-4 w-4" /> Start With Read-Only Onboarding
             </div>
-            <h2 className="font-display mt-3 text-3xl font-bold sm:text-4xl">
+            <h2 className="font-display mt-3 text-3xl font-bold text-slate-950 sm:text-4xl">
               Certify your first customer journey this week.
             </h2>
-            <p className="mt-3 text-sm text-slate-300">
+            <p className="mt-3 text-sm text-slate-600">
               Schedule a 30-minute architecture walkthrough or open a tracking ticket right now.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href="/request?type=IMPLEMENTATION"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
             >
               Request Demo &amp; Rollout <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/request?type=PILOT_ASSESSMENT"
-              className="inline-flex items-center rounded-full border border-slate-600 px-6 py-3 text-xs font-semibold text-white hover:border-slate-400"
+              className="inline-flex items-center rounded-full border border-slate-300 bg-white px-6 py-3 text-xs font-semibold text-slate-800 hover:border-slate-400"
             >
               Book Readiness Pilot
             </Link>

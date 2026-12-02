@@ -137,44 +137,66 @@ export default function PlatformPage() {
             {[
               {
                 icon: GitBranch,
+                pill: "35.5% 3rd-party breaches",
                 title: "Expose Hidden Shared Bottlenecks Early",
                 desc: "Discover whether primary and disaster recovery paths secretly share a KMS key, DNS provider, identity provider, CI/CD release, or AI vendor before a real outage hits.",
+                stat: "Reaching 46.7% in Energy & Utilities (SecurityScorecard).",
               },
               {
                 icon: ShieldAlert,
+                pill: "44% detect >30 min",
                 title: "End False-Green Monitoring Confidence",
                 desc: "When telemetry collectors lag or drop, dashboards can stay stale green. UACRF fails safely to hold unsafe automation until live signals confirm health.",
+                stat: "High-impact outage detection lag benchmark (New Relic, 2025).",
               },
               {
                 icon: RotateCcw,
+                pill: "~40% low-tier CFR",
                 title: "Automatic Rollback Beyond '200 OK'",
                 desc: "Temporary cloud API success doesn't guarantee checkout works. UACRF verifies 8 layers—from compute up through live customer probes—and reverts on failure.",
+                stat: "AI speed adds stability pressure without strong gates (DORA, 2024).",
               },
               {
                 icon: Cloud,
+                pill: "~66% provider-linked",
                 title: "Out-of-Band Control Plane Resilience",
                 desc: "Designed to run separate from your primary production workload clusters (Helm + Istio STRICT mTLS) so a single region failure doesn't disable your recovery controls.",
+                stat: "Public disruptions involving cloud/network providers (Uptime Institute).",
               },
               {
                 icon: Activity,
+                pill: "87% avoidable",
                 title: "Drift Detection on Live Topology",
                 desc: "Continuously reconciles real cloud inventory against your certified dependency graph to catch silent out-of-band configuration changes automatically.",
+                stat: "Preventable via stronger configuration & processes (Uptime Institute).",
               },
               {
                 icon: Cpu,
+                pill: "63% lack AI policy",
                 title: "Safe AI Triage Without Risky Writes",
                 desc: "Advisors summarize root cause using privacy-scrubbed prompts across Vertex, Bedrock, OpenAI, Azure, or OCI GenAI—while strict policy gates keep execution control.",
+                stat: "20% of breached firms faced shadow-AI incidents (IBM, 2025).",
               },
             ].map((benefit) => (
               <div
                 key={benefit.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-emerald-300"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-emerald-300"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                  <benefit.icon className="h-5 w-5" />
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                      <benefit.icon className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-semibold text-slate-600">
+                      {benefit.pill}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-slate-950">{benefit.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{benefit.desc}</p>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-950">{benefit.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{benefit.desc}</p>
+                <p className="mt-4 border-t border-slate-100 pt-2.5 text-[11px] text-slate-400">
+                  {benefit.stat}
+                </p>
               </div>
             ))}
           </div>
@@ -361,39 +383,31 @@ export default function PlatformPage() {
                 key={tier.name}
                 className={`flex flex-col justify-between rounded-2xl border p-7 ${
                   tier.highlight
-                    ? "border-slate-950 bg-[#080e1a] text-white shadow-xl"
+                    ? "border-2 border-emerald-500 bg-gradient-to-b from-emerald-50/70 via-white to-white text-slate-950 shadow-md"
                     : "border-slate-200 bg-white text-slate-900 shadow-xs"
                 }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display text-xl font-bold">{tier.name}</h3>
+                    <h3 className="font-display text-xl font-bold text-slate-950">{tier.name}</h3>
                     <span
                       className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold ${
                         tier.highlight
-                          ? "bg-emerald-500/20 text-emerald-300"
+                          ? "border border-emerald-200 bg-emerald-100/80 text-emerald-800"
                           : "bg-slate-100 text-slate-700"
                       }`}
                     >
                       {tier.tag}
                     </span>
                   </div>
-                  <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      tier.highlight ? "text-slate-300" : "text-slate-600"
-                    }`}
-                  >
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {tier.desc}
                   </p>
                   <ul className="mt-6 space-y-2.5 text-xs">
                     {tier.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <CheckCircle2
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            tier.highlight ? "text-emerald-400" : "text-emerald-600"
-                          }`}
-                        />
-                        <span className={tier.highlight ? "text-slate-200" : "text-slate-700"}>
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                        <span className="text-slate-700">
                           {feat}
                         </span>
                       </li>
@@ -405,8 +419,8 @@ export default function PlatformPage() {
                   href={tier.href}
                   className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold transition ${
                     tier.highlight
-                      ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
-                      : "bg-slate-950 text-white hover:bg-slate-800"
+                      ? "bg-emerald-600 text-white shadow-xs hover:bg-emerald-700"
+                      : "border border-slate-300 bg-slate-50 text-slate-900 hover:border-slate-400 hover:bg-white"
                   }`}
                 >
                   {tier.cta} <ArrowRight className="h-3.5 w-3.5" />

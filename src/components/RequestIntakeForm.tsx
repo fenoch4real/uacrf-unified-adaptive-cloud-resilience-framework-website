@@ -24,8 +24,8 @@ const REQUEST_TYPES: { key: RequestType; label: string; desc: string }[] = [
   },
   {
     key: "ARCHITECTURE_REVIEW",
-    label: "Dedicated / Sovereign Vault",
-    desc: "Scope single-tenant VPC hosting, FIPS encryption custody & custom AI safety.",
+    label: "Regulated Boundary / Dedicated VPC",
+    desc: "Scope isolated boundary placement, 3072-bit RSA FIPS crypto & offline deterministic AI.",
   },
 ];
 

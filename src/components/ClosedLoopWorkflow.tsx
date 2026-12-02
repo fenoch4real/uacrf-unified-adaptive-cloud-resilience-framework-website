@@ -44,7 +44,7 @@ const PHASES = [
     icon: FileCheck2,
     headline: "Continuous tamper-proof audit evidence without screenshot prep",
     summary:
-      "Every readiness assessment, policy hold, and recovery event converts automatically into digitally signed evidence mapped across SOC 2, ISO 27001, DORA, HIPAA, ISO 42001, and FedRAMP.",
+      "Every readiness assessment, policy hold, and recovery event converts automatically into digitally signed evidence mapped across 13 frameworks including SOC 2, ISO 27001/22301/42001, DORA, PCI DSS v4.0, HIPAA, NIST AI RMF, FedRAMP, NIS2/NERC CIP, and NIST SSDF.",
     inputs: ["Verified Operational Checks", "Audit Trail Signatures", "Framework Control Crosswalks"],
     outputs: ["Watermarked Auditor Rooms", "OSCAL 1.1.2 Package Exports", "Board-Ready Resilience Reports"],
   },

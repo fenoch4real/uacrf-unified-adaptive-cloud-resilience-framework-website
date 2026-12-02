@@ -3,13 +3,28 @@
 import { useState } from "react";
 import { CheckCircle2, Info } from "lucide-react";
 
+type FrameworkName =
+  | "SOC 2"
+  | "ISO 27001"
+  | "ISO 22301"
+  | "GDPR / CCPA"
+  | "ISO 42001"
+  | "NIST AI RMF / EU AI Act"
+  | "EU DORA"
+  | "UK PRA / FCA / NYDFS"
+  | "PCI DSS v4.0"
+  | "HIPAA"
+  | "FedRAMP"
+  | "EU NIS2 / NERC CIP"
+  | "NIST SSDF / SLSA";
+
 interface ControlItem {
   id: string;
-  framework: "SOC 2" | "ISO 27001" | "ISO 42001" | "EU DORA" | "HIPAA" | "FedRAMP";
+  framework: FrameworkName;
   controlRef: string;
   title: string;
   enforcement: string;
-  status: "Implemented" | "Baseline Profile";
+  status: "Technical Control Implemented" | "Implemented (CI + Core)";
 }
 
 const CONTROLS: ControlItem[] = [
@@ -19,8 +34,8 @@ const CONTROLS: ControlItem[] = [
     controlRef: "CC6.1 / CC6.3",
     title: "Logical Access & Tenant Isolation",
     enforcement:
-      "Enforces row-level tenant isolation inside the database kernel, signed session tokens, and strict role grant validation.",
-    status: "Implemented",
+      "Enforces PostgreSQL FORCE ROW LEVEL SECURITY, identity grant validation, and OAuth2/JWT tenant scoping at the gateway.",
+    status: "Technical Control Implemented",
   },
   {
     id: "soc2-cc7",
@@ -28,8 +43,8 @@ const CONTROLS: ControlItem[] = [
     controlRef: "CC7.2 / CC7.3",
     title: "Anomaly Monitoring & Incident Response",
     enforcement:
-      "Ingests telemetry across AWS, GCP, Azure, and OCI, issues signed continuity verdicts, and orchestrates crash-proof recovery sagas.",
-    status: "Implemented",
+      "Ingests telemetry across AWS, GCP, Azure, and OCI, issues signed continuity verdicts, and runs crash-proof Temporal recovery sagas.",
+    status: "Technical Control Implemented",
   },
   {
     id: "soc2-cc8",
@@ -37,8 +52,8 @@ const CONTROLS: ControlItem[] = [
     controlRef: "CC8.1 / CC9.2",
     title: "Change Authorization & Bounded Recovery",
     enforcement:
-      "Gates changes with deterministic policy checks, two-person recovery approvals, and 8-layer post-recovery customer verification.",
-    status: "Implemented",
+      "Gates changes with deterministic OPA Rego checks, two-person recovery approvals, and 8-layer post-recovery customer verification.",
+    status: "Technical Control Implemented",
   },
   {
     id: "iso27001",
@@ -47,7 +62,25 @@ const CONTROLS: ControlItem[] = [
     title: "Protection of Records & Tamper-Proof Logs",
     enforcement:
       "Locks operational evidence blobs in immutable cloud Object Lock storage chained by SHA-256 canonical digests.",
-    status: "Implemented",
+    status: "Technical Control Implemented",
+  },
+  {
+    id: "iso22301",
+    framework: "ISO 22301",
+    controlRef: "Clause 8.4",
+    title: "Business Continuity & Path Independence",
+    enforcement:
+      "Continuously certifies 9-domain failover isolation and runs auto-compensating Temporal continuity workflows.",
+    status: "Technical Control Implemented",
+  },
+  {
+    id: "gdpr",
+    framework: "GDPR / CCPA",
+    controlRef: "Art. 25 / Art. 32",
+    title: "Privacy by Design & Pre-Storage Redaction",
+    enforcement:
+      "Redacts personal identifiers and secrets at ingress before storage, paired with strict PostgreSQL row-level isolation.",
+    status: "Technical Control Implemented",
   },
   {
     id: "iso42001",
@@ -56,7 +89,16 @@ const CONTROLS: ControlItem[] = [
     title: "AI Risk & Non-Authoritative Advisory",
     enforcement:
       "Sandboxes LLM advisors behind prompt-injection and PII firewalls while preserving dissenting safety findings transparently.",
-    status: "Implemented",
+    status: "Technical Control Implemented",
+  },
+  {
+    id: "nist-ai",
+    framework: "NIST AI RMF / EU AI Act",
+    controlRef: "GOVERN / MANAGE",
+    title: "AI Model Cards, Drift Demotion & Human Oversight",
+    enforcement:
+      "Gates ML promotion by calibration/fairness/drift thresholds, auto-demotes drifted models, and keeps risk weights toggle-gated behind human floors.",
+    status: "Technical Control Implemented",
   },
   {
     id: "dora",
@@ -65,7 +107,25 @@ const CONTROLS: ControlItem[] = [
     title: "ICT Incident Recovery & Resilience Testing",
     enforcement:
       "Certifies 9-domain failover path independence and tests auto-compensating recovery workflows continuously.",
-    status: "Implemented",
+    status: "Technical Control Implemented",
+  },
+  {
+    id: "pra-fca",
+    framework: "UK PRA / FCA / NYDFS",
+    controlRef: "23 NYCRR 500.16",
+    title: "Impact Tolerance & Dual-Approved Recovery",
+    enforcement:
+      "Configures Financial Services sector impact tolerances, two-person authorization tokens, and capped execution blast radius.",
+    status: "Technical Control Implemented",
+  },
+  {
+    id: "pci-dss",
+    framework: "PCI DSS v4.0",
+    controlRef: "Req. 3.3 / Req. 10.2",
+    title: "PAN Redaction & Immutable Audit Trails",
+    enforcement:
+      "Masks payment card numbers before storage, separates read discovery from action IAM roles, and seals WORM log digests.",
+    status: "Technical Control Implemented",
   },
   {
     id: "hipaa",
@@ -73,8 +133,8 @@ const CONTROLS: ControlItem[] = [
     controlRef: "164.312(a)(b)(e)",
     title: "PHI Masking, Audit Controls & Integrity",
     enforcement:
-      "Masks sensitive PHI, PII, and credential patterns before persistence, paired with tamper-proof audit trails.",
-    status: "Implemented",
+      "Masks sensitive PHI, PII, and credential patterns before persistence, paired with Healthcare sector profiles and tamper-proof audit trails.",
+    status: "Technical Control Implemented",
   },
   {
     id: "fedramp",
@@ -82,12 +142,45 @@ const CONTROLS: ControlItem[] = [
     controlRef: "AC-3 / AU-9 / SI-7",
     title: "Baseline Control Mapping, OSCAL 1.1.2 & Crypto Profile",
     enforcement:
-      "Combines fail-closed access policy, configuration drift reconciliation, 3072-bit RSA FIPS profile, SBOM gates, and OSCAL 1.1.2 SSP export.",
-    status: "Baseline Profile",
+      "Combines fail-closed access policy, drift reconciliation, 3072-bit RSA FIPS profile, SBOM gates, and OSCAL 1.1.2 SSP export.",
+    status: "Technical Control Implemented",
+  },
+  {
+    id: "nis2-cip",
+    framework: "EU NIS2 / NERC CIP",
+    controlRef: "Art. 21 / CIP-009",
+    title: "Critical Sector Fail-Closed & Human Gating",
+    enforcement:
+      "Halts automation fail-closed on stale telemetry, models Telecom and Energy profiles, and requires human approval for boundary actions.",
+    status: "Technical Control Implemented",
+  },
+  {
+    id: "nist-ssdf",
+    framework: "NIST SSDF / SLSA",
+    controlRef: "PW.4 / SLSA-L3",
+    title: "Supply-Chain Provenance & Build Verification",
+    enforcement:
+      "Enforces CodeQL Java SAST, Gitleaks secret scans, Trivy CVE checks, CycloneDX SBOM generation, and Cosign digest readiness in CI.",
+    status: "Implemented (CI + Core)",
   },
 ];
 
-const FILTERS = ["All", "SOC 2", "ISO 27001", "ISO 42001", "EU DORA", "HIPAA", "FedRAMP"] as const;
+const FILTERS: ("All" | FrameworkName)[] = [
+  "All",
+  "SOC 2",
+  "ISO 27001",
+  "ISO 22301",
+  "GDPR / CCPA",
+  "ISO 42001",
+  "NIST AI RMF / EU AI Act",
+  "EU DORA",
+  "UK PRA / FCA / NYDFS",
+  "PCI DSS v4.0",
+  "HIPAA",
+  "FedRAMP",
+  "EU NIS2 / NERC CIP",
+  "NIST SSDF / SLSA",
+];
 
 export function ComplianceCrosswalkExplorer() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
@@ -97,17 +190,17 @@ export function ComplianceCrosswalkExplorer() {
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col gap-5 border-b border-slate-200 pb-6">
         <div>
           <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
             Verified Control Crosswalk
           </p>
           <h2 className="font-display mt-1.5 text-2xl font-bold text-slate-950">
-            Implemented Regulatory &amp; Standards Mapping
+            13 Regulatory Standards &amp; 15 Mapped Technical Controls
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            Filter strictly by the six regulatory standards directly mapped inside UACRF&apos;s
-            assurance engine.
+            Filter all 13 compliance standards directly mapped in UACRF&apos;s Assurance Engine (
+            <code className="text-xs">ComplianceAssuranceService</code>) and CI pipeline.
           </p>
         </div>
 
@@ -117,7 +210,7 @@ export function ComplianceCrosswalkExplorer() {
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                 filter === f
                   ? "bg-slate-950 text-white"
                   : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
@@ -153,10 +246,10 @@ export function ComplianceCrosswalkExplorer() {
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
         <span>
           <strong>Scope Transparency:</strong> UACRF enforces the technical controls, pre-storage
-          PII/PHI scrubbing, SHA-256 tamper-evident evidence bundling, and OSCAL 1.1.2 baseline SSP
-          output listed above. Formal third-party CPA / 3PAO attestations and hardware HSM
-          certifications remain dependent on your deployed customer boundary and organizational
-          audit.
+          PII/PHI/PAN scrubbing, SHA-256 tamper-evident evidence bundling, and OSCAL 1.1.2 baseline
+          SSP output listed across all 13 standards. Formal third-party CPA, QSA, registrar, and
+          3PAO attestations remain external Phase E4 audits executed on your deployed customer
+          environment.
         </span>
       </div>
     </div>

@@ -1,0 +1,705 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  Activity,
+  ArrowDown,
+  ArrowRight,
+  BrainCircuit,
+  Building2,
+  CheckCircle2,
+  Cpu,
+  Factory,
+  FileCheck2,
+  GitBranch,
+  HeartPulse,
+  Landmark,
+  Layers,
+  Lock,
+  Radio,
+  RefreshCw,
+  Scale,
+  Server,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+type LandscapeNodeId =
+  | "threats"
+  | "observe"
+  | "intelligence"
+  | "decision"
+  | "gate"
+  | "orchestration"
+  | "layers"
+  | "outcomes"
+  | "learning"
+  | "governance"
+  | "sec-finance"
+  | "sec-health"
+  | "sec-gov"
+  | "sec-telecom"
+  | "sec-energy";
+
+interface NodeSpec {
+  id: LandscapeNodeId;
+  category: string;
+  title: string;
+  badge: string;
+  badgeTone: "emerald" | "blue" | "slate" | "amber";
+  summary: string;
+  controls: string[];
+  platformMapping: string;
+  scopeNote: string;
+}
+
+const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
+  threats: {
+    id: "threats",
+    category: "External Trigger",
+    title: "External Threats & Operational Changes",
+    badge: "Continuous Input Stream",
+    badgeTone: "amber",
+    summary:
+      "Regional cloud outages, Kubernetes scheduling faults, misconfigurations, ransomware or credential compromises, and AI distribution drift continuously perturb production environments.",
+    controls: [
+      "Detects infrastructure, config, deployment, and AI inference perturbations across clouds",
+      "Triggers topology drift comparison against certified critical-journey baselines",
+      "Scrubs sensitive PII/PHI/PAN payloads before telemetry enters control-plane storage",
+    ],
+    platformMapping: "Handled at ingress by Edge Gateway & Discovery Service collectors",
+    scopeNote:
+      "Live customer cloud ingestion activates once read-only IAM/WIF and OpenTelemetry collectors are connected during onboarding.",
+  },
+  observe: {
+    id: "observe",
+    category: "Stage 1 · Anticipatory Loop",
+    title: "Continuous Observability",
+    badge: "Implemented in Core",
+    badgeTone: "emerald",
+    summary:
+      "Ingests read-only cloud asset inventory, Kubernetes topology, AI endpoint health, and OpenTelemetry signals with strict freshness tracking.",
+    controls: [
+      "Read-only cloud discovery across AWS, GCP, Azure, OCI, and Kubernetes clusters",
+      "Tracks signal freshness timestamps so stale metrics fail safe instead of reading green",
+      "Separates read-only observation credentials completely from recovery execution roles",
+    ],
+    platformMapping: "Discovery Service + Privacy Scrubber + Neo4j Topology Graph",
+    scopeNote:
+      "Supports multi-cloud collectors via read-only IAM/OIDC bindings configured per customer tenant.",
+  },
+  intelligence: {
+    id: "intelligence",
+    category: "Stage 2 · Anticipatory Loop",
+    title: "Resilience Intelligence & Risk Assessment",
+    badge: "Implemented in Core",
+    badgeTone: "emerald",
+    summary:
+      "Evaluates cross-layer dependency graphs across 9 fault domains to detect hidden shared points of failure and enforce sector impact tolerances.",
+    controls: [
+      "Audits failover path independence across DNS, KMS keys, IdPs, storage, and releases",
+      "Scores operational readiness across critical business journeys using deterministic rules",
+      "Optional Keras + Ray ML forecasting surfaces early risk advisories in shadow mode",
+    ],
+    platformMapping: "Graph Service + Assessment Service + Objectives Service + ML Trainer",
+    scopeNote:
+      "ML forecasting runs strictly in shadow advisory mode behind dual toggles and never overrides deterministic policy rules.",
+  },
+  decision: {
+    id: "decision",
+    category: "Stage 3 · Decision Core",
+    title: "Adaptive Decision-Making",
+    badge: "Implemented in Core",
+    badgeTone: "emerald",
+    summary:
+      "Combines service-level objectives, dependency context, and sandboxed AI advisor candidates into explainable, bounded resilience actions.",
+    controls: [
+      "Evaluates candidate recovery paths against customer SLOs and acceptable degradation bounds",
+      "Sandboxed AI advisors surface troubleshooting rationale while blocking critic objections remain visible",
+      "Preserves causal context and provenance links for every proposed action",
+    ],
+    platformMapping: "Advisory Service + Objectives Service + Catalog Service",
+    scopeNote:
+      "Advisory outputs propose ranked options only; execution requires deterministic policy and approval gates.",
+  },
+  gate: {
+    id: "gate",
+    category: "Stage 4 · Control Boundary",
+    title: "Policy & Human-Approval Gate",
+    badge: "Fail-Closed Enforced",
+    badgeTone: "emerald",
+    summary:
+      "Enforces OPA Rego deterministic safety policies and two-person separation of duties before issuing single-use signed recovery authority tokens.",
+    controls: [
+      "Pauses automation automatically (fail-closed) if telemetry signals are missing or stale",
+      "Requires independent dual-party approval for high-impact failovers and model fallbacks",
+      "Issues short-lived, single-use authorization tokens with zero credential expansion",
+    ],
+    platformMapping: "Policy Service (OPA Rego) + Identity Service (Keycloak OIDC)",
+    scopeNote:
+      "Policy guardrails and dual-approval workflows run natively inside the UACRF control plane.",
+  },
+  orchestration: {
+    id: "orchestration",
+    category: "Stage 5 · Absorption & Restoration",
+    title: "Resilience Orchestration",
+    badge: "Durable Sagas + 8-Layer Undo",
+    badgeTone: "emerald",
+    summary:
+      "Executes crash-proof Temporal workflows to contain faults or shift workloads, verifies all 8 stack layers with a synthetic user probe, and auto-reverts if any layer degrades.",
+    controls: [
+      "Re-validates live blast radius immediately prior to dispatching cloud gateway operations",
+      "Checks Compute, Kubernetes, App, Data, Security, AI, SLO, and Synthetic User Probe layers",
+      "Runs deterministic compensation rollback automatically whenever post-action checks fail",
+    ],
+    platformMapping: "Recovery Service (Temporal Workflows + Cloud Gateway Adapters)",
+    scopeNote:
+      "Durable saga execution and 8-layer verification are implemented; live customer cloud mutations require customer execution IAM roles.",
+  },
+  layers: {
+    id: "layers",
+    category: "Target Socio-Technical Stack",
+    title: "Operational System Layers",
+    badge: "3 Synchronized Domains",
+    badgeTone: "blue",
+    summary:
+      "Aligns preventive and restorative controls across Application & AI Lifecycles, Platform & Operations (K8s, CI/CD, meshes), and Cloud/Edge Infrastructure.",
+    controls: [
+      "Application & AI Lifecycle: microservices, inference endpoints, feature checks, and model fallbacks",
+      "Platform & Operations: Kubernetes scheduling, service meshes, GitOps pipelines, and incident response",
+      "Infrastructure: multi-region compute, storage replication, networking, and DNS traffic shifting",
+    ],
+    platformMapping: "Unified Dependency Graph across 10 canonical resource families",
+    scopeNote:
+      "Governance and compliance oversight wraps all three operational layers continuously.",
+  },
+  outcomes: {
+    id: "outcomes",
+    category: "Verified Assurance Output",
+    title: "Resilience & Service Outcomes",
+    badge: "Immutable Proof",
+    badgeTone: "emerald",
+    summary:
+      "Sustains essential customer journeys under stress while sealing cryptographically chained evidence bundles and auditor-ready reports.",
+    controls: [
+      "Writes SHA-256 hash-chained records to immutable Object Lock storage",
+      "Generates live OSCAL 1.1.2 exports and signed Auditor Room verification links",
+      "Dispatches HMAC-SHA256 signed CloudEvents webhooks to downstream ITSM and SIEM tools",
+    ],
+    platformMapping: "Evidence Service + Reporting Service + Outbox Event Stream",
+    scopeNote:
+      "Technical evidence assembly runs continuously; formal third-party audit sign-off remains a customer governance step.",
+  },
+  learning: {
+    id: "learning",
+    category: "Left Closed Loop · Learn & Adapt",
+    title: "Learning & Adaptation",
+    badge: "Implemented (Dual-Approved Adapt)",
+    badgeTone: "emerald",
+    summary:
+      "Closes the post-incident Learn->Adapt loop by converting verified lessons into owner-assigned proposals for policy thresholds, runbooks, and chaos drills.",
+    controls: [
+      "Blocks incident closure until SHA-256 verification digests are attached to learning items",
+      "AdaptationLifecycleService enforces dual-approval (proposer != reviewer) on every proposal",
+      "Retrains Keras 3 + Ray ML risk estimators offline behind dual feature toggles",
+    ],
+    platformMapping: "Knowledge Service + AdaptationLifecycleService + ML Trainer",
+    scopeNote:
+      "Adaptive changes require explicit human separation-of-duties approval rather than silent self-modification.",
+  },
+  governance: {
+    id: "governance",
+    category: "Right Closed Loop · Runtime Oversight",
+    title: "Governance & Compliance",
+    badge: "13 Frameworks · 15 Controls",
+    badgeTone: "emerald",
+    summary:
+      "Embeds regulatory controls, blast-radius limits, and approval authority directly inside runtime decision pathways across 13 compliance frameworks.",
+    controls: [
+      "Technical crosswalks mapped across SOC 2, ISO 27001/22301/42001, GDPR, DORA, UK PRA, PCI DSS v4.0, NIST AI RMF, HIPAA, FedRAMP, NIS2/NERC CIP & NIST SSDF",
+      "Enforces risk-tiered autonomy ceilings (Levels 0-4) and dual-person approval on high-impact actions",
+      "Continuously captures decision and control evidence into watermarked Auditor Rooms & OSCAL SSP exports",
+    ],
+    platformMapping: "Policy Service + ComplianceAssuranceService (Reporting Service)",
+    scopeNote:
+      "Technical controls and evidence bundles are generated automatically; formal CPA, 3PAO, QSA, and BAA attestations remain customer Phase E4 sign-offs.",
+  },
+  "sec-finance": {
+    id: "sec-finance",
+    category: "Critical Sector · Profile Implemented",
+    title: "Financial Services",
+    badge: "Sector Profile + DORA / PCI / SOC 2",
+    badgeTone: "emerald",
+    summary:
+      "Protects payment clearing, trading platforms, and AI fraud-scoring paths with deterministic continuity rules, dual-approval custody, and financial regulatory mappings.",
+    controls: [
+      "SectorProfileService binds Financial Services impact outcomes with DORA, SOC 2, PCI DSS v4.0 & UK PRA crosswalks",
+      "Audits hidden shared HSM/KMS keys, identity providers, and settlement database bottlenecks",
+      "Caps bounded autonomy at Level 3 with mandatory dual-human approval for irreversible transaction controls",
+    ],
+    platformMapping: "SectorProfileService (FINANCIAL_SERVICES) + EU DORA / PCI DSS / SOC 2",
+    scopeNote:
+      "Technical sector profile, autonomy guardrails, and compliance mappings run natively; QSA Cardholder Data scans and live regulator filings belong to Phase E4 rollout.",
+  },
+  "sec-health": {
+    id: "sec-health",
+    category: "Critical Sector · Profile Implemented",
+    title: "Healthcare Systems",
+    badge: "Sector Profile + HIPAA / ISO 42001",
+    badgeTone: "emerald",
+    summary:
+      "Safeguards EHR availability, clinical workflows, and diagnostic AI systems with pre-storage PHI redaction, model drift demotion, and Level 2 autonomy ceiling.",
+    controls: [
+      "Redacts PHI/PII automatically at ingress before telemetry touches control-plane storage",
+      "Maps safeguards and model drift demotion directly to HIPAA, ISO 42001 & NIST AI RMF controls",
+      "Caps automated autonomy at Level 2 so clinical AI changes remain clinician/operator-gated",
+    ],
+    platformMapping: "SectorProfileService (HEALTHCARE) + Privacy Scrubber + HIPAA / ISO 42001",
+    scopeNote:
+      "Sector configuration and PHI controls run natively; customer BAA execution and external HITRUST review occur during customer onboarding.",
+  },
+  "sec-gov": {
+    id: "sec-gov",
+    category: "Critical Sector · Profile Implemented",
+    title: "Government Infrastructure",
+    badge: "Sector Profile + FedRAMP / OSCAL",
+    badgeTone: "emerald",
+    summary:
+      "Supports citizen service continuity, identity sovereignty, and OSCAL 1.1.2 evidence packaging with FIPS 3072-bit RSA profiles and Level 2 autonomy ceiling.",
+    controls: [
+      "Produces OSCAL 1.1.2 artifacts mapped to FedRAMP, NIST SSDF, ISO 27001 & ISO 22301 controls",
+      "Enforces PostgreSQL row-level isolation and separation of read discovery from recovery roles",
+      "Applies 3072-bit RSA FIPS crypto profile and immutable Object Lock authority trails",
+    ],
+    platformMapping: "SectorProfileService (GOVERNMENT) + FedRAMP / NIST SSDF / OSCAL",
+    scopeNote:
+      "Technical controls and OSCAL SSP export run natively; formal 3PAO assessment and physical hardware FIPS HSM validation depend on deployment environment.",
+  },
+  "sec-telecom": {
+    id: "sec-telecom",
+    category: "Critical Sector · Profile Implemented",
+    title: "Telecommunications",
+    badge: "Sector Profile + NIS2 / ISO 22301",
+    badgeTone: "blue",
+    summary:
+      "Governs multi-cluster Kubernetes, DNS, and gateway failover paths with bounded blast radius, 8-layer probe verification, and EU NIS2 / ISO 22301 mappings.",
+    controls: [
+      "Tracks cross-region cluster, DNS, and gateway coupling through the Neo4j dependency graph",
+      "Validates service restoration through live 8-layer probes and automatic rollback compensation",
+      "Maps continuity and fail-closed controls to EU NIS2, ISO 22301 & SOC 2 crosswalks",
+    ],
+    platformMapping: "SectorProfileService (TELECOMMUNICATIONS) + K8s/DNS Adapters + NIS2",
+    scopeNote:
+      "Models cloud/K8s and edge control-plane workloads natively; specialized RAN/carrier hardware equipment integration requires dedicated telecom connectors.",
+  },
+  "sec-energy": {
+    id: "sec-energy",
+    category: "Critical Sector · Profile Implemented",
+    title: "Energy & Industrial Systems",
+    badge: "Sector Profile + NERC CIP / NIS2",
+    badgeTone: "blue",
+    summary:
+      "Enforces strict fail-closed handling on stale telemetry and human-gated Level 2 boundary controls mapped to NERC CIP and EU NIS2.",
+    controls: [
+      "Halts automation fail-closed whenever signals go stale or missing across cyber-physical boundaries",
+      "Keeps human approval mandatory (max autonomy Level 2) before executing cross-domain actions",
+      "Maps operational recovery and incident learning closure directly to NERC CIP / EU NIS2 controls",
+    ],
+    platformMapping: "SectorProfileService (ENERGY_INDUSTRIAL) + Fail-Closed OPA + NERC CIP",
+    scopeNote:
+      "Models cloud-side resilience, boundary isolation, and governance natively; direct OT/SCADA fieldbus controllers sit outside cloud adapters.",
+  },
+};
+
+const CORE_STAGES: {
+  id: LandscapeNodeId;
+  step: string;
+  label: string;
+  sublabel: string;
+  icon: typeof Activity;
+}[] = [
+  {
+    id: "observe",
+    step: "01",
+    label: "Continuous Observability",
+    sublabel: "Multi-cloud read discovery · OTel · Freshness checks",
+    icon: Activity,
+  },
+  {
+    id: "intelligence",
+    step: "02",
+    label: "Resilience Intelligence & Risk Assessment",
+    sublabel: "9-domain independence graph · Shadow ML risk",
+    icon: Cpu,
+  },
+  {
+    id: "decision",
+    step: "03",
+    label: "Adaptive Decision-Making",
+    sublabel: "SLO evaluation · Sandboxed AI advisor candidates",
+    icon: BrainCircuit,
+  },
+  {
+    id: "gate",
+    step: "04",
+    label: "Policy & Human-Approval Gate",
+    sublabel: "OPA Rego fail-closed rules · Dual-person token release",
+    icon: Lock,
+  },
+  {
+    id: "orchestration",
+    step: "05",
+    label: "Resilience Orchestration",
+    sublabel: "Durable Temporal sagas · 8-layer probe & auto-undo",
+    icon: GitBranch,
+  },
+];
+
+const SECTORS: {
+  id: LandscapeNodeId;
+  label: string;
+  sub: string;
+  icon: typeof Landmark;
+}[] = [
+  { id: "sec-finance", label: "Financial Services", sub: "DORA · PCI · SOC 2", icon: Landmark },
+  { id: "sec-health", label: "Healthcare", sub: "HIPAA · ISO 42001", icon: HeartPulse },
+  { id: "sec-gov", label: "Government", sub: "FedRAMP · OSCAL", icon: Building2 },
+  { id: "sec-telecom", label: "Telecommunications", sub: "NIS2 · K8s Edge", icon: Radio },
+  { id: "sec-energy", label: "Energy & Industrial", sub: "NERC CIP · NIS2", icon: Factory },
+];
+
+export function UacrfOperatingLandscape() {
+  const [selected, setSelected] = useState<LandscapeNodeId>("gate");
+  const active = NODE_SPECS[selected];
+
+  const badgeStyles: Record<NodeSpec["badgeTone"], string> = {
+    emerald: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    blue: "border-blue-200 bg-blue-50 text-blue-800",
+    slate: "border-slate-200 bg-slate-100 text-slate-700",
+    amber: "border-amber-200 bg-amber-50 text-amber-800",
+  };
+
+  const buttonRing = (id: LandscapeNodeId) =>
+    selected === id
+      ? "border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/50 shadow-sm"
+      : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70";
+
+  return (
+    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+      {/* Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-slate-50/80 px-6 py-4">
+        <div>
+          <p className="text-[11px] font-bold tracking-widest text-emerald-700 uppercase">
+            UACRF Operating Model · NJBEI 2026 Landscape
+          </p>
+          <h3 className="font-display mt-0.5 text-lg font-bold text-slate-950 sm:text-xl">
+            Interactive Closed-Loop Architecture &amp; Critical Sector Map
+          </h3>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            Implemented in Core Services
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-blue-500" />
+            Crosswalk / Advisory Layer
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-slate-400" />
+            Click any block to inspect
+          </span>
+        </div>
+      </div>
+
+      {/* Main Split: Left Architecture Landscape + Right Grounded Inspector */}
+      <div className="grid gap-0 lg:grid-cols-12">
+        {/* DIAGRAM CANVAS (7 cols) */}
+        <div className="bg-slate-50/40 p-5 sm:p-6 lg:col-span-7 lg:border-r lg:border-slate-200">
+          {/* Top External Trigger */}
+          <div className="flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() => setSelected("threats")}
+              className={`w-full max-w-md rounded-xl border px-4 py-2.5 text-center transition ${
+                selected === "threats"
+                  ? "border-amber-500 bg-amber-50 ring-2 ring-amber-500/20"
+                  : "border-amber-200 bg-amber-50/60 hover:border-amber-300"
+              }`}
+            >
+              <div className="flex items-center justify-center gap-2 text-xs font-bold text-amber-900">
+                <ShieldAlert className="h-4 w-4 text-amber-600" />
+                External Threats &amp; Operational Changes
+              </div>
+              <p className="mt-0.5 text-[11px] text-amber-800/80">
+                Disturbances · regional failures · config drift · AI degradation
+              </p>
+            </button>
+            <div className="my-1.5 flex items-center gap-1.5 text-[10px] font-medium text-slate-500">
+              <ArrowDown className="h-3.5 w-3.5 text-slate-400" />
+              <span>Continuous signals &amp; perturbations</span>
+            </div>
+          </div>
+
+          {/* UACRF Framework Boundary */}
+          <div className="rounded-2xl border-2 border-slate-300 bg-white p-3.5 shadow-inner sm:p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-800 uppercase">
+                UACRF Framework Boundary
+              </span>
+              <span className="text-[11px] font-medium text-slate-500">
+                Out-of-Band Multi-Cloud Control Plane
+              </span>
+            </div>
+
+            {/* 3-Column Closed Loop: Learning Rail | Core Stack | Governance Rail */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+              {/* Left Rail: Learning & Adaptation */}
+              <button
+                type="button"
+                onClick={() => setSelected("learning")}
+                className={`flex flex-row items-center justify-between gap-2 rounded-xl border p-3 text-left transition sm:col-span-2 sm:flex-col sm:justify-center sm:text-center ${
+                  selected === "learning"
+                    ? "border-blue-500 bg-blue-50 ring-2 ring-blue-500/20"
+                    : "border-blue-200 bg-blue-50/50 hover:border-blue-300"
+                }`}
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                  <RefreshCw className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-blue-950">Learning &amp; Adaptation</p>
+                  <p className="mt-1 text-[10px] leading-snug text-blue-800/80">
+                    Runbooks, thresholds &amp; shadow ML calibration
+                  </p>
+                </div>
+              </button>
+
+              {/* Center Spine: 5 Pipeline Stages + 3 System Layers + Outcomes */}
+              <div className="space-y-1.5 sm:col-span-8">
+                {CORE_STAGES.map((stage) => {
+                  const Icon = stage.icon;
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      onClick={() => setSelected(stage.id)}
+                      className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left transition ${buttonRing(
+                        stage.id,
+                      )}`}
+                    >
+                      <div
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
+                          selected === stage.id
+                            ? "bg-emerald-600 text-white"
+                            : "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate text-xs font-bold text-slate-900">
+                            {stage.step}. {stage.label}
+                          </span>
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                        </div>
+                        <p className="truncate text-[10px] text-slate-500">{stage.sublabel}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+
+                {/* Operational System Layers (3-up box) */}
+                <button
+                  type="button"
+                  onClick={() => setSelected("layers")}
+                  className={`w-full rounded-xl border p-2.5 text-left transition ${
+                    selected === "layers"
+                      ? "border-blue-500 bg-blue-50/70 ring-2 ring-blue-500/20"
+                      : "border-slate-200 bg-slate-50 hover:border-slate-300"
+                  }`}
+                >
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-800">
+                      <Layers className="h-3.5 w-3.5 text-blue-600" />
+                      Operational System Layers
+                    </span>
+                    <span className="text-[10px] font-semibold text-blue-700">3 Coupled Tiers</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5 text-center">
+                    {[
+                      { label: "Application & AI Lifecycle", icon: Sparkles },
+                      { label: "Platform & Operations", icon: Server },
+                      { label: "Infrastructure Layer", icon: Layers },
+                    ].map((layer) => {
+                      const LayerIcon = layer.icon;
+                      return (
+                        <div
+                          key={layer.label}
+                          className="rounded-lg border border-slate-200 bg-white px-1.5 py-1.5 text-[10px] font-semibold text-slate-700"
+                        >
+                          <LayerIcon className="mx-auto mb-0.5 h-3 w-3 text-slate-500" />
+                          {layer.label}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </button>
+
+                {/* Resilience & Service Outcomes */}
+                <button
+                  type="button"
+                  onClick={() => setSelected("outcomes")}
+                  className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${buttonRing(
+                    "outcomes",
+                  )}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                      <FileCheck2 className="h-3.5 w-3.5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-900">
+                        Resilience &amp; Service Outcomes
+                      </p>
+                      <p className="text-[10px] text-slate-500">
+                        Verified continuity · Object Lock digests · OSCAL &amp; signed webhooks
+                      </p>
+                    </div>
+                  </div>
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                    Proof
+                  </span>
+                </button>
+              </div>
+
+              {/* Right Rail: Governance & Compliance */}
+              <button
+                type="button"
+                onClick={() => setSelected("governance")}
+                className={`flex flex-row items-center justify-between gap-2 rounded-xl border p-3 text-left transition sm:col-span-2 sm:flex-col sm:justify-center sm:text-center ${
+                  selected === "governance"
+                    ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/20"
+                    : "border-emerald-200 bg-emerald-50/40 hover:border-emerald-300"
+                }`}
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                  <Scale className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-emerald-950">
+                    Governance &amp; Compliance
+                  </p>
+                  <p className="mt-1 text-[10px] leading-snug text-emerald-900/75">
+                    Authority tiers, 13 frameworks &amp; immutable audit trail
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          {/* Connector to Protected Critical Digital Services */}
+          <div className="my-2 flex items-center justify-center gap-1.5 text-[10px] font-medium text-slate-500">
+            <ArrowDown className="h-3.5 w-3.5 text-emerald-600" />
+            <span>Sustained essential digital service delivery across critical sectors</span>
+          </div>
+
+          {/* Bottom Bar: 5 Critical Digital Infrastructure Sectors */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-3">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-[11px] font-bold tracking-wider text-slate-800 uppercase">
+                Protected Critical Digital Services (5 Sector Profiles)
+              </span>
+              <span className="text-[10px] text-slate-500">Select a sector to inspect profile</span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
+              {SECTORS.map((sec) => {
+                const SecIcon = sec.icon;
+                const isSel = selected === sec.id;
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    onClick={() => setSelected(sec.id)}
+                    className={`rounded-xl border px-2 py-2 text-center transition ${
+                      isSel
+                        ? "border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-600/20"
+                        : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-white"
+                    }`}
+                  >
+                    <SecIcon
+                      className={`mx-auto h-4 w-4 ${isSel ? "text-blue-600" : "text-slate-600"}`}
+                    />
+                    <p className="mt-1 text-[11px] leading-tight font-bold">{sec.label}</p>
+                    <p className="mt-0.5 text-[9px] font-medium text-slate-500">{sec.sub}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* INSPECTOR PANEL (5 cols) */}
+        <div className="flex flex-col justify-between bg-white p-6 sm:p-7 lg:col-span-5">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-bold tracking-widest text-slate-500 uppercase">
+                {active.category}
+              </span>
+              <span
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                  badgeStyles[active.badgeTone]
+                }`}
+              >
+                {active.badge}
+              </span>
+            </div>
+
+            <h4 className="font-display mt-3 text-2xl font-bold text-slate-950">{active.title}</h4>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">{active.summary}</p>
+
+            <div className="mt-6">
+              <p className="text-xs font-bold tracking-wider text-slate-800 uppercase">
+                Verified Capabilities &amp; Boundaries
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {active.controls.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <p className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+                Platform Mapping
+              </p>
+              <p className="mt-1 text-xs font-semibold text-slate-900">{active.platformMapping}</p>
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{active.scopeNote}</p>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+            <Link
+              href="/platform#landscape"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              See Customer Cloud Integration <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/trust"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-950"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-blue-600" /> Inspect Trust &amp; Controls
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
