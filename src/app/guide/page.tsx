@@ -273,8 +273,8 @@ export default function GuidePage() {
                 code={`docker compose up -d postgres neo4j neo4j-init redpanda \\\n  minio minio-init keycloak opa temporal otel-collector`}
               />
               <GuideCopyCode
-                label="Step 2 · Boot Live UACRF Stack (Gateway :8080, Portal :8081, Workbench :8490)"
-                code={`docker compose --profile uacrf up -d --build edge-gateway experience-ui chaos-workbench catalog-service\n# Or boot all 14 UACRF microservices + workbench:\ndocker compose --profile uacrf up -d --build`}
+                label="Step 2 · Boot Full Live UACRF Stack (All 14 Services + Gateway :8080, Portal :8081, Workbench :8490)"
+                code={`docker compose --profile uacrf up -d --build\n# Local / non-prod evaluation only; production deploys via Helm (Option B)`}
               />
               <GuideCopyCode
                 label="Step 3 · Run Full Maven + Testcontainers Suite"
