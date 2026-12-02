@@ -1,6 +1,6 @@
 # UACRF Public Website & Remote Operator Command Desk (`uacrf-website`)
 
-Standalone enterprise web application for **UACRF (Unified Adaptive Cloud Resilience Framework)** — decoupled from the AGPL-3.0 Java control plane for zero blast radius, SEO speed, and independent deployment.
+Standalone enterprise web application for **UACRF (Unified Adaptive Cloud Resilience Framework)** — maintained in its own private repository ([`fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework-website`](https://github.com/fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework-website)) and decoupled from the AGPL-3.0 Java control plane ([`fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework`](https://github.com/fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework)) for zero blast radius, SEO speed, and independent deployment.
 
 ## Features
 - **Public Brand & Product Showcase (`/` · `/platform` · `/trust`):** Light Slate & Emerald executive UI showcasing **Assess · Control · Recover · Evidence**, fail-closed governance, and multi-framework Trust Center (`SOC 2`, `ISO 27001/22301/42001`, `EU DORA`, `HIPAA`, `FedRAMP`).
