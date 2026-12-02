@@ -168,13 +168,13 @@ export default function HomePage() {
                   Beyond &ldquo;200 OK&rdquo;
                 </span>
               </div>
-              <p className="font-display mt-3 text-3xl font-bold text-slate-950">&lt; 60s</p>
+              <p className="font-display mt-3 text-3xl font-bold text-slate-950">8-Layer Gate</p>
               <h3 className="mt-1 text-base font-bold text-slate-950">
-                8-Layer Customer Verification &amp; Undo
+                Post-Recovery Verification &amp; Auto-Undo
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                 Verifies infrastructure through real synthetic checkout probes after recovery—and
-                automatically restores prior state in under a minute if live journeys fail.
+                automatically invokes compensation rollback if live journeys degrade.
               </p>
             </div>
 

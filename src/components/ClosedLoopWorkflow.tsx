@@ -35,7 +35,7 @@ const PHASES = [
     summary:
       "Production failovers halt cleanly whenever health signals lag, enforce independent two-person approval, verify live customer checkout post-cutover, and automatically revert within seconds if probes degrade.",
     inputs: ["Two-Person Signed Token", "Live Pre-Flight Blast Check", "End-to-End Synthetic Probes"],
-    outputs: ["Bounded Failover Execution", "< 60s Automatic Safe Rollback", "Zero Self-Approved Changes"],
+    outputs: ["Bounded Failover Execution", "Deterministic Auto-Rollback on Failure", "Zero Self-Approved Changes"],
   },
   {
     id: "prove",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  Activity,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -8,47 +9,50 @@ import {
   GitBranch,
   Lock,
   Minus,
+  RotateCcw,
+  ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
 import { ClosedLoopWorkflow } from "@/components/ClosedLoopWorkflow";
+import { CustomerLandscapeDiagram } from "@/components/CustomerLandscapeDiagram";
 import { RecoveryPipelineExplorer } from "@/components/RecoveryPipelineExplorer";
 
 const COMPARISON_ROWS = [
   {
-    feature: "Read-only 9-domain dependency discovery",
+    feature: "Read-only 9-domain dependency discovery (AWS, GCP, Azure, OCI)",
     pilot: true,
     enterprise: true,
-    sovereign: true,
+    regulated: true,
   },
   {
-    feature: "Shared encryption key, IdP & vendor detection",
+    feature: "Shared encryption key, IdP, DNS & vendor detection",
     pilot: true,
     enterprise: true,
-    sovereign: true,
+    regulated: true,
   },
   {
-    feature: "Continuous release drift & pre-deploy guardrails",
+    feature: "Continuous release drift & OPA Rego policy guardrails",
     pilot: false,
     enterprise: true,
-    sovereign: true,
+    regulated: true,
   },
   {
-    feature: "Two-person recovery gates & < 60s auto-rollback",
+    feature: "Two-person recovery gates & 8-layer Temporal auto-rollback",
     pilot: false,
     enterprise: true,
-    sovereign: true,
+    regulated: true,
   },
   {
-    feature: "Watermarked Auditor Rooms & OSCAL exports",
-    pilot: "Sample",
+    feature: "Out-of-band Helm + Istio STRICT mTLS customer-cloud placement",
+    pilot: false,
     enterprise: true,
-    sovereign: true,
+    regulated: true,
   },
   {
-    feature: "Single-tenant VPC & customer-managed FIPS keys",
+    feature: "Air-gappable Helm templates, Deterministic LLM & FIPS RSA-3072 profile",
     pilot: false,
     enterprise: false,
-    sovereign: true,
+    regulated: true,
   },
 ];
 
@@ -70,22 +74,35 @@ export default function PlatformPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
-              <ShieldCheck className="h-3.5 w-3.5" /> Platform Deep Dive
+              <ShieldCheck className="h-3.5 w-3.5" /> Operational Resilience Platform
             </div>
             <h1 className="font-display mt-4 text-4xl font-bold text-slate-950 sm:text-5xl lg:text-6xl">
-              Every failover verified end-to-end before traffic trusts it.
+              Stop failed cloud failovers before customer traffic feels them.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Explore the closed-loop UACRF workflow, simulate 8-layer post-recovery probes, review
-              supported integrations, and compare deployment editions.
+              See the engineering benefits UACRF brings to reliability and platform teams, how the
+              out-of-band control plane connects into your cloud estate, and how 8-layer recovery
+              verification prevents blind cutovers.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-2.5 text-xs font-semibold">
               <a
+                href="#benefits"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+              >
+                Core Engineering Benefits
+              </a>
+              <a
+                href="#landscape"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+              >
+                Environment Landscape
+              </a>
+              <a
                 href="#workflow"
                 className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
               >
-                4-Stage Workflow
+                Operational Workflow
               </a>
               <a
                 href="#recovery"
@@ -94,54 +111,115 @@ export default function PlatformPage() {
                 8-Layer Recovery Safety
               </a>
               <a
-                href="#integrations"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                Integrations Hub
-              </a>
-              <a
                 href="#editions"
                 className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
               >
-                Editions &amp; Comparison
+                Deployment Models
               </a>
             </div>
           </div>
         </div>
       </section>
 
+      {/* REAL ENGINEERING & RELIABILITY BENEFITS */}
+      <section id="benefits" className="light-grid px-6 pt-16 pb-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+              Why Platform Teams Adopt UACRF
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+              Built to eliminate silent failover traps and risky crisis execution.
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                icon: GitBranch,
+                title: "Expose Hidden Shared Bottlenecks Early",
+                desc: "Discover whether primary and disaster recovery paths secretly share a KMS key, DNS provider, identity provider, CI/CD release, or AI vendor before a real outage hits.",
+              },
+              {
+                icon: ShieldAlert,
+                title: "End False-Green Monitoring Confidence",
+                desc: "When telemetry collectors lag or drop, dashboards can stay stale green. UACRF fails safely to hold unsafe automation until live signals confirm health.",
+              },
+              {
+                icon: RotateCcw,
+                title: "Automatic Rollback Beyond '200 OK'",
+                desc: "Temporary cloud API success doesn't guarantee checkout works. UACRF verifies 8 layers—from compute up through live customer probes—and reverts on failure.",
+              },
+              {
+                icon: Cloud,
+                title: "Out-of-Band Control Plane Resilience",
+                desc: "Designed to run separate from your primary production workload clusters (Helm + Istio STRICT mTLS) so a single region failure doesn't disable your recovery controls.",
+              },
+              {
+                icon: Activity,
+                title: "Drift Detection on Live Topology",
+                desc: "Continuously reconciles real cloud inventory against your certified dependency graph to catch silent out-of-band configuration changes automatically.",
+              },
+              {
+                icon: Cpu,
+                title: "Safe AI Triage Without Risky Writes",
+                desc: "Advisors summarize root cause using privacy-scrubbed prompts across Vertex, Bedrock, OpenAI, Azure, or OCI GenAI—while strict policy gates keep execution control.",
+              },
+            ].map((benefit) => (
+              <div
+                key={benefit.title}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-emerald-300"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <benefit.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-bold text-slate-950">{benefit.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">{benefit.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INTERACTIVE CUSTOMER ENVIRONMENT LANDSCAPE */}
+      <section id="landscape" className="light-grid px-6 py-8">
+        <div className="mx-auto max-w-7xl">
+          <CustomerLandscapeDiagram />
+        </div>
+      </section>
+
       {/* CLOSED-LOOP 4-STAGE PLATFORM WORKFLOW */}
-      <section id="workflow" className="light-grid px-6 pt-16 pb-10">
+      <section id="workflow" className="light-grid px-6 py-8">
         <div className="mx-auto max-w-7xl">
           <ClosedLoopWorkflow />
         </div>
       </section>
 
       {/* INTERACTIVE 8-LAYER RECOVERY VERIFICATION */}
-      <section id="recovery" className="light-grid px-6 pt-6 pb-16">
+      <section id="recovery" className="light-grid px-6 pt-8 pb-16">
         <div className="mx-auto max-w-7xl">
           <RecoveryPipelineExplorer />
         </div>
       </section>
 
-      {/* CONNECTED INTEGRATIONS HUB */}
+      {/* VERIFIED STACK & ADAPTERS */}
       <section id="integrations" className="border-y border-slate-200 bg-white px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
-                Ecosystem Compatibility
+                Verified Stack &amp; Adapters
               </p>
               <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-                Connects to your existing clouds, pipelines, and GRC tools in minutes.
+                Connects directly into your cloud accounts, Kubernetes clusters, and AI gateways.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Zero agents on production application workloads. Authenticate cleanly over read-only
-                cloud roles and signed webhooks.
+                Uses read-only credential providers, OpenTelemetry instrumentation, Terraform
+                discovery templates, Helm/Istio charts, and HMAC-signed webhooks.
               </p>
             </div>
             <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
-              Typical Pilot Setup: &lt; 15 Minutes
+              No Proprietary Pod Agents Required
             </span>
           </div>
 
@@ -155,40 +233,40 @@ export default function PlatformPage() {
                   "Google Cloud & GKE",
                   "Microsoft Azure & AKS",
                   "Oracle Cloud & OKE",
-                  "Multi-cluster Ingress & DNS",
+                  "Kubernetes Workload Rollback",
                 ],
               },
               {
                 icon: GitBranch,
-                title: "Observability & GitOps",
+                title: "Telemetry, IaC & Policy",
                 items: [
-                  "Datadog & New Relic",
-                  "OpenTelemetry & Prometheus",
-                  "ArgoCD & Flux CD",
-                  "Terraform & CloudFormation",
-                  "PagerDuty & Slack Workflows",
+                  "OpenTelemetry Collector",
+                  "Prometheus & Actuator Metrics",
+                  "Terraform Discovery Modules",
+                  "Helm Charts + Istio STRICT mTLS",
+                  "OPA Rego + Temporal Workflows",
                 ],
               },
               {
                 icon: Lock,
                 title: "Identity & Key Custody",
                 items: [
-                  "Okta & SAML / OIDC SSO",
-                  "Microsoft Entra ID",
-                  "AWS KMS, Cloud KMS & HSM",
+                  "Keycloak OAuth2 / OIDC SSO",
+                  "PostgreSQL Row-Level Isolation",
+                  "Cloud KMS & 3072-Bit RSA Profile",
                   "Two-Person Approval Gates",
-                  "Tamper-Proof Audit Vaults",
+                  "S3 Object Lock Vault Support",
                 ],
               },
               {
                 icon: Cpu,
-                title: "AI Safety & Compliance",
+                title: "AI Gateways & Event Output",
                 items: [
-                  "Vertex AI, Bedrock & OpenAI",
-                  "Model Drift & PII Redaction",
-                  "OSCAL 1.1.2 Automated SSP",
-                  "Drata, Vanta & ServiceNow GRC",
-                  "Signed Audit Event Feeds",
+                  "Google Vertex AI & AWS Bedrock",
+                  "Azure OpenAI, OpenAI & OCI GenAI",
+                  "PII, PHI & Card-Field Redaction",
+                  "Optional Shadow Keras/Ray ML",
+                  "HMAC CloudEvents + OSCAL Export",
                 ],
               },
             ].map((group) => (
@@ -214,16 +292,24 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      {/* DEPLOYMENT EDITIONS + MATRIX */}
+      {/* DEPLOYMENT MODELS + MATRIX */}
       <section id="editions" className="px-6 py-20">
         <div className="mx-auto max-w-7xl space-y-12">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
-              Deployment Editions
-            </p>
-            <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-              Start with one critical journey or deploy enterprise-wide.
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+                Deployment Topologies
+              </p>
+              <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
+                Flexible placement from read-only pilot to isolated customer clouds.
+              </h2>
+            </div>
+            <Link
+              href="/trust"
+              className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+            >
+              View compliance &amp; audit details in Trust Center &rarr;
+            </Link>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3">
@@ -231,12 +317,12 @@ export default function PlatformPage() {
               {
                 name: "Readiness Assessment",
                 tag: "Read-Only Pilot",
-                desc: "Prove failover independence for a single Tier-1 customer journey with zero write access.",
+                desc: "Prove failover independence across 9 fault domains for a priority customer journey without write access.",
                 features: [
-                  "Automated 9-domain dependency map",
-                  "Shared-fate bottleneck findings report",
-                  "Board & regulator readiness scorecard",
-                  "30-day sandbox onboarding support",
+                  "Read-only cloud credential inventory",
+                  "Shared-fate KMS, IdP & DNS findings",
+                  "Signed continuity readiness certificate",
+                  "Zero workload disruption",
                 ],
                 cta: "Book Readiness Assessment",
                 href: "/request?type=PILOT_ASSESSMENT",
@@ -244,29 +330,29 @@ export default function PlatformPage() {
               },
               {
                 name: "Enterprise Control Plane",
-                tag: "Most Popular",
-                desc: "Full continuous assessment, release policy guardrails, guided recovery, and Assurance Rooms.",
+                tag: "SaaS or Customer Cloud",
+                desc: "Continuous dependency mapping, OPA policy guardrails, and crash-proof Temporal recovery with 8-layer auto-rollback.",
                 features: [
-                  "Unlimited customer journeys & multi-cloud coverage",
-                  "Two-person recovery custody & auto-rollback",
-                  "Live watermarked Auditor Assurance Rooms",
-                  "24/7 engineering support & custom GRC webhooks",
+                  "Multi-tenant PostgreSQL RLS isolation or dedicated stack",
+                  "Deployable on AWS, GCP, Azure, or OCI via Helm + Terraform",
+                  "Two-person recovery approvals & live blast check",
+                  "HMAC CloudEvents webhooks & audit evidence exports",
                 ],
                 cta: "Request Implementation",
                 href: "/request?type=IMPLEMENTATION",
                 highlight: true,
               },
               {
-                name: "Dedicated / Sovereign Vault",
-                tag: "Single-Tenant VPC",
-                desc: "Customer-hosted or single-tenant VPC deployment with customer-managed HSM encryption.",
+                name: "Regulated Boundary Edition",
+                tag: "Strict Isolation Profile",
+                desc: "Separated boundary deployment engineered with 3072-bit RSA FIPS crypto profiles and offline deterministic AI mode.",
                 features: [
-                  "In-VPC or air-gapped sovereign deployment",
-                  "Customer-managed FIPS 140-3 encryption keys",
-                  "Custom OSCAL & FedRAMP artifact pipelines",
-                  "Dedicated technical solutions architect",
+                  "Air-gappable Helm & NetworkPolicy / Istio mTLS bundle",
+                  "3072-bit RSA FIPS crypto profile support",
+                  "Offline deterministic AI mode (no external LLM calls)",
+                  "CycloneDX SBOM & Trivy supply-chain verification",
                 ],
-                cta: "Scope Sovereign Rollout",
+                cta: "Scope Regulated Rollout",
                 href: "/request?type=ARCHITECTURE_REVIEW",
                 highlight: false,
               },
@@ -333,7 +419,7 @@ export default function PlatformPage() {
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
             <div className="border-b border-slate-200 bg-slate-50 px-6 py-4">
               <h3 className="font-display text-base font-bold text-slate-950">
-                Capability Matrix Across Editions
+                Capability Matrix Across Deployment Models
               </h3>
             </div>
             <div className="overflow-x-auto">
@@ -345,7 +431,7 @@ export default function PlatformPage() {
                     <th className="px-4 py-3.5 text-center font-semibold text-emerald-700">
                       Enterprise
                     </th>
-                    <th className="px-4 py-3.5 text-center font-semibold">Sovereign VPC</th>
+                    <th className="px-4 py-3.5 text-center font-semibold">Regulated Boundary</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -359,7 +445,7 @@ export default function PlatformPage() {
                         <CellValue val={row.enterprise} />
                       </td>
                       <td className="px-4 py-3.5 text-center">
-                        <CellValue val={row.sovereign} />
+                        <CellValue val={row.regulated} />
                       </td>
                     </tr>
                   ))}

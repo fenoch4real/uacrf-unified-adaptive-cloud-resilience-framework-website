@@ -126,7 +126,7 @@ export function RecoveryPipelineExplorer() {
           <div>
             <p className="font-bold">
               {failedLayer !== null
-                ? `Layer ${failedLayer} (${STAGES[failedLayer - 1]?.name}) Failed — Automatic Rollback Executed in 18.4s`
+                ? `Layer ${failedLayer} (${STAGES[failedLayer - 1]?.name}) Failed — Automatic Compensation Rollback Executed`
                 : "All 8 Proof Layers Verified — Recovery Signed & Sealed"}
             </p>
             <p className="mt-0.5 text-xs opacity-85">

@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 const FAQS = [
   {
     q: "Do we need to install invasive agents on our production servers or Kubernetes nodes?",
-    a: "No. UACRF connects via read-only cloud IAM roles, Kubernetes discovery APIs, and existing observability webhooks (Datadog, OpenTelemetry, Prometheus, PagerDuty) so onboarding adds zero runtime overhead to application pods.",
+    a: "No. UACRF connects via read-only cloud credential adapters, OpenTelemetry collectors, Kubernetes discovery, and webhook/inventory APIs—requiring zero proprietary pod agents on application workloads.",
   },
   {
     q: "What permissions does UACRF require during initial assessment?",
@@ -21,8 +21,8 @@ const FAQS = [
     a: "Never. AI advisors operate strictly inside privacy and security firewalls to speed up investigation and highlight risk. Deterministic policy checks and independent human custody always hold final authority.",
   },
   {
-    q: "Can UACRF run inside our own VPC or sovereign cloud boundary?",
-    a: "Yes. Organizations in financial clearing, healthcare, and public sectors can deploy the Dedicated / Sovereign Vault edition inside their own single-tenant VPC with customer-managed FIPS 140-3 keys.",
+    q: "Can UACRF run inside our own cloud boundary or an air-gapped environment?",
+    a: "Yes. UACRF includes Terraform discovery modules and Helm deployment templates (with Kubernetes NetworkPolicy and Istio STRICT mTLS) supporting multi-cloud hosting as well as offline deterministic AI mode and 3072-bit RSA FIPS crypto profiles.",
   },
 ];
 
