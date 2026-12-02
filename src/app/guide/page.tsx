@@ -67,6 +67,51 @@ const TRAINING_PILLARS = [
   },
 ];
 
+const CURRICULUM_MODULES = [
+  {
+    level: "Level 0 · Beginner",
+    title: "Module 00 · Cloud & Resilience Primer",
+    file: "docs/training/00_START_HERE_ABSOLUTE_BEGINNERS_PRIMER.md",
+    summary:
+      "Zero prerequisites: how servers, APIs, containers, Neo4j vs. Postgres, SLI/SLO/RTO/RPO work, a 10-minute UI click-through, and complete glossary.",
+  },
+  {
+    level: "Level 1 · Core",
+    title: "Module 01 · Foundations & Why UACRF Exists",
+    file: "docs/training/01_FOUNDATIONS_AND_WHY_UACRF_EXISTS.md",
+    summary:
+      "The 4 non-negotiable engineering pillars, Advice != Authority, Fail-Closed UNKNOWN, FORCE RLS tenant isolation, and commercial product SKUs.",
+  },
+  {
+    level: "Level 2A · Ingestion",
+    title: "Module 02 · Discovery, Sectors, Evidence & Graph",
+    file: "docs/training/02_DEEP_DIVE_INGESTION_EVIDENCE_AND_GRAPH.md",
+    summary:
+      "S01 30s delegation JWTs, S02 5 Critical Sector autonomy caps, S03 4-cloud read-only polling + PII scrubbers, S04 WORM proof, and S06 Neo4j drift.",
+  },
+  {
+    level: "Level 2B · Recovery",
+    title: "Module 03 · Rules, Assessments, OPA & Temporal",
+    file: "docs/training/03_DEEP_DIVE_CONTROL_POLICY_AND_DURABLE_RECOVERY.md",
+    summary:
+      "S05 deterministic rules, P5 9-axis shared-fate analysis, P1 RS256 envelopes, S10 OPA fail-closed + 409 widening check, and S11 8-layer auto-undo.",
+  },
+  {
+    level: "Level 3 · AI & Audit",
+    title: "Module 04 · AI Dissent, ML, OSCAL & Dual Lab",
+    file: "docs/training/04_DEEP_DIVE_AI_SAFETY_ASSURANCE_AND_UI.md",
+    summary:
+      "S09 P7 non-majority Critic dissent, S08 Learn->Adapt dual approvals, Keras 3 + Ray drift auto-demotion, S14 OSCAL 1.1.2, and Browser + CLI lab.",
+  },
+  {
+    level: "Level 4–5 · Expert",
+    title: "Module 05 · Production Helm, Rego & Incident Drills",
+    file: "docs/training/05_EXPERT_PRODUCTION_ARCHITECTURE_OPERATIONS_AND_MASTERY.md",
+    summary:
+      "Production Helm + Istio STRICT mTLS, baseline.rego precedence, multi-cloud auth internals, Postgres pool math, PITR/k6 drills, and Capstone.",
+  },
+];
+
 const CASE_STUDY_CARDS = [
   {
     key: "northstar",
@@ -200,6 +245,43 @@ export default function GuidePage() {
                 </div>
               );
             })}
+          </div>
+
+          <div className="mt-10 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+                  Complete Zero-to-Expert Track (`docs/training/README.md`)
+                </p>
+                <h3 className="font-display mt-1 text-xl font-bold text-slate-950">
+                  Go from zero cloud background to production mastery across 6 structured modules.
+                </h3>
+              </div>
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                Includes Quizzes, Answer Keys &amp; Capstone Scenarios
+              </span>
+            </div>
+            <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {CURRICULUM_MODULES.map((mod) => (
+                <div
+                  key={mod.title}
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+                >
+                  <div>
+                    <span className="inline-block rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                      {mod.level}
+                    </span>
+                    <h4 className="font-display mt-2.5 text-sm font-bold text-slate-950">
+                      {mod.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{mod.summary}</p>
+                  </div>
+                  <p className="font-mono-code mt-3 truncate text-[11px] text-emerald-700">
+                    {mod.file}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
