@@ -9,23 +9,23 @@ import type { RequestType } from "@/lib/types";
 const REQUEST_TYPES: { key: RequestType; label: string; desc: string }[] = [
   {
     key: "IMPLEMENTATION",
-    label: "Full / Phased Implementation",
-    desc: "Deploy UACRF Assess, Control, Recover & Evidence into your cloud or Kubernetes estate.",
+    label: "Full / Phased Platform Rollout",
+    desc: "Deploy UACRF Assess, Control, Recover & Assurance across your cloud or Kubernetes estate.",
   },
   {
     key: "PILOT_ASSESSMENT",
-    label: "Journey Path Assessment (SKU-ASSESS)",
-    desc: "Certify a critical business journey for hidden shared-fate failures (P5 + P1).",
+    label: "Failover Readiness Assessment",
+    desc: "Certify a critical customer journey against hidden shared points of failure across clouds.",
   },
   {
     key: "ASSURANCE_PREVIEW",
-    label: "Assurance Room & Compliance Dossier",
-    desc: "Inspect live SOC 2 / DORA / ISO 42001 / FedRAMP crosswalks and OSCAL 1.1.2 SSP.",
+    label: "Assurance Room & Compliance Walkthrough",
+    desc: "Preview live SOC 2, DORA, ISO 42001, and FedRAMP crosswalks alongside sample OSCAL exports.",
   },
   {
     key: "ARCHITECTURE_REVIEW",
-    label: "AI Governance & Advisory Review",
-    desc: "Scope S04 6-aspect AI checks, P7 Critic dissent safety, or optional Keras 3 + Ray.",
+    label: "AI Governance & Resilience Review",
+    desc: "Scope guardrailed AI operations, empirical safety checks, or predictive anomaly forecasting.",
   },
 ];
 
@@ -148,7 +148,7 @@ export function RequestIntakeForm() {
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             href={created.trackingUrl}
-            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-blue-500"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
           >
             Open Live Status Thread <ArrowRight className="h-4 w-4" />
           </Link>
@@ -188,7 +188,7 @@ export function RequestIntakeForm() {
               onClick={() => setRequestType(t.key)}
               className={`rounded-xl border p-4 text-left transition ${
                 requestType === t.key
-                  ? "border-blue-500 bg-blue-500/10"
+                  ? "border-emerald-500 bg-emerald-500/10"
                   : "border-slate-800 bg-[#080d16] hover:border-slate-600"
               }`}
             >
@@ -377,7 +377,7 @@ export function RequestIntakeForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-400 disabled:opacity-60"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           Submit Implementation Request

@@ -15,79 +15,78 @@
   </g>
 
   <!-- Title Bar -->
-  <text x="36" y="46" fill="#10B981" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="2">POLYGLOT RESILIENCE CONTROL PLANE</text>
-  <text x="36" y="74" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Advice Is Never Authority — Architectural Separation</text>
+  <text x="36" y="46" fill="#10B981" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="2">UNIFIED CLOUD RESILIENCE CONTROL PLANE</text>
+  <text x="36" y="74" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Advice Is Never Authority — How UACRF Safeguards Production</text>
 
-  <!-- Left Column: Ingress & Clouds -->
-  <rect x="36" y="110" width="230" height="106" rx="12" fill="#0C121D" stroke="#334155"/>
-  <text x="54" y="138" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">MULTI-CLOUD + AI ESTATE</text>
+  <!-- Left Column: Connected Stack -->
+  <rect x="36" y="110" width="234" height="106" rx="12" fill="#0C121D" stroke="#334155"/>
+  <text x="54" y="138" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">MULTI-CLOUD &amp; KUBERNETES</text>
   <text x="54" y="162" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">AWS · GCP · Azure · OCI · K8s</text>
-  <text x="54" y="184" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Read-Only OIDC + PII/PHI Scrubber</text>
-  <text x="54" y="202" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">S03 Discovery (:8084)</text>
+  <text x="54" y="184" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Read-Only Zero-Trust Discovery</text>
+  <text x="54" y="202" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Automated PII / Secret Redaction</text>
 
-  <rect x="36" y="242" width="230" height="106" rx="12" fill="#0C121D" stroke="#334155"/>
-  <text x="54" y="270" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ZERO-TRUST FRONT DOOR</text>
-  <text x="54" y="294" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">EDGE01 (:8080) + UX01 (:8081)</text>
-  <text x="54" y="316" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">OAuth2 JWT · CSP · 30s Delegation</text>
-  <text x="54" y="334" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">S01 Identity (:8082)</text>
+  <rect x="36" y="242" width="234" height="106" rx="12" fill="#0C121D" stroke="#334155"/>
+  <text x="54" y="270" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ZERO-TRUST ACCESS PORTAL</text>
+  <text x="54" y="294" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">SSO, RBAC &amp; Custody Gate</text>
+  <text x="54" y="316" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Short-Lived Signed Sessions</text>
+  <text x="54" y="334" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Strict Role &amp; Permission Boundaries</text>
 
-  <rect x="36" y="374" width="230" height="140" rx="12" fill="#0F172A" stroke="#475569" stroke-dasharray="5 4"/>
-  <text x="54" y="402" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">NON-AUTHORITATIVE AI &amp; ML</text>
-  <text x="54" y="426" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">S09 Advisory + Critic Dissent</text>
-  <text x="54" y="446" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">P7 Permutation-Invariant Arbiter</text>
-  <text x="54" y="472" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">ml-trainer (:8094 Optional)</text>
-  <text x="54" y="492" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Keras 3 + Ray [Data/Tune/Train/Serve]</text>
+  <rect x="36" y="374" width="234" height="140" rx="12" fill="#0F172A" stroke="#475569" stroke-dasharray="5 4"/>
+  <text x="54" y="402" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">GUARDRAILED AI ADVISORS</text>
+  <text x="54" y="426" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Root-Cause &amp; Dissent Engine</text>
+  <text x="54" y="446" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Sandboxed AI Safety Firewalls</text>
+  <text x="54" y="472" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Optional Predictive Forecasting</text>
+  <text x="54" y="492" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Advisory Shadow Scoring Only</text>
 
   <!-- Arrows -->
-  <path d="M266 163 H330" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrowBlue)"/>
-  <path d="M266 295 H330" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
-  <path d="M266 444 H330" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M270 163 H330" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M270 295 H330" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M270 444 H330" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4 4"/>
 
-  <!-- Center Column: Verification & Authority Core -->
+  <!-- Center Column: Deterministic Product Pillars -->
   <rect x="334" y="110" width="440" height="404" rx="16" fill="#0A101B" stroke="#10B981" stroke-opacity="0.45"/>
-  <text x="358" y="140" fill="#10B981" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DETERMINISTIC GOVERNANCE CORE (S04 – S11)</text>
+  <text x="358" y="140" fill="#10B981" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DETERMINISTIC PRODUCT CONTROL PLANE</text>
 
-  <!-- Step boxes inside Core -->
   <rect x="358" y="160" width="392" height="68" rx="10" fill="#111927" stroke="#1E293B"/>
-  <text x="376" y="186" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">1. S04 No-Synthetic-Fallback &amp; WORM Lock (P4)</text>
-  <text x="376" y="208" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Rejects synthetic runbooks (422) · Binds 6 AI empirical checks</text>
+  <text x="376" y="186" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">1. UACRF Assess — Readiness &amp; Dependency Map</text>
+  <text x="376" y="208" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Verifies 9-domain failover independence before outages hit</text>
 
   <rect x="358" y="242" width="392" height="68" rx="10" fill="#111927" stroke="#1E293B"/>
-  <text x="376" y="268" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2. S06 Graph + S05 Rules + S07 Assessment (P1/P5)</text>
-  <text x="376" y="290" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">58/55 Ontology · 9-Axis Independence · Fail-Closed UNKNOWN</text>
+  <text x="376" y="268" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2. UACRF Control — Policy &amp; Fail-Closed Guardrails</text>
+  <text x="376" y="290" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Pauses automation on stale signals · Blocks widening blast radius</text>
 
   <rect x="358" y="324" width="392" height="68" rx="10" fill="#111927" stroke="#1E293B"/>
-  <text x="376" y="350" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">3. S10 Policy Gate, Graph Delta &amp; Two-Person Custody (P2/P3)</text>
-  <text x="376" y="372" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">OPA Rego · Blocks widening deltas · Mints single-use RS256 nonce</text>
+  <text x="376" y="350" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">3. Dual Custody &amp; Single-Use Execution Tokens</text>
+  <text x="376" y="372" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Requires two-person sign-off · Eliminates self-approved changes</text>
 
   <rect x="358" y="406" width="392" height="84" rx="10" fill="#0F1D19" stroke="#10B981" stroke-opacity="0.6"/>
-  <text x="376" y="432" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">4. S11 Temporal Saga + 8-Layer Validator (P6)</text>
-  <text x="376" y="454" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Dual-gated live execution · Auto compensate() if probe fails</text>
-  <text x="376" y="474" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10">Kill Switch · Nonce Burn (recovery.consumed_nonce)</text>
+  <text x="376" y="432" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">4. UACRF Recover — 8-Layer Verification &amp; Undo</text>
+  <text x="376" y="454" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Bounded failover execution · Automatic rollback on probe failure</text>
+  <text x="376" y="474" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10">Instant Kill Switch · Single-Use Token Burn</text>
 
   <!-- Arrows Center -> Right -->
   <path d="M774 194 H838" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
   <path d="M774 295 H838" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrowBlue)"/>
   <path d="M774 444 H838" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
-  <!-- Right Column: Polyglot System of Record -->
+  <!-- Right Column: Outcomes & Audit Proof -->
   <rect x="842" y="110" width="242" height="120" rx="12" fill="#0C121D" stroke="#3B82F6" stroke-opacity="0.6"/>
-  <text x="860" y="138" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">POSTGRESQL 17 (12 DBs)</text>
-  <text x="860" y="164" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">FORCE ROW LEVEL SECURITY</text>
-  <text x="860" y="186" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Tenant isolation in DB kernel +</text>
-  <text x="860" y="204" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Atomic Outbox -> Redpanda/Kafka</text>
+  <text x="860" y="138" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ISOLATED TENANT VAULT</text>
+  <text x="860" y="164" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Cryptographic Data Boundary</text>
+  <text x="860" y="186" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Per-customer isolated approvals,</text>
+  <text x="860" y="204" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">policies, and event audit logs</text>
 
   <rect x="842" y="250" width="242" height="120" rx="12" fill="#0C121D" stroke="#10B981" stroke-opacity="0.6"/>
-  <text x="860" y="278" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">NEO4J 5.26 + WORM VAULT</text>
-  <text x="860" y="304" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Anti-Tamper Drift Scanner</text>
-  <text x="860" y="326" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Flags PROJECTED vs DRIFTED ·</text>
-  <text x="860" y="344" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">S3 / GCS / Azure / OCI Object Lock</text>
+  <text x="860" y="278" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">IMMUTABLE EVIDENCE LOCK</text>
+  <text x="860" y="304" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Continuous Drift Detection</text>
+  <text x="860" y="326" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Detects unauthorized changes ·</text>
+  <text x="860" y="344" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Locks proof in WORM Cloud Storage</text>
 
   <rect x="842" y="390" width="242" height="124" rx="12" fill="#0C121D" stroke="#334155"/>
-  <text x="860" y="418" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">S14 EXTERNAL ASSURANCE</text>
-  <text x="860" y="444" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">OSCAL 1.1.2 &amp; Audit Rooms</text>
-  <text x="860" y="466" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Watermarked bundles, FinOps P&amp;L,</text>
-  <text x="860" y="484" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Signed CloudEvents Webhooks</text>
+  <text x="860" y="418" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">UACRF ASSURANCE</text>
+  <text x="860" y="444" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Auditor Rooms &amp; Reporting</text>
+  <text x="860" y="466" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Watermarked audit bundles,</text>
+  <text x="860" y="484" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">DORA / SOC 2 / OSCAL exports</text>
 
   <defs>
     <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">

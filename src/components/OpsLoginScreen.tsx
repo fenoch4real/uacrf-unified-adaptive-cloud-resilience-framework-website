@@ -42,8 +42,8 @@ export function OpsLoginScreen() {
         </div>
         <h1 className="font-serif-display mt-3 text-3xl text-white">Operator Sign-In</h1>
         <p className="mt-2 text-xs leading-relaxed text-slate-400">
-          Authenticate to triage public customer inquiries, reply to tracking threads, manage notes,
-          and promote qualified deals directly into UACRF <code className="text-slate-300">S14</code>.
+          Authenticate to triage customer inquiries, reply to live tracking threads, manage rollout
+          notes, and promote qualified deals into the active UACRF onboarding workspace.
         </p>
 
         <form onSubmit={handleLogin} className="mt-6 space-y-4">

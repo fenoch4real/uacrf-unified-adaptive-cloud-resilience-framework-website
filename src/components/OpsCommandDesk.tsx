@@ -181,7 +181,7 @@ export function OpsCommandDesk({
             ["New / Unread", metrics.newCount, "text-amber-300"],
             ["In Review", metrics.inReviewCount, "text-blue-300"],
             ["Proposal Sent", metrics.proposalSentCount, "text-indigo-300"],
-            ["Promoted S14", metrics.promotedCount, "text-emerald-300"],
+            ["Onboarded", metrics.promotedCount, "text-emerald-300"],
             ["Resolved", metrics.resolvedCount, "text-slate-300"],
           ].map(([label, val, color]) => (
             <div key={String(label)} className="rounded-xl border border-slate-800 bg-[#0c121d] p-4">
@@ -200,21 +200,28 @@ export function OpsCommandDesk({
 
         {/* Filter Bar */}
         <div className="flex flex-wrap gap-2">
-          {["ALL", "NEW", "IN_REVIEW", "PROPOSAL_SENT", "PROMOTED_TO_S14", "RESOLVED"].map((st) => (
+          {[
+            { key: "ALL", label: "All Requests" },
+            { key: "NEW", label: "New" },
+            { key: "IN_REVIEW", label: "In Review" },
+            { key: "PROPOSAL_SENT", label: "Proposal Sent" },
+            { key: "PROMOTED_TO_S14", label: "Onboarded" },
+            { key: "RESOLVED", label: "Resolved" },
+          ].map((st) => (
             <button
-              key={st}
+              key={st.key}
               type="button"
               onClick={async () => {
-                setStatusFilter(st);
-                await reload(st);
+                setStatusFilter(st.key);
+                await reload(st.key);
               }}
               className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
-                statusFilter === st
-                  ? "bg-white text-slate-950"
+                statusFilter === st.key
+                  ? "bg-emerald-500 text-slate-950"
                   : "border border-slate-700 text-slate-400 hover:text-white"
               }`}
             >
-              {st}
+              {st.label}
             </button>
           ))}
         </div>
@@ -275,7 +282,7 @@ export function OpsCommandDesk({
                         {selected.requestType}
                       </span>
                       <span className="rounded bg-emerald-950/60 px-2 py-0.5 text-[10px] text-emerald-300">
-                        {selected.s14SyncStatus}
+                        {selected.s14EngagementId ? "ONBOARDING ACTIVE" : "QUEUE ACTIVE"}
                       </span>
                     </div>
                     <h2 className="mt-1 text-2xl font-bold text-white">{selected.organization}</h2>
@@ -296,10 +303,10 @@ export function OpsCommandDesk({
                       type="button"
                       disabled={busyAction !== null}
                       onClick={handlePromoteToS14}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
                     >
                       <Rocket className="h-3.5 w-3.5" />
-                      {selected.s14EngagementId ? "Re-Sync S14 Engagement" : "Promote to UACRF S14"}
+                      {selected.s14EngagementId ? "Re-Sync Onboarding" : "Provision Onboarding"}
                     </button>
                   </div>
                 </div>
@@ -342,11 +349,11 @@ export function OpsCommandDesk({
                       onChange={(e) => setEditStatus(e.target.value as RequestStatus)}
                       className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3 py-2 text-xs text-white"
                     >
-                      <option value="NEW">NEW</option>
-                      <option value="IN_REVIEW">IN_REVIEW</option>
-                      <option value="PROPOSAL_SENT">PROPOSAL_SENT</option>
-                      <option value="PROMOTED_TO_S14">PROMOTED_TO_S14</option>
-                      <option value="RESOLVED">RESOLVED</option>
+                      <option value="NEW">New</option>
+                      <option value="IN_REVIEW">In Review</option>
+                      <option value="PROPOSAL_SENT">Proposal Sent</option>
+                      <option value="PROMOTED_TO_S14">Onboarded</option>
+                      <option value="RESOLVED">Resolved</option>
                     </select>
                   </div>
                   <div className="sm:col-span-6">
@@ -426,7 +433,7 @@ export function OpsCommandDesk({
                     <button
                       type="submit"
                       disabled={busyAction !== null}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
                     >
                       <Send className="h-3.5 w-3.5" /> Send Reply Remotely
                     </button>

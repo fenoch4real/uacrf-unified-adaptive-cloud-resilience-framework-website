@@ -127,8 +127,8 @@ function TrackThreadInner() {
             </p>
           </div>
           {request.s14EngagementId && (
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs text-blue-300">
-              <ShieldCheck className="h-4 w-4" /> Synced to S14 Engagement
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300">
+              <ShieldCheck className="h-4 w-4" /> Onboarding Workspace Active
             </div>
           )}
         </div>
@@ -183,12 +183,12 @@ function TrackThreadInner() {
             value={reply}
             onChange={(e) => setReply(e.target.value)}
             placeholder="Write a follow-up question, architecture note, or schedule window..."
-            className="flex-1 rounded-full border border-slate-700 bg-[#070b12] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            className="flex-1 rounded-full border border-slate-700 bg-[#070b12] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
           />
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-5 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
           >
             <Send className="h-3.5 w-3.5" /> Reply
           </button>

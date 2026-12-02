@@ -1,19 +1,21 @@
 import { Suspense } from "react";
+import { ShieldCheck } from "lucide-react";
 import { RequestIntakeForm } from "@/components/RequestIntakeForm";
 
 export default function RequestPage() {
   return (
     <div className="bg-[#06090f] px-6 py-16">
       <div className="mx-auto max-w-4xl">
-        <p className="text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-          Customer Acquisition &amp; Implementation Desk
-        </p>
-        <h1 className="font-serif-display mt-2 text-4xl text-white sm:text-5xl">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+          <ShieldCheck className="h-3.5 w-3.5" /> Implementation &amp; Assessment Desk
+        </div>
+        <h1 className="font-serif-display mt-4 text-4xl text-white sm:text-5xl">
           Scope your UACRF implementation or assessment.
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">
-          Tell us about your critical customer journeys, clouds, and compliance goals. You receive a
-          live tracking ticket right away so we can collaborate asynchronously until launch.
+        <p className="mt-3 text-base leading-relaxed text-slate-300">
+          Tell us about your critical customer journeys, cloud providers, and compliance goals. You
+          receive an instant private tracking ticket so our team can collaborate with you asynchronously
+          from kickoff through launch.
         </p>
 
         <div className="mt-8">

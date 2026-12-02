@@ -11,38 +11,37 @@ export function SiteFooter() {
             <span className="text-sm font-bold tracking-[0.16em] uppercase">UACRF</span>
           </div>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
-            Unified Adaptive Cloud Resilience Framework. Proof over promises across AWS, Google
-            Cloud, Azure, OCI, Kubernetes, and protected AI agent workloads.
+            Unified Adaptive Cloud Resilience Platform. Proof over promises across AWS, Google
+            Cloud, Microsoft Azure, Oracle Cloud, Kubernetes, and enterprise AI systems.
           </p>
           <p className="mt-4 text-xs text-slate-500">
-            Based on peer-reviewed research: Fabiyi &amp; Yeboah (2026), <em>NJBEI Review</em> · NID:{" "}
-            <span className="font-mono-code text-slate-400">nid/njbei.2026.0001</span>
+            Grounded in peer-reviewed multi-cloud resilience research (Fabiyi &amp; Yeboah, 2026).
           </p>
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold tracking-wider text-white uppercase">Product</h3>
+          <h3 className="text-xs font-semibold tracking-wider text-white uppercase">Platform</h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link href="/platform" className="hover:text-white">
-                Assess · Control · Recover · Evidence
+                Assess · Control · Recover · Assurance
               </Link>
             </li>
             <li>
               <Link href="/trust" className="hover:text-white">
-                Trust &amp; Regulatory Crosswalk
+                Trust &amp; Regulatory Coverage
               </Link>
             </li>
             <li>
               <Link href="/request?type=PILOT_ASSESSMENT" className="hover:text-white">
-                Book Journey Assessment
+                Book Readiness Assessment
               </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold tracking-wider text-white uppercase">Channels</h3>
+          <h3 className="text-xs font-semibold tracking-wider text-white uppercase">Customer Portal</h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link href="/request" className="hover:text-white">
@@ -51,12 +50,12 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/track" className="hover:text-white">
-                Customer Request Tracker
+                Track Existing Request
               </Link>
             </li>
             <li>
               <Link href="/ops" className="hover:text-emerald-300">
-                Remote Operator Desk
+                Operator Command Desk
               </Link>
             </li>
           </ul>

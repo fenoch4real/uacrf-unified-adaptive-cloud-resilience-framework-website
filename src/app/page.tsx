@@ -19,14 +19,14 @@ export default function HomePage() {
       <section className="grid-backdrop relative overflow-hidden border-b border-slate-800/80 bg-[#06090f] px-6 pt-20 pb-24">
         <img
           src="/images/hero-artwork.jpg"
-          alt="UACRF multi-cloud deterministic resilience topology"
+          alt="UACRF multi-cloud resilience control plane mesh"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-40"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06090f] via-[#06090f]/85 to-[#06090f]/35" />
         <div className="relative mx-auto max-w-7xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1 text-xs font-medium text-slate-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Multi-Cloud Operational Resilience · Patents P1–P7 · Peer-Reviewed NJBEI 2026
+            Multi-Cloud Resilience &amp; Assurance Platform · Patented Architecture
           </div>
 
           <div className="mt-8 grid items-end gap-10 lg:grid-cols-12">
@@ -37,16 +37,16 @@ export default function HomePage() {
                 dashboards or guesswork.
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                <strong>UACRF</strong> unifies multi-cloud discovery, dependency graph truth,
-                deterministic control rules, two-person recovery authorization, and write-once
-                compliance proof across <strong>AWS, Google Cloud, Azure, OCI, Kubernetes,</strong>{" "}
-                and production <strong>AI Agents</strong>.
+                <strong>UACRF</strong> unifies multi-cloud discovery, end-to-end dependency mapping,
+                policy-enforced guardrails, dual-approved failover recovery, and continuous audit proof
+                across <strong>AWS, Google Cloud, Azure, Oracle Cloud, Kubernetes,</strong> and
+                enterprise <strong>AI systems</strong>.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link
                   href="/request?type=IMPLEMENTATION"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
+                  className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-400"
                 >
                   Request Implementation
                   <ArrowRight className="h-4 w-4" />
@@ -55,20 +55,20 @@ export default function HomePage() {
                   href="/request?type=PILOT_ASSESSMENT"
                   className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
                 >
-                  Book Path Independence Assessment
+                  Book Readiness Assessment
                 </Link>
                 <Link
                   href="/trust"
-                  className="text-sm font-medium text-slate-400 underline underline-offset-4 hover:text-white"
+                  className="text-sm font-medium text-slate-300 underline underline-offset-4 hover:text-white"
                 >
                   Explore Trust &amp; Compliance Center
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-2xl border border-slate-800/90 bg-[#0b111c]/88 p-5 backdrop-blur-md">
-              <p className="text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
-                Architectural Boundary
+            <div className="lg:col-span-4 rounded-2xl border border-slate-800/90 bg-[#0b111c]/88 p-6 backdrop-blur-md">
+              <p className="text-[11px] font-semibold tracking-widest text-emerald-400 uppercase">
+                Platform Guarantee
               </p>
               <p className="font-serif-display mt-2 text-2xl text-white">
                 &ldquo;Advice is never authority.&rdquo;
@@ -76,33 +76,33 @@ export default function HomePage() {
               <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                  No AI agent or runbook can fake a missing operational health probe.
+                  Missing health signals always pause risky automation rather than guessing green.
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                  Single-use RS256 recovery tokens execute behind two-person gates &amp; auto-undo.
+                  Every production recovery requires dual human custody and rolls back if probes fail.
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                  Every verdict replays deterministically and exports to WORM / OSCAL 1.1.2.
+                  Compliance receipts lock automatically in write-once storage for instant audit review.
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Ecosystem Strip */}
-          <div className="mt-16 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:grid-cols-3 lg:grid-cols-6">
+          {/* Connected Ecosystem Strip */}
+          <div className="mt-16 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-8 text-xs font-medium text-slate-300 sm:grid-cols-3 lg:grid-cols-6">
             {[
-              "AWS · EKS · Config · KMS",
-              "GCP · GKE · Asset · Vertex",
-              "Azure · AKS · Resource Graph",
-              "OCI · OKE · Vault · Search",
-              "Neo4j 5.26 · PG 17 RLS · OPA",
-              "Temporal 1.25 · Keras 3 + Ray",
+              "AWS · EKS · KMS",
+              "Google Cloud · GKE · Vertex",
+              "Microsoft Azure · AKS",
+              "Oracle Cloud · OKE · Vault",
+              "Kubernetes · GitOps · Terraform",
+              "Enterprise AI Governance",
             ].map((item) => (
               <div
                 key={item}
-                className="font-mono-code rounded-lg border border-slate-800/90 bg-slate-950/60 px-3 py-2 text-center"
+                className="rounded-lg border border-slate-800/90 bg-slate-950/70 px-3 py-2.5 text-center"
               >
                 {item}
               </div>
@@ -111,15 +111,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* INTERACTIVE ARCHITECTURE CONTROL LOOP */}
+      {/* INTERACTIVE PRODUCT SUITE EXPLORER */}
       <section className="bg-[#06090f] px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-              Interactive Product Explorer
+              Product Suite
             </p>
             <h2 className="font-serif-display mt-2 text-4xl text-white sm:text-5xl">
-              One resilience control plane, four modular product pillars.
+              One control plane, four integrated product modules.
             </h2>
           </div>
 
@@ -128,47 +128,47 @@ export default function HomePage() {
           <figure className="mt-8 overflow-hidden rounded-2xl border border-slate-800 bg-[#0b111c] p-5">
             <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold tracking-wider text-slate-300 uppercase">
-                Reference Topology · S01–S14 Polyglot Control Plane
+                How UACRF Connects Discovery, Governance, Recovery &amp; Audit Proof
               </span>
-              <Link href="/platform" className="font-medium text-blue-400 hover:text-blue-300">
-                Inspect P6 Validation DAG &amp; Storage Matrix &rarr;
+              <Link href="/platform" className="font-medium text-emerald-400 hover:text-emerald-300">
+                Explore Full Platform &amp; Recovery Guarantees &rarr;
               </Link>
             </figcaption>
             <img
               src="/images/platform-architecture.svg"
-              alt="UACRF 14-microservice polyglot control plane architecture"
+              alt="UACRF unified cloud resilience product architecture"
               className="h-auto w-full rounded-xl border border-slate-800/80"
             />
           </figure>
         </div>
       </section>
 
-      {/* EDITORIAL IVORY BAND — Enterprise Trust, Outcomes & 7 Patents */}
+      {/* EDITORIAL IVORY BAND — Enterprise Outcomes & Differentiators */}
       <section className="bg-[#f6f5f0] px-6 py-24 text-slate-900">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-widest text-blue-700 uppercase">
-                Why Enterprises Replace Tool Sprawl with UACRF
+              <p className="text-xs font-semibold tracking-widest text-emerald-800 uppercase">
+                Why Regulated Enterprises Choose UACRF
               </p>
               <h2 className="font-serif-display mt-3 text-4xl leading-tight text-slate-950 sm:text-5xl">
-                Built for regulated journeys where a bad failover costs millions.
+                Built for critical customer journeys where bad failovers cost millions.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Monitoring tools tell you CPU is busy. UACRF maps real customer journeys, detects
-                silent topology drift, enforces dual human custody, and produces board- and
-                auditor-grade proof automatically.
+                Monitoring tools tell you CPU is busy. UACRF verifies true failover independence across
+                clouds, stops silent configuration drift, enforces dual human authorization, and
+                automates board- and regulator-ready assurance.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/platform"
-                  className="rounded-full bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
+                  className="rounded-full bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
                 >
-                  Deep Dive Architecture
+                  Explore Platform Capabilities
                 </Link>
                 <Link
                   href="/request?type=ASSURANCE_PREVIEW"
-                  className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-900 hover:border-slate-500"
+                  className="rounded-full border border-[#d6d2c4] bg-white px-5 py-2.5 text-xs font-semibold text-slate-900 transition hover:border-slate-500"
                 >
                   Request Auditor Dossier Sample
                 </Link>
@@ -177,54 +177,54 @@ export default function HomePage() {
               <figure className="mt-8 overflow-hidden rounded-2xl border border-[#e2dfd5] bg-white shadow-xs">
                 <img
                   src="/images/trust-sculpture.jpg"
-                  alt="Cryptographic custody sculpture representing immutable UACRF assurance"
+                  alt="Tamper-evident custody representing verifiable operational resilience"
                   className="aspect-video w-full object-cover"
                 />
                 <figcaption className="flex items-center justify-between border-t border-[#e2dfd5] bg-[#faf9f5] px-4 py-2 text-[11px] font-medium text-slate-600">
                   <span>Zero-Trust Execution Custody</span>
-                  <span className="font-mono-code text-emerald-700">RFC 8785 · WORM</span>
+                  <span className="font-semibold text-emerald-700">Tamper-Evident WORM Proof</span>
                 </figcaption>
               </figure>
             </div>
 
-            <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
               {[
                 {
                   icon: GitBranch,
-                  title: "9-Axis Path Independence (P5)",
-                  body: "Automatically exposes hidden shared fate across Region, Zone, Cluster, IdP, KMS Key, DNS, Data Store, Release, and Vendor.",
+                  title: "9-Domain Failover Certification",
+                  body: "Catches hidden shared dependencies across Region, Zone, Cluster, Identity Provider, Encryption Key, DNS, Database, Release Pipeline, and AI Vendor.",
                 },
                 {
                   icon: KeyRound,
-                  title: "Single-Use Execution Custody (P2 + P3)",
-                  body: "Re-validates Neo4j blast radius immediately before execution and burns cryptographic nonces atomically in PostgreSQL.",
+                  title: "Single-Use Approval Custody",
+                  body: "Re-checks live blast radius right before recovery runs and consumes single-use cryptographic approval tokens atomically.",
                 },
                 {
                   icon: Layers,
-                  title: "8-Layer Journey Verification (P6)",
-                  body: "Validates Infra -> Platform -> App -> Data -> Security -> AI -> SLO -> Synthetic Customer Probe, with instant compensation undo.",
+                  title: "8-Layer Journey Verification",
+                  body: "Validates Compute, Platform, App, Data, Security, AI Safety, Latency SLOs, and live customer traffic—rolling back automatically if probes fail.",
                 },
                 {
                   icon: Sparkles,
-                  title: "AI Advisors With Dissent Lock (P7)",
-                  body: "Sandboxes external LLMs behind SSRF/PII firewalls and keeps blocking security Critic concerns visible regardless of agent votes.",
+                  title: "Guardrailed AI Operations",
+                  body: "Connects AI troubleshooting assistants behind strict privacy and network firewalls while preserving blocking security findings transparently.",
                 },
                 {
                   icon: FileCheck2,
-                  title: "Replayable Sealed Receipts (P1 + P4)",
-                  body: "RFC 8785 SHA-256 + RS256 DecisionEnvelopes and Object Lock WORM blobs detect any post-incident record tampering.",
+                  title: "Tamper-Evident Compliance Receipts",
+                  body: "Locks every assessment and failover verdict in write-once cloud storage so external auditors verify historical decisions in seconds.",
                 },
                 {
                   icon: Cpu,
-                  title: "Toggle-Gated Keras 3 + Ray Pipeline",
-                  body: "Optional adaptive forecasting via Ray Data, Tune, Train & Serve—strictly gated to SHADOW mode until dual empirical approval.",
+                  title: "Optional Predictive Anomaly Intelligence",
+                  body: "Forecasts emerging capacity or failure drift without ever allowing probabilistic scores to override deterministic safety rules.",
                 },
               ].map((card) => (
                 <div
                   key={card.title}
                   className="rounded-xl border border-[#e2dfd5] bg-white p-5 shadow-xs"
                 >
-                  <card.icon className="h-5 w-5 text-blue-700" />
+                  <card.icon className="h-5 w-5 text-emerald-700" />
                   <h3 className="mt-3 text-sm font-bold text-slate-950">{card.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{card.body}</p>
                 </div>
@@ -233,21 +233,22 @@ export default function HomePage() {
           </div>
 
           {/* Regulatory Bar */}
-          <div className="mt-16 rounded-2xl border border-[#e2dfd5] bg-white p-7">
+          <div className="mt-16 rounded-2xl border border-[#e2dfd5] bg-white p-7 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-                  Unified Common Control Framework Mapping
+                  Continuous Regulatory &amp; Standards Mapping
                 </p>
                 <p className="mt-1 text-sm font-medium text-slate-800">
-                  Pre-mapped compliance crosswalks, signed CloudEvents webhooks, and OSCAL 1.1.2 SSP export.
+                  Pre-mapped compliance frameworks, signed event notifications, and one-click OSCAL
+                  audit exports.
                 </p>
               </div>
               <Link
                 href="/trust"
-                className="text-xs font-semibold text-blue-700 hover:text-blue-800"
+                className="text-xs font-semibold text-emerald-700 hover:text-emerald-800"
               >
-                Inspect Control Crosswalk &rarr;
+                Explore Compliance Coverage &rarr;
               </Link>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -267,7 +268,7 @@ export default function HomePage() {
               ].map((badge) => (
                 <span
                   key={badge}
-                  className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"
+                  className="rounded-md border border-[#e2dfd5] bg-[#faf9f5] px-3 py-1 text-xs font-medium text-slate-700"
                 >
                   {badge}
                 </span>
@@ -277,35 +278,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BOTTOM ACQUISITION & REMOTE CHANNEL BAND */}
+      {/* BOTTOM ACQUISITION CTA BAND */}
       <section className="border-t border-slate-800 bg-[#06090f] px-6 py-20">
         <div className="mx-auto max-w-5xl rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0e1726] to-[#080d16] p-8 md:p-12">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-400 uppercase">
-                <ShieldCheck className="h-4 w-4" /> Direct Architecture &amp; Implementation Desk
+                <ShieldCheck className="h-4 w-4" /> Solutions Engineering &amp; Onboarding
               </div>
               <h2 className="font-serif-display mt-3 text-3xl text-white sm:text-4xl">
-                Ready to scope UACRF for your cloud estate or AI workloads?
+                Ready to deploy UACRF across your cloud or AI estate?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Submit an implementation, pilot assessment, or compliance dossier request. You get a
-                private live tracking ticket immediately, and our lead architect responds directly
-                from the remote UACRF command desk.
+                Request a tailored rollout plan, readiness assessment, or live auditor Assurance Room
+                walkthrough. You get an immediate private tracking portal with direct access to our
+                solutions team.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 shrink-0">
+            <div className="flex shrink-0 flex-col gap-3">
               <Link
-                href="/request"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                href="/request?type=IMPLEMENTATION"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
               >
-                Start Implementation Request
-                <ArrowRight className="h-4 w-4" />
+                Start Implementation Request <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/track"
-                className="inline-flex items-center justify-center rounded-full border border-slate-700 px-6 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-700 px-6 py-3 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
               >
                 Track Existing Request
               </Link>
