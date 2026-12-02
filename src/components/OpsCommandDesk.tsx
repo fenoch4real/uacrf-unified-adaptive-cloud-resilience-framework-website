@@ -130,7 +130,7 @@ export function OpsCommandDesk({
         method: "POST",
       });
       const data = (await resp.json()) as { outcome?: { message?: string } };
-      setBanner(data.outcome?.message || "Promoted to S14.");
+      setBanner(data.outcome?.message || "Workspace onboarding provisioned.");
       await reload();
     } finally {
       setBusyAction(null);
@@ -143,31 +143,31 @@ export function OpsCommandDesk({
   }
 
   return (
-    <div className="bg-[#06090f] px-6 py-10">
+    <div className="light-grid px-6 py-10">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* Top Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-400 uppercase">
-              <ShieldCheck className="h-4 w-4" /> Remote Operator Command Desk
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <ShieldCheck className="h-3.5 w-3.5" /> Remote Operator Command Desk
             </div>
-            <h1 className="font-serif-display mt-1 text-3xl text-white">
-              Public Intake &amp; Resolution Queue
+            <h1 className="font-display mt-2 text-3xl font-bold text-slate-950">
+              Customer Intake &amp; Onboarding Queue
             </h1>
-            <p className="text-xs text-slate-400">Signed in as {operatorName}</p>
+            <p className="text-xs text-slate-500">Signed in as {operatorName}</p>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => reload()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 px-3.5 py-1.5 text-xs text-slate-300 hover:border-slate-500 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-slate-300"
             >
               <RefreshCw className="h-3.5 w-3.5" /> Refresh
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 px-3.5 py-1.5 text-xs text-slate-300 hover:border-rose-500/60 hover:text-rose-300"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-rose-300 hover:text-rose-700"
             >
               <LogOut className="h-3.5 w-3.5" /> Sign Out
             </button>
@@ -177,23 +177,23 @@ export function OpsCommandDesk({
         {/* Metrics Strip */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {[
-            ["Total Requests", metrics.total, "text-white"],
-            ["New / Unread", metrics.newCount, "text-amber-300"],
-            ["In Review", metrics.inReviewCount, "text-blue-300"],
-            ["Proposal Sent", metrics.proposalSentCount, "text-indigo-300"],
-            ["Onboarded", metrics.promotedCount, "text-emerald-300"],
-            ["Resolved", metrics.resolvedCount, "text-slate-300"],
+            ["Total Requests", metrics.total, "text-slate-950"],
+            ["New / Unread", metrics.newCount, "text-amber-600"],
+            ["In Review", metrics.inReviewCount, "text-blue-600"],
+            ["Proposal Sent", metrics.proposalSentCount, "text-indigo-600"],
+            ["Onboarded", metrics.promotedCount, "text-emerald-700"],
+            ["Resolved", metrics.resolvedCount, "text-slate-600"],
           ].map(([label, val, color]) => (
-            <div key={String(label)} className="rounded-xl border border-slate-800 bg-[#0c121d] p-4">
-              <div className="text-[11px] font-medium text-slate-400">{label}</div>
-              <div className={`mt-1 text-2xl font-bold ${color}`}>{val}</div>
+            <div key={String(label)} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+              <div className="text-[11px] font-semibold text-slate-500">{label}</div>
+              <div className={`font-display mt-1 text-2xl font-bold ${color}`}>{val}</div>
             </div>
           ))}
         </div>
 
         {banner && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
             <span>{banner}</span>
           </div>
         )}
@@ -215,10 +215,10 @@ export function OpsCommandDesk({
                 setStatusFilter(st.key);
                 await reload(st.key);
               }}
-              className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 statusFilter === st.key
-                  ? "bg-emerald-500 text-slate-950"
-                  : "border border-slate-700 text-slate-400 hover:text-white"
+                  ? "bg-slate-950 text-white"
+                  : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300"
               }`}
             >
               {st.label}
@@ -229,9 +229,9 @@ export function OpsCommandDesk({
         {/* Split Inbox */}
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Request List */}
-          <div className="lg:col-span-4 space-y-2.5">
+          <div className="space-y-2.5 lg:col-span-4">
             {requests.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#0c121d] p-6 text-xs text-slate-400">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-xs text-slate-500">
                 No requests matching this filter yet.
               </div>
             ) : (
@@ -240,22 +240,22 @@ export function OpsCommandDesk({
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedId(item.id)}
-                  className={`w-full rounded-xl border p-4 text-left transition ${
+                  className={`w-full rounded-2xl border p-4 text-left transition ${
                     selected?.id === item.id
-                      ? "border-blue-500 bg-blue-950/20"
-                      : "border-slate-800 bg-[#0c121d] hover:border-slate-600"
+                      ? "border-emerald-600 bg-emerald-50/50 shadow-xs ring-1 ring-emerald-600/20"
+                      : "border-slate-200 bg-white hover:border-slate-300"
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-mono-code font-bold text-blue-400">
+                    <span className="font-mono-code font-bold text-blue-600">
                       {item.trackingCode}
                     </span>
-                    <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] text-slate-200">
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-700">
                       {item.status}
                     </span>
                   </div>
-                  <div className="mt-1.5 text-sm font-bold text-white">{item.organization}</div>
-                  <div className="mt-0.5 text-xs text-slate-400">
+                  <div className="mt-1.5 text-sm font-bold text-slate-950">{item.organization}</div>
+                  <div className="mt-0.5 text-xs text-slate-600">
                     {item.contactName} · {item.requestType}
                   </div>
                 </button>
@@ -266,27 +266,29 @@ export function OpsCommandDesk({
           {/* Inspector & Remote Resolution Panel */}
           <div className="lg:col-span-8">
             {!selected ? (
-              <div className="rounded-2xl border border-slate-800 bg-[#0c121d] p-8 text-sm text-slate-400">
+              <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-500">
                 Select a request from the queue to inspect and respond.
               </div>
             ) : (
-              <div className="space-y-5 rounded-2xl border border-slate-800 bg-[#0c121d] p-6">
+              <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                 {/* Account Header */}
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono-code text-xs font-bold text-blue-400">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono-code text-xs font-bold text-blue-600">
                         {selected.trackingCode}
                       </span>
-                      <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">
+                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-700">
                         {selected.requestType}
                       </span>
-                      <span className="rounded bg-emerald-950/60 px-2 py-0.5 text-[10px] text-emerald-300">
+                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
                         {selected.s14EngagementId ? "ONBOARDING ACTIVE" : "QUEUE ACTIVE"}
                       </span>
                     </div>
-                    <h2 className="mt-1 text-2xl font-bold text-white">{selected.organization}</h2>
-                    <p className="text-xs text-slate-400">
+                    <h2 className="font-display mt-1.5 text-2xl font-bold text-slate-950">
+                      {selected.organization}
+                    </h2>
+                    <p className="text-xs text-slate-600">
                       {selected.contactName} ({selected.contactRole}) · {selected.contactEmail}
                     </p>
                   </div>
@@ -295,7 +297,7 @@ export function OpsCommandDesk({
                     <Link
                       href={`/track/${selected.trackingCode}?token=${selected.accessToken}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 rounded-full border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300"
                     >
                       Customer View <ExternalLink className="h-3 w-3" />
                     </Link>
@@ -303,7 +305,7 @@ export function OpsCommandDesk({
                       type="button"
                       disabled={busyAction !== null}
                       onClick={handlePromoteToS14}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-60"
                     >
                       <Rocket className="h-3.5 w-3.5" />
                       {selected.s14EngagementId ? "Re-Sync Onboarding" : "Provision Onboarding"}
@@ -312,26 +314,26 @@ export function OpsCommandDesk({
                 </div>
 
                 {/* Scope Details */}
-                <div className="grid gap-3 rounded-xl border border-slate-800 bg-[#080d16] p-4 text-xs sm:grid-cols-2">
+                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:grid-cols-2">
                   <div>
-                    <span className="text-slate-400">Critical Journey:</span>{" "}
-                    <span className="font-medium text-white">{selected.criticalJourney}</span>
+                    <span className="font-semibold text-slate-500">Critical Journey:</span>{" "}
+                    <span className="font-semibold text-slate-950">{selected.criticalJourney}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400">Timeline:</span>{" "}
-                    <span className="font-medium text-white">{selected.targetTimeline}</span>
+                    <span className="font-semibold text-slate-500">Timeline:</span>{" "}
+                    <span className="font-semibold text-slate-950">{selected.targetTimeline}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400">Clouds:</span>{" "}
-                    <span className="text-slate-200">{selected.cloudProviders.join(", ")}</span>
+                    <span className="font-semibold text-slate-500">Clouds:</span>{" "}
+                    <span className="text-slate-800">{selected.cloudProviders.join(", ")}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400">Compliance:</span>{" "}
-                    <span className="text-slate-200">{selected.complianceTargets.join(", ")}</span>
+                    <span className="font-semibold text-slate-500">Compliance:</span>{" "}
+                    <span className="text-slate-800">{selected.complianceTargets.join(", ")}</span>
                   </div>
                   <div className="sm:col-span-2">
-                    <span className="text-slate-400">Tools &amp; Constraints:</span>{" "}
-                    <span className="text-slate-300">
+                    <span className="font-semibold text-slate-500">Tools &amp; Constraints:</span>{" "}
+                    <span className="text-slate-700">
                       {selected.currentTools || "None specified"} |{" "}
                       {selected.securityBlockers || "No blockers noted"}
                     </span>
@@ -339,15 +341,15 @@ export function OpsCommandDesk({
                 </div>
 
                 {/* Operator Controls */}
-                <div className="grid gap-3 rounded-xl border border-slate-800 bg-[#080d16] p-4 sm:grid-cols-12">
+                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-12">
                   <div className="sm:col-span-4">
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-400 uppercase">
+                    <label className="mb-1 block text-[11px] font-bold text-slate-500 uppercase">
                       Lifecycle Status
                     </label>
                     <select
                       value={editStatus}
                       onChange={(e) => setEditStatus(e.target.value as RequestStatus)}
-                      className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900"
                     >
                       <option value="NEW">New</option>
                       <option value="IN_REVIEW">In Review</option>
@@ -357,14 +359,14 @@ export function OpsCommandDesk({
                     </select>
                   </div>
                   <div className="sm:col-span-6">
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-400 uppercase">
+                    <label className="mb-1 block text-[11px] font-bold text-slate-500 uppercase">
                       Private Internal Notes
                     </label>
                     <input
                       value={editNotes}
                       onChange={(e) => setEditNotes(e.target.value)}
-                      placeholder="Architecture sizing, blockers, internal follow-ups..."
-                      className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3 py-2 text-xs text-white"
+                      placeholder="Sizing notes, blockers, next steps..."
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900"
                     />
                   </div>
                   <div className="flex items-end sm:col-span-2">
@@ -372,7 +374,7 @@ export function OpsCommandDesk({
                       type="button"
                       disabled={busyAction !== null}
                       onClick={handleSaveControl}
-                      className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700"
+                      className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-100"
                     >
                       <Save className="h-3.5 w-3.5" /> Save
                     </button>
@@ -381,61 +383,64 @@ export function OpsCommandDesk({
 
                 {/* Conversation History */}
                 <div className="space-y-2.5">
-                  <h3 className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                    Public Thread &amp; Audit Events
+                  <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                    Customer Thread &amp; Audit Events
                   </h3>
                   {selected.messages.map((m) => (
                     <div
                       key={m.id}
                       className={`rounded-xl border p-3.5 text-xs ${
                         m.senderType === "OPERATOR"
-                          ? "border-emerald-500/30 bg-emerald-950/20"
+                          ? "border-emerald-200 bg-emerald-50/70"
                           : m.senderType === "SYSTEM"
-                            ? "border-slate-800 bg-[#070b12] text-slate-400"
-                            : "border-slate-700 bg-slate-900/50"
+                            ? "border-slate-200 bg-slate-50 text-slate-600"
+                            : "border-slate-200 bg-white"
                       }`}
                     >
-                      <div className="flex items-center justify-between font-semibold text-slate-200">
+                      <div className="flex items-center justify-between font-semibold text-slate-950">
                         <span>
-                          {m.senderName} ({m.senderType})
+                          {m.senderName}{" "}
+                          <span className="text-[10px] font-medium text-slate-500">
+                            ({m.senderType})
+                          </span>
                         </span>
-                        <span className="font-mono-code text-[10px] text-slate-500">
+                        <span className="font-mono-code text-[10px] text-slate-400">
                           {new Date(m.createdAt).toLocaleString()}
                         </span>
                       </div>
-                      <p className="mt-1.5 whitespace-pre-wrap text-sm text-slate-200">{m.body}</p>
+                      <p className="mt-1.5 whitespace-pre-wrap text-sm text-slate-700">{m.body}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Remote Reply Composer */}
-                <form onSubmit={handleSendReply} className="space-y-3 border-t border-slate-800 pt-4">
-                  <label className="block text-xs font-semibold tracking-wider text-slate-300 uppercase">
+                <form onSubmit={handleSendReply} className="space-y-3 border-t border-slate-100 pt-4">
+                  <label className="block text-xs font-bold tracking-wider text-slate-500 uppercase">
                     Send Official Response to Customer Portal
                   </label>
                   <textarea
                     rows={3}
                     value={replyBody}
                     onChange={(e) => setReplyBody(e.target.value)}
-                    placeholder="Write scoping recommendations, implementation timeline, or Assurance Room steps..."
-                    className="w-full rounded-xl border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+                    placeholder="Write scoping recommendations, rollout timeline, or Assurance Room invite..."
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
                   />
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <select
                       value={replyNextStatus}
                       onChange={(e) => setReplyNextStatus(e.target.value)}
-                      className="rounded-lg border border-slate-700 bg-[#070b12] px-3 py-2 text-xs text-slate-300"
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700"
                     >
-                      <option value="">Keep status (auto-advance NEW -&gt; IN_REVIEW)</option>
-                      <option value="PROPOSAL_SENT">Mark PROPOSAL_SENT</option>
-                      <option value="RESOLVED">Mark RESOLVED</option>
+                      <option value="">Keep status (auto-advance New -&gt; In Review)</option>
+                      <option value="PROPOSAL_SENT">Mark Proposal Sent</option>
+                      <option value="RESOLVED">Mark Resolved</option>
                     </select>
                     <button
                       type="submit"
                       disabled={busyAction !== null}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
                     >
-                      <Send className="h-3.5 w-3.5" /> Send Reply Remotely
+                      <Send className="h-3.5 w-3.5 text-emerald-400" /> Send Reply Remotely
                     </button>
                   </div>
                 </form>

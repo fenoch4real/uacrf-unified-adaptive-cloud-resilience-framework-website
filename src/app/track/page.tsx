@@ -16,33 +16,35 @@ export default function TrackLookupPage() {
   }
 
   return (
-    <div className="bg-[#06090f] px-6 py-20">
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-[#0c121d] p-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+    <div className="light-grid px-6 py-20">
+      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
           <Search className="h-3.5 w-3.5" /> Customer Request Portal
         </div>
-        <h1 className="font-serif-display mt-4 text-3xl text-white">
+        <h1 className="font-display mt-4 text-3xl font-bold text-slate-950">
           Track Your Implementation Request
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
-          Enter your ticket code and private access PIN to check live rollout updates and message
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Enter your ticket code and private access PIN to view live onboarding updates and message
           our solutions team directly. Pre-filled with a sample engagement so you can preview it
           right away.
         </p>
 
         <form onSubmit={handleLookup} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">Tracking Code</label>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              Tracking Code
+            </label>
             <input
               required
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="UACRF-2026-XXXX"
-              className="font-mono-code w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+              className="font-mono-code w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
               Private Access PIN / Token
             </label>
             <input
@@ -50,14 +52,14 @@ export default function TrackLookupPage() {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder="e.g. demo-pin-1042"
-              className="font-mono-code w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+              className="font-mono-code w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
           >
-            Open Live Thread <ArrowRight className="h-4 w-4" />
+            Open Live Thread <ArrowRight className="h-4 w-4 text-emerald-400" />
           </button>
         </form>
       </div>

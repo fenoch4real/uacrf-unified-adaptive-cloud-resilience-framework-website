@@ -15,18 +15,18 @@ export function SiteNavbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#06090f]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
         <Link href="/" className="group flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 transition group-hover:border-emerald-400">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-emerald-400 shadow-xs transition group-hover:bg-slate-900">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <span className="block text-sm font-bold tracking-[0.16em] text-white uppercase">
+            <span className="font-display block text-sm font-bold tracking-[0.14em] text-slate-950 uppercase">
               UACRF
             </span>
-            <span className="block text-[10px] tracking-wider text-slate-400 uppercase">
-              Resilience Control Plane
+            <span className="block text-[10px] font-medium tracking-wider text-slate-500 uppercase">
+              Cloud Resilience Platform
             </span>
           </div>
         </Link>
@@ -39,7 +39,9 @@ export function SiteNavbar() {
                 key={item.href}
                 href={item.href}
                 className={`transition ${
-                  active ? "text-emerald-400" : "text-slate-300 hover:text-white"
+                  active
+                    ? "font-semibold text-emerald-700"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 {item.label}
@@ -50,11 +52,17 @@ export function SiteNavbar() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/request"
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+            href="/request?type=PILOT_ASSESSMENT"
+            className="hidden text-xs font-semibold text-slate-700 transition hover:text-slate-950 sm:inline-block"
           >
-            Request Demo &amp; Rollout
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            Readiness Check
+          </Link>
+          <Link
+            href="/request"
+            className="inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800"
+          >
+            Request Demo
+            <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" />
           </Link>
         </div>
       </div>

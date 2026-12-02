@@ -1,60 +1,94 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Lock, RotateCcw, Shield, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  FileCheck2,
+  Lock,
+  RotateCcw,
+  Shield,
+  ShieldAlert,
+} from "lucide-react";
 
 type PillarKey = "ASSESS" | "CONTROL" | "RECOVER" | "ASSURANCE";
 
 const PILLARS: Record<
   PillarKey,
   {
+    tabLabel: string;
     badge: string;
-    title: string;
-    promise: string;
-    howItWorks: string;
-    invariant: string;
-    capabilities: string;
+    headline: string;
+    summary: string;
+    outcomes: string[];
+    metrics: { label: string; value: string }[];
   }
 > = {
   ASSESS: {
-    badge: "Readiness Intelligence",
-    title: "Prove failover paths truly avoid shared points of failure.",
-    promise:
-      "Multi-region cloud diagrams often hide shared identity providers, encryption keys, DNS routes, or AI vendors. UACRF tests 9 infrastructure and vendor dependency layers before certifying disaster readiness.",
-    howItWorks:
-      "Continuously discovers live assets and maps end-to-end business journeys into a unified dependency model—requiring independent technical verification before issuing signed readiness certificates.",
-    invariant: "Shared encryption key or identity provider -> Flagged immediately with blast-radius trace",
-    capabilities: "Asset Discovery · Journey Topology Mapping · Path Independence Certification",
+    tabLabel: "1. Assess",
+    badge: "Failover Readiness",
+    headline: "Find hidden single points of failure before an outage does.",
+    summary:
+      "Continuously maps how live customer journeys depend on cloud regions, identity providers, DNS, encryption keys, databases, and AI vendors—proving backup paths are genuinely independent.",
+    outcomes: [
+      "Tests 9 infrastructure & third-party fault domains automatically",
+      "Catches shared KMS keys, DNS resolvers, and IdP bottlenecks early",
+      "Produces signed readiness scorecards for engineering and board review",
+    ],
+    metrics: [
+      { label: "Fault Domains Verified", value: "9 / 9 Axes" },
+      { label: "Onboarding Footprint", value: "Read-Only" },
+    ],
   },
   CONTROL: {
-    badge: "Change & Telemetry Guardrails",
-    title: "Never mistake a quiet monitoring screen for a healthy system.",
-    promise:
-      "Conventional dashboards leave stale green indicators on screen when monitoring agents drop. UACRF fails closed immediately and gates high-impact actions behind policy verification and dual human approval.",
-    howItWorks:
-      "Enforces live policy rules across infrastructure, applications, databases, security, and AI workloads—automatically blocking deployments or failover tokens whenever risk scope expands unexpectedly.",
-    invariant: "Missing or stale telemetry -> Fail-closed hold · Self-approval strictly prohibited",
-    capabilities: "Live Telemetry Gate · Policy Enforcement · Two-Person Execution Custody",
+    tabLabel: "2. Control",
+    badge: "Policy & Release Guardrails",
+    headline: "Pause risky changes automatically when health signals go quiet.",
+    summary:
+      "Prevents teams or automation from acting on stale monitoring screens. Every high-impact production change requires verified telemetry, bounded blast radius, and dual human approval.",
+    outcomes: [
+      "Fails safely to HOLD whenever monitoring agents drop or lag",
+      "Blocks deployments that silently expand cross-region blast radius",
+      "Strictly separates change proposers from production approvers",
+    ],
+    metrics: [
+      { label: "Approval Model", value: "Two-Person Gate" },
+      { label: "Stale Telemetry Action", value: "Fail-Closed Hold" },
+    ],
   },
   RECOVER: {
-    badge: "Guided Recovery & Rollback",
-    title: "Controlled recovery with end-to-end verification and automatic undo.",
-    promise:
-      "A cloud provider returning '200 OK' does not guarantee customers can actually check out. UACRF orchestrates recovery step by step, checks every service layer afterward, and automatically reverts if live traffic fails.",
-    howItWorks:
-      "Authorizes recovery using single-use cryptographic approvals with strict blast-radius caps, running sequential health validations from compute through live customer journey probes.",
-    invariant: "Customer journey probe degrades -> Automatic rollback restores known-good state",
-    capabilities: "Bounded Recovery Workflows · Multi-Layer Health Check · Instant Safe Undo",
+    tabLabel: "3. Recover",
+    badge: "Guided Failover & Undo",
+    headline: "Execute production recovery with automatic full-stack rollback.",
+    summary:
+      "Orchestrates step-by-step cloud and Kubernetes failovers using single-use tokens, then validates every stack layer through live synthetic customer checkout—rolling back automatically if probes fail.",
+    outcomes: [
+      "Single-use authorization prevents accidental duplicate or stale runs",
+      "Verifies compute, data replication, security, AI, and live user journeys",
+      "Triggers deterministic instant undo if end-to-end health degrades",
+    ],
+    metrics: [
+      { label: "Verification Depth", value: "8 Mandatory Layers" },
+      { label: "Mean Safe Rollback", value: "< 60 Seconds" },
+    ],
   },
   ASSURANCE: {
+    tabLabel: "4. Assurance",
     badge: "Continuous Audit Proof",
-    title: "Auditor-grade compliance proof generated as you operate.",
-    promise:
-      "Static screenshots and untested runbooks slow down every security review. UACRF binds live operational proof into write-once cloud storage and surfaces ready-to-review packages inside watermarked auditor portals.",
-    howItWorks:
-      "Rejects unverified synthetic claims, validates AI safety controls continuously, keeps dissenting security review findings transparent, and exports audit packages in standard regulatory formats.",
-    invariant: "Write-Once Cloud Storage Lock · Tamper-Evident Receipts · OSCAL 1.1.2 Ready",
-    capabilities: "Immutable Evidence Vault · Live Assurance Rooms · Automated Regulatory Reporting",
+    headline: "Deliver auditor-ready compliance packages without manual screenshots.",
+    summary:
+      "Every readiness assessment, policy decision, and recovery action locks cleanly into immutable storage and flows straight into watermarked Auditor Rooms mapped to your regulatory mandates.",
+    outcomes: [
+      "Eliminates scramble before SOC 2, ISO 27001, DORA, PCI, HIPAA, and FedRAMP",
+      "Shares live read-only Auditor Rooms with verifiable digital signatures",
+      "Tracks AI model guardrails & dissenting security checks transparently",
+    ],
+    metrics: [
+      { label: "Evidence Integrity", value: "Write-Once WORM" },
+      { label: "Regulatory Crosswalk", value: "12+ Frameworks" },
+    ],
   },
 };
 
@@ -66,54 +100,77 @@ export function InteractiveControlLoop() {
   const info = PILLARS[active];
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#0c121d] p-6 shadow-2xl md:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60">
+      {/* Module Switcher Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-slate-50/70 px-6 py-4">
         <div className="flex flex-wrap gap-2">
           {(Object.keys(PILLARS) as PillarKey[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setActive(key)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition ${
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                 active === key
-                  ? "bg-emerald-500 text-slate-950"
-                  : "border border-slate-700 text-slate-300 hover:border-slate-500 hover:text-white"
+                  ? "bg-slate-950 text-white shadow-xs"
+                  : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-950"
               }`}
             >
-              {key}
+              {PILLARS[key].tabLabel}
             </button>
           ))}
         </div>
 
-        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
           {info.badge}
         </span>
       </div>
 
-      <div className="mt-7 grid gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
-          <h3 className="font-serif-display text-3xl leading-tight text-white md:text-4xl">
-            {info.title}
-          </h3>
-          <p className="text-sm leading-relaxed text-slate-300 md:text-base">{info.promise}</p>
-          <div className="rounded-xl border border-slate-800 bg-[#080d16] p-4">
-            <p className="text-xs font-semibold tracking-wider text-blue-400 uppercase">
-              How UACRF Delivers It
+      <div className="grid gap-8 p-6 md:p-8 lg:grid-cols-12">
+        {/* Left Capability Details */}
+        <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
+          <div>
+            <h3 className="font-display text-2xl font-bold text-slate-950 md:text-3xl">
+              {info.headline}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">
+              {info.summary}
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{info.howItWorks}</p>
-            <p className="mt-3 text-xs font-medium text-slate-400">{info.capabilities}</p>
+
+            <ul className="mt-5 space-y-2.5">
+              {info.outcomes.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="flex items-center gap-2.5 text-xs font-medium text-emerald-300">
-            <Lock className="h-4 w-4 shrink-0" />
-            <span>{info.invariant}</span>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
+            <div className="flex flex-wrap gap-6">
+              {info.metrics.map((m) => (
+                <div key={m.label}>
+                  <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                    {m.label}
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold text-slate-950">{m.value}</p>
+                </div>
+              ))}
+            </div>
+            <Link
+              href="/platform"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
+            >
+              See workflow in action <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
 
-        {/* Interactive Fail-Closed Safety Preview */}
-        <div className="rounded-xl border border-slate-800 bg-[#070b12] p-5 lg:col-span-5">
+        {/* Right Interactive Product Simulator */}
+        <div className="rounded-xl border border-slate-200 bg-slate-950 p-5 text-white lg:col-span-5">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <span className="text-xs font-semibold tracking-wider text-slate-300 uppercase">
-              Interactive Safety Preview
+              Interactive Guardrail Preview
             </span>
             <button
               type="button"
@@ -121,15 +178,15 @@ export function InteractiveControlLoop() {
                 setTelemetryMissing(false);
                 setSharedKmsFault(false);
               }}
-              className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-white"
+              className="inline-flex items-center gap-1 text-[11px] text-slate-400 transition hover:text-white"
             >
               <RotateCcw className="h-3 w-3" /> Reset
             </button>
           </div>
 
-          <div className="mt-4 space-y-3">
-            <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-800 bg-slate-900/50 px-3.5 py-2.5 text-xs">
-              <span className="text-slate-300">Simulate Missing Telemetry Probe</span>
+          <div className="mt-4 space-y-2.5">
+            <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 text-xs transition hover:border-slate-700">
+              <span className="text-slate-200">Simulate Missing Health Telemetry</span>
               <input
                 type="checkbox"
                 checked={telemetryMissing}
@@ -138,51 +195,58 @@ export function InteractiveControlLoop() {
               />
             </label>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-800 bg-slate-900/50 px-3.5 py-2.5 text-xs">
-              <span className="text-slate-300">Simulate Shared Primary / Backup Encryption Key</span>
+            <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 text-xs transition hover:border-slate-700">
+              <span className="text-slate-200">Simulate Shared Encryption Key Across Regions</span>
               <input
                 type="checkbox"
                 checked={sharedKmsFault}
                 onChange={(e) => setSharedKmsFault(e.target.checked)}
-                className="h-4 w-4 accent-amber-500"
+                className="h-4 w-4 accent-rose-500"
               />
             </label>
           </div>
 
-          <div className="mt-5 space-y-2.5 border-t border-slate-800 pt-4 text-xs">
+          <div className="mt-5 space-y-3 border-t border-slate-800 pt-4 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-400">Health Telemetry Gate:</span>
+              <span className="text-slate-400">Live Telemetry Gate</span>
               {telemetryMissing ? (
-                <span className="inline-flex items-center gap-1.5 rounded bg-amber-500/15 px-2.5 py-1 font-semibold text-amber-300">
-                  <AlertTriangle className="h-3.5 w-3.5" /> HOLD (Fail-Closed Unknown)
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 font-semibold text-amber-300">
+                  <AlertTriangle className="h-3.5 w-3.5" /> Paused (Fail-Closed)
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> VERIFIED (All Probes Live)
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300">
+                  <CheckCircle2 className="h-3.5 w-3.5" /> Verified Live
                 </span>
               )}
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-400">Failover Independence:</span>
+              <span className="text-slate-400">Failover Path Status</span>
               {sharedKmsFault ? (
-                <span className="inline-flex items-center gap-1.5 rounded bg-rose-500/15 px-2.5 py-1 font-semibold text-rose-300">
-                  <ShieldAlert className="h-3.5 w-3.5" /> AT RISK (Shared KMS)
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-2.5 py-1 font-semibold text-rose-300">
+                  <ShieldAlert className="h-3.5 w-3.5" /> Risk · Shared KMS
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300">
-                  <Shield className="h-3.5 w-3.5" /> CERTIFIED (9 Domains Isolated)
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300">
+                  <Shield className="h-3.5 w-3.5" /> Certified (9 Domains)
                 </span>
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-400">Recovery Execution:</span>
-              <span className="font-medium text-slate-200">
-                {telemetryMissing || sharedKmsFault
-                  ? "BLOCKED — Human Review Required"
-                  : "ARMED — Dual Approval Ready"}
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-900 px-3 py-2.5">
+              <span className="inline-flex items-center gap-1.5 text-slate-300">
+                <Lock className="h-3.5 w-3.5 text-emerald-400" /> Recovery Policy
               </span>
+              <span className="font-semibold text-white">
+                {telemetryMissing || sharedKmsFault ? "Hold · Review Needed" : "Dual Approval Armed"}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <span className="inline-flex items-center gap-1">
+                <FileCheck2 className="h-3.5 w-3.5 text-blue-400" /> Audit Receipt
+              </span>
+              <span>Tamper-Evident WORM Vault</span>
             </div>
           </div>
         </div>

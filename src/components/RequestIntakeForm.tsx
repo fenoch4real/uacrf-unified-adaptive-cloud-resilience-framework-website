@@ -9,23 +9,23 @@ import type { RequestType } from "@/lib/types";
 const REQUEST_TYPES: { key: RequestType; label: string; desc: string }[] = [
   {
     key: "IMPLEMENTATION",
-    label: "Full / Phased Platform Rollout",
-    desc: "Deploy UACRF Assess, Control, Recover & Assurance across your cloud or Kubernetes estate.",
+    label: "Enterprise Control Plane",
+    desc: "Full assessment, release policy guardrails, guided recovery & Auditor Rooms.",
   },
   {
     key: "PILOT_ASSESSMENT",
-    label: "Failover Readiness Assessment",
-    desc: "Certify a critical customer journey against hidden shared points of failure across clouds.",
+    label: "Readiness Assessment Pilot",
+    desc: "Certify one critical business journey for hidden shared points of failure (read-only).",
   },
   {
     key: "ASSURANCE_PREVIEW",
-    label: "Assurance Room & Compliance Walkthrough",
-    desc: "Preview live SOC 2, DORA, ISO 42001, and FedRAMP crosswalks alongside sample OSCAL exports.",
+    label: "Assurance Room Walkthrough",
+    desc: "Preview live SOC 2, DORA, ISO 42001, FedRAMP crosswalks & OSCAL exports.",
   },
   {
     key: "ARCHITECTURE_REVIEW",
-    label: "AI Governance & Resilience Review",
-    desc: "Scope guardrailed AI operations, empirical safety checks, or predictive anomaly forecasting.",
+    label: "Dedicated / Sovereign Vault",
+    desc: "Scope single-tenant VPC hosting, FIPS encryption custody & custom AI safety.",
   },
 ];
 
@@ -120,37 +120,39 @@ export function RequestIntakeForm() {
 
   if (created) {
     return (
-      <div className="rounded-2xl border border-emerald-500/40 bg-[#0b131e] p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+      <div className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-sm">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="font-serif-display mt-4 text-3xl text-white">
+        <h2 className="font-display mt-4 text-3xl font-bold text-slate-950">
           Your UACRF Request Is Live
         </h2>
-        <p className="mx-auto mt-2 max-w-lg text-sm text-slate-300">
-          Save your tracking code and private token below. Our architecture team reviews requests
-          directly in the remote command desk and posts updates straight to your live thread.
+        <p className="mx-auto mt-2 max-w-lg text-sm text-slate-600">
+          Save your tracking code and private PIN below. Our engineering team reviews requests in
+          our command desk and posts responses directly to your private thread.
         </p>
 
-        <div className="mx-auto mt-6 max-w-md rounded-xl border border-slate-700 bg-[#070b12] p-4 text-left">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="mx-auto mt-6 max-w-md rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Tracking Code</span>
-            <span className="font-mono-code text-base font-bold text-emerald-300">
+            <span className="font-mono-code text-base font-bold text-emerald-700">
               {created.trackingCode}
             </span>
           </div>
-          <div className="mt-2 flex items-center justify-between text-xs text-slate-400">
+          <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
             <span>Private PIN / Token</span>
-            <span className="font-mono-code text-slate-200">{created.accessToken}</span>
+            <span className="font-mono-code font-semibold text-slate-900">
+              {created.accessToken}
+            </span>
           </div>
         </div>
 
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             href={created.trackingUrl}
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+            className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
           >
-            Open Live Status Thread <ArrowRight className="h-4 w-4" />
+            Open Live Status Thread <ArrowRight className="h-4 w-4 text-emerald-400" />
           </Link>
           <button
             type="button"
@@ -160,7 +162,7 @@ export function RequestIntakeForm() {
               );
               setCopied(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 px-5 py-2.5 text-xs font-medium text-slate-200 hover:border-slate-500"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 hover:border-slate-300"
           >
             <Copy className="h-3.5 w-3.5" />
             {copied ? "Copied Link" : "Copy Private Link"}
@@ -173,12 +175,12 @@ export function RequestIntakeForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-8 rounded-2xl border border-slate-800 bg-[#0c121d] p-6 md:p-8"
+      className="space-y-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"
     >
-      {/* 1. Request Type */}
+      {/* 1. Engagement Tier */}
       <div>
-        <label className="text-xs font-semibold tracking-wider text-slate-300 uppercase">
-          1. Select Engagement Channel
+        <label className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+          1. Select Engagement Edition
         </label>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {REQUEST_TYPES.map((t) => (
@@ -188,12 +190,12 @@ export function RequestIntakeForm() {
               onClick={() => setRequestType(t.key)}
               className={`rounded-xl border p-4 text-left transition ${
                 requestType === t.key
-                  ? "border-emerald-500 bg-emerald-500/10"
-                  : "border-slate-800 bg-[#080d16] hover:border-slate-600"
+                  ? "border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600/20"
+                  : "border-slate-200 bg-slate-50/60 hover:border-slate-300 hover:bg-white"
               }`}
             >
-              <div className="text-sm font-bold text-white">{t.label}</div>
-              <div className="mt-1 text-xs text-slate-400">{t.desc}</div>
+              <div className="text-sm font-bold text-slate-950">{t.label}</div>
+              <div className="mt-1 text-xs leading-relaxed text-slate-600">{t.desc}</div>
             </button>
           ))}
         </div>
@@ -202,7 +204,7 @@ export function RequestIntakeForm() {
       {/* 2. Contact & Organization */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
             Organization Name *
           </label>
           <input
@@ -210,36 +212,36 @@ export function RequestIntakeForm() {
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
             placeholder="e.g. Acme Financial Clearing"
-            className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">Your Name *</label>
+          <label className="mb-1.5 block text-xs font-semibold text-slate-700">Your Name *</label>
           <input
             required
             value={contactName}
             onChange={(e) => setContactName(e.target.value)}
             placeholder="e.g. Jordan Mercer"
-            className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">Work Email *</label>
+          <label className="mb-1.5 block text-xs font-semibold text-slate-700">Work Email *</label>
           <input
             required
             type="email"
             value={contactEmail}
             onChange={(e) => setContactEmail(e.target.value)}
             placeholder="jordan@company.com"
-            className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">Role / Title</label>
+          <label className="mb-1.5 block text-xs font-semibold text-slate-700">Role / Title</label>
           <input
             value={contactRole}
             onChange={(e) => setContactRole(e.target.value)}
-            className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -247,7 +249,7 @@ export function RequestIntakeForm() {
       {/* 3. Clouds & Compliance */}
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label className="mb-2 block text-xs font-semibold tracking-wider text-slate-300 uppercase">
+          <label className="mb-2 block text-xs font-bold tracking-wider text-slate-500 uppercase">
             Cloud &amp; Runtime Footprint
           </label>
           <div className="flex flex-wrap gap-2">
@@ -256,10 +258,10 @@ export function RequestIntakeForm() {
                 key={cloud}
                 type="button"
                 onClick={() => toggleValue(cloudProviders, cloud, setCloudProviders)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                   cloudProviders.includes(cloud)
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50"
-                    : "border border-slate-700 bg-[#070b12] text-slate-400 hover:text-white"
+                    ? "border border-emerald-600 bg-emerald-600 text-white"
+                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
                 }`}
               >
                 {cloud}
@@ -269,7 +271,7 @@ export function RequestIntakeForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-semibold tracking-wider text-slate-300 uppercase">
+          <label className="mb-2 block text-xs font-bold tracking-wider text-slate-500 uppercase">
             Target Regulatory Mandates
           </label>
           <div className="flex flex-wrap gap-2">
@@ -278,10 +280,10 @@ export function RequestIntakeForm() {
                 key={fw}
                 type="button"
                 onClick={() => toggleValue(complianceTargets, fw, setComplianceTargets)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                   complianceTargets.includes(fw)
-                    ? "bg-blue-500/20 text-blue-300 border border-blue-500/50"
-                    : "border border-slate-700 bg-[#070b12] text-slate-400 hover:text-white"
+                    ? "border border-blue-600 bg-blue-600 text-white"
+                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
                 }`}
               >
                 {fw}
@@ -291,11 +293,11 @@ export function RequestIntakeForm() {
         </div>
       </div>
 
-      {/* 4. Technical Scope */}
+      {/* 4. Scope */}
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
               Primary Critical Customer Journey *
             </label>
             <input
@@ -303,17 +305,17 @@ export function RequestIntakeForm() {
               value={criticalJourney}
               onChange={(e) => setCriticalJourney(e.target.value)}
               placeholder="e.g. Checkout & Card Settlement"
-              className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
               Target Implementation Window
             </label>
             <select
               value={targetTimeline}
               onChange={(e) => setTargetTimeline(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
             >
               <option value="Immediate (Next 14 days)">Immediate (Next 14 days)</option>
               <option value="30–60 days">30–60 days</option>
@@ -324,7 +326,7 @@ export function RequestIntakeForm() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
             What Problem or Resilience Goal Are We Solving? *
           </label>
           <textarea
@@ -332,52 +334,52 @@ export function RequestIntakeForm() {
             rows={4}
             value={fundedProblem}
             onChange={(e) => setFundedProblem(e.target.value)}
-            placeholder="Describe your multi-cloud failover gaps, incident delays, audit blockers, or AI agent safety goals..."
-            className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            placeholder="Describe your multi-cloud failover gaps, incident delays, audit blockers, or AI safety goals..."
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
           />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
               Current Observability / GitOps Tools (Optional)
             </label>
             <input
               value={currentTools}
               onChange={(e) => setCurrentTools(e.target.value)}
               placeholder="e.g. Datadog, OpenTelemetry, ArgoCD, PagerDuty"
-              className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
               Known Security / Residency Requirements (Optional)
             </label>
             <input
               value={securityBlockers}
               onChange={(e) => setSecurityBlockers(e.target.value)}
-              placeholder="e.g. EU residency, FIPS 140-3 KMS, read-only OIDC"
-              className="w-full rounded-lg border border-slate-700 bg-[#070b12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+              placeholder="e.g. EU residency, FIPS KMS, read-only OIDC"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700">
           {error}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5">
-        <div className="flex items-center gap-2 text-xs text-slate-400">
-          <Lock className="h-3.5 w-3.5 text-emerald-400" />
-          Issues a private two-way tracking code &amp; syncs directly to UACRF&apos;s onboarding queue.
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
+        <div className="flex items-center gap-2 text-xs text-slate-500">
+          <Lock className="h-3.5 w-3.5 text-emerald-600" />
+          Issues a private two-way tracking code immediately upon submission.
         </div>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-400 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           Submit Implementation Request
