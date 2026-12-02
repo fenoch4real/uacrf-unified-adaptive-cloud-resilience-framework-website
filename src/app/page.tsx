@@ -15,7 +15,7 @@ import { CenteredCommandStage } from "@/components/CenteredCommandStage";
 export default function HomePage() {
   return (
     <div>
-      {/* OPTION B HERO — Bright Light-First Centered Stage + Full-Width Live Workspace */}
+      {/* HERO — Bright Light-First Centered Stage + Full-Width Live Workspace */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-white px-6 pt-16 pb-20">
         <div
           className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[860px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
@@ -32,12 +32,13 @@ export default function HomePage() {
           </div>
 
           <h1 className="font-display mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl lg:leading-[1.06]">
-            Operational resilience proved continuously,{" "}
-            <span className="text-emerald-600">never improvised in an outage.</span>
+            Cloud resilience proved live,
+            <br />
+            <span className="text-emerald-600">before an outage strikes.</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Discover hidden cross-cloud bottlenecks before traffic fails, recover customer journeys
+            Discover hidden cross-cloud bottlenecks before outages hit, recover customer journeys
             safely with automatic rollback, and generate tamper-proof audit compliance automatically.
           </p>
 
@@ -145,7 +146,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-emerald-300">
-                Missing telemetry automatically forces SAFE HOLD — zero blind automation.
+                Stale telemetry automatically forces SAFE HOLD — zero blind automation.
               </div>
             </div>
 
@@ -170,7 +171,7 @@ export default function HomePage() {
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                 Isolates external LLM advisors behind security firewalls while keeping blocking
-                safety findings transparent.
+                critic findings transparent.
               </p>
             </div>
 
