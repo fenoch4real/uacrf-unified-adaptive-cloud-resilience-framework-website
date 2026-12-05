@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, Copy, Loader2, Lock } from "lucide-react";
 import type { RequestType } from "@/lib/types";
 
 const REQUEST_TYPES: { key: RequestType; label: string; desc: string }[] = [
   {
     key: "IMPLEMENTATION",
-    label: "Enterprise Control Plane",
-    desc: "Full assessment, release policy guardrails, guided recovery & Auditor Rooms.",
+    label: "Live Demo & Enterprise Rollout",
+    desc: "Live platform walkthrough, full control plane, release policy guardrails & Auditor Rooms.",
   },
   {
     key: "PILOT_ASSESSMENT",
-    label: "Readiness Assessment Pilot",
+    label: "2-Week Readiness Pilot",
     desc: "Certify one critical business journey for hidden shared points of failure (read-only).",
   },
   {
@@ -61,6 +61,18 @@ export function RequestIntakeForm() {
   const [targetTimeline, setTargetTimeline] = useState("30–60 days");
   const [currentTools, setCurrentTools] = useState("");
   const [securityBlockers, setSecurityBlockers] = useState("");
+
+  useEffect(() => {
+    setRequestType(
+      REQUEST_TYPES.some((t) => t.key === initialType) ? initialType : "IMPLEMENTATION",
+    );
+    if (initialJourney) {
+      setCriticalJourney(initialJourney);
+    }
+    if (initialGaps) {
+      setFundedProblem(`Priority gaps identified via Readiness Check: ${initialGaps}`);
+    }
+  }, [initialType, initialJourney, initialGaps]);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);

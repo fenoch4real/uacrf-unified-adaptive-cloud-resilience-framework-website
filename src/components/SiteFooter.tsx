@@ -68,7 +68,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2.5 text-sm">
             <li>
               <Link href="/request" className="transition hover:text-slate-950">
-                Request Demo &amp; Rollout
+                Book Demo / Pilot
               </Link>
             </li>
             <li>

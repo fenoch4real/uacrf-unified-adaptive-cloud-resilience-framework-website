@@ -73,16 +73,10 @@ export function SiteNavbar() {
             </svg>
           </a>
           <Link
-            href="/request?type=PILOT_ASSESSMENT"
-            className="hidden text-xs font-semibold text-slate-700 transition hover:text-slate-950 lg:inline-block"
-          >
-            Book Pilot
-          </Link>
-          <Link
             href="/request"
             className="hidden items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 sm:inline-flex"
           >
-            Request Demo
+            Book Demo / Pilot
             <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" />
           </Link>
 
@@ -116,7 +110,7 @@ export function SiteNavbar() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white"
             >
-              Request Demo <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" />
+              Book Demo / Pilot <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" />
             </Link>
           </div>
         </div>
