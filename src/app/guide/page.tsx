@@ -387,6 +387,47 @@ export default function GuidePage() {
               />
             </div>
           </div>
+
+          <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
+            <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
+              Day-1 Portal Operator Workflow (:8081)
+            </p>
+            <h3 className="font-display mt-1 text-xl font-bold text-slate-950">
+              From blank sandbox to evaluated Multi-Service Fleet Heatmap (zero synthetic defaults)
+            </h3>
+            <ol className="mt-4 grid gap-4 text-sm text-slate-600 md:grid-cols-2 lg:grid-cols-5">
+              <li className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="font-semibold text-slate-950">1. Org &amp; Team Setup</div>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Provision isolated Sandbox &amp; Prod boundaries in <code className="font-mono-code">/setup</code> and invite teammates or external auditors under <code className="font-mono-code">/settings/access</code>.
+                </p>
+              </li>
+              <li className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="font-semibold text-slate-950">2. IaC Connect &amp; Poll</div>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Copy a read-only CloudFormation/Terraform/Bicep pack in <code className="font-mono-code">/settings/connections</code>, verify permissions, and poll live inventory &amp; metrics.
+                </p>
+              </li>
+              <li className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="font-semibold text-slate-950">3. Promote Services</div>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Review unregistered assets in <code className="font-mono-code">/services#promotion-inbox</code>, assign owner + criticality, and promote them with confirmed provider aliases.
+                </p>
+              </li>
+              <li className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="font-semibold text-slate-950">4. Link Customer Journeys</div>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Open <code className="font-mono-code">/journeys</code> and attach services to Customer Journey steps so every dependency path is explicit instead of <code className="font-mono-code">Unmapped</code>.
+                </p>
+              </li>
+              <li className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="font-semibold text-slate-950">5. Evaluate Fleet &amp; CI Gate</div>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Inspect <code className="font-mono-code">/control</code> Heatmap (<code className="font-mono-code">UNKNOWN</code> until evaluated), click Focus/Evaluate, and enable incident freezes or CI SPOF blocks in <code className="font-mono-code">/settings/webhooks</code>.
+                </p>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
