@@ -12,12 +12,14 @@ Standalone enterprise web application for **UACRF (Unified Adaptive Cloud Resili
 
 ## Quick Start
 ```bash
+git clone https://github.com/fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework-website.git uacrf-website
+cd uacrf-website
 cp .env.example .env.local
 npm install
 npm run dev
-# Public site:      http://localhost:3000
-# Setup & Chaos:    http://localhost:3000/guide
-# Remote Ops Desk:  http://localhost:3000/ops  (default dev passcode in .env.example: uacrf-ops-dev-2026)
+# Public site:      http://127.0.0.1:3000
+# Setup & Chaos:    http://127.0.0.1:3000/guide
+# Remote Ops Desk:  http://127.0.0.1:3000/ops  (default dev passcode in .env.example: uacrf-ops-dev-2026)
 ```
 
 ## Verification
