@@ -325,6 +325,13 @@ export default function PlatformPage() {
               <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
                 Flexible placement from read-only pilot to isolated customer clouds.
               </h2>
+              <p className="mt-2.5 text-sm text-slate-600">
+                Inspect and self-host the open-source core under{" "}
+                <span className="font-semibold text-slate-800">AGPL-3.0</span>, or operate under a{" "}
+                <span className="font-semibold text-emerald-700">Commercial License</span> for
+                managed SaaS, dedicated VPC hosting, SLAs, and procurement free of AGPL share-alike
+                obligations.
+              </p>
             </div>
             <Link
               href="/trust"

@@ -25,8 +25,9 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className="font-medium text-slate-600 underline underline-offset-4 hover:text-slate-950"
             >
-              GitHub Repository
+              Open-Source Core on GitHub (AGPL-3.0)
             </a>
+            {" · "}Dual-licensed for commercial &amp; managed enterprise use.
           </p>
         </div>
 

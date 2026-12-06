@@ -24,6 +24,10 @@ const FAQS = [
     q: "Can UACRF run inside our own cloud boundary or an air-gapped environment?",
     a: "Yes. UACRF includes Terraform discovery modules and Helm deployment templates (with Kubernetes NetworkPolicy and Istio STRICT mTLS) supporting multi-cloud hosting as well as offline deterministic AI mode and 3072-bit RSA FIPS crypto profiles.",
   },
+  {
+    q: "Is UACRF open source, and how does AGPL-3.0 licensing work for enterprise buyers?",
+    a: "Yes. The core control plane, OPA Rego guardrails, Chaos Sandbox, and Helm charts are open-source under GNU AGPL v3.0 so security and platform teams can inspect every safety mechanism on GitHub. For organizations wanting managed SaaS, zero-ops convenience, enterprise SLAs, or commercial procurement free of AGPL share-alike obligations, UACRF is dual-licensed under a standard Commercial Enterprise License.",
+  },
 ];
 
 export function ExecutiveFaq() {

@@ -33,7 +33,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold text-slate-700">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Unified Adaptive Cloud Resilience Framework (UACRF)
+            Open-Source Core (AGPL-3.0) · Dual-Licensed Enterprise Platform
           </div>
 
           <h1 className="font-display mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl lg:leading-[1.06]">
