@@ -33,7 +33,7 @@ export async function GET() {
     mode: liveReachable ? "LIVE" : "SANDBOX",
     detail: gatewayDetail,
     checkedAt: new Date().toISOString(),
-    domainsVerified: 9,
-    verificationLayers: 8,
+    domainsVerified: liveReachable ? 9 : null,
+    verificationLayers: liveReachable ? 8 : null,
   });
 }

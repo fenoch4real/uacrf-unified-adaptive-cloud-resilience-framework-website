@@ -58,3 +58,81 @@ test("Signed operator session cookie rejects tampering and expiration", async ()
   assert.equal(auth.verifySignedSessionToken(token)?.sub, "Remote Admin");
   assert.equal(auth.verifySignedSessionToken(token + "tamper"), null);
 });
+
+test("S14 bridge blocks production default tenant fallback and applies env/tier pricing overrides", async () => {
+  const http = await import("node:http");
+  const bridge = await import("../src/lib/s14-bridge.ts");
+
+  const sampleReq = {
+    id: "req-test-1",
+    trackingCode: "UACRF-2026-9001",
+    requestType: "IMPLEMENTATION",
+    status: "IN_REVIEW",
+    organization: "Global Bank Corp",
+    contactName: "Alex Rivera",
+    contactEmail: "alex@bank.example",
+    contactRole: "VP SRE",
+    cloudProviders: ["AWS"],
+    complianceTargets: ["DORA"],
+    criticalJourney: "SEPA Instant Settlement",
+    fundedProblem: "Eliminate single-region database failover gaps",
+    targetTimeline: "30 days",
+    currentTools: "Datadog",
+    securityBlockers: "None",
+    accessToken: "tok",
+    internalNotes: "",
+    s14EngagementId: null,
+    s14SyncStatus: "PENDING",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  const prevNodeEnv = process.env.NODE_ENV;
+  const prevTenant = process.env.UACRF_S14_TENANT_ID;
+  const prevEnv = process.env.UACRF_S14_ENVIRONMENT_ID;
+  try {
+    process.env.NODE_ENV = "production";
+    delete process.env.UACRF_S14_TENANT_ID;
+    delete process.env.UACRF_S14_ENVIRONMENT_ID;
+    const blocked = await bridge.promoteRequestToS14(sampleReq);
+    assert.equal(blocked.ok, false);
+    assert.equal(blocked.engagementId, null);
+    assert.equal(blocked.syncStatus, "S14_SCOPE_UNCONFIGURED");
+  } finally {
+    if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = prevNodeEnv;
+    if (prevTenant !== undefined) process.env.UACRF_S14_TENANT_ID = prevTenant;
+    if (prevEnv !== undefined) process.env.UACRF_S14_ENVIRONMENT_ID = prevEnv;
+  }
+
+  let capturedPayload = null;
+  let capturedUrl = null;
+  const origFetch = globalThis.fetch;
+  const prevBase = process.env.UACRF_S14_BASE_URL;
+  const prevRev = process.env.UACRF_S14_EST_REVENUE_USD;
+  try {
+    globalThis.fetch = async (url, init) => {
+      capturedUrl = String(url);
+      capturedPayload = JSON.parse(String(init?.body || "{}"));
+      return new Response(JSON.stringify({ engagementId: "eng-99" }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    };
+    process.env.UACRF_S14_BASE_URL = "http://s14.local:8093";
+    process.env.UACRF_S14_EST_REVENUE_USD = "75000";
+    const synced = await bridge.promoteRequestToS14(sampleReq);
+    assert.equal(synced.ok, true);
+    assert.equal(synced.syncStatus, "SYNCED_TO_S14");
+    assert.equal(synced.engagementId, "eng-99");
+    assert.equal(capturedUrl, "http://s14.local:8093/v1/reporting/engagements");
+    assert.equal(capturedPayload.laborHours, 80);
+    assert.equal(capturedPayload.contractedRevenueUsd, 75000);
+  } finally {
+    globalThis.fetch = origFetch;
+    if (prevBase === undefined) delete process.env.UACRF_S14_BASE_URL;
+    else process.env.UACRF_S14_BASE_URL = prevBase;
+    if (prevRev === undefined) delete process.env.UACRF_S14_EST_REVENUE_USD;
+    else process.env.UACRF_S14_EST_REVENUE_USD = prevRev;
+  }
+});

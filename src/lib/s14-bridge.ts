@@ -12,11 +12,49 @@ export interface S14PromotionOutcome {
  * CommercialLifecycleService (/v1/reporting/engagements) schema and dispatches it
  * over HTTPS/HTTP when UACRF_S14_BASE_URL is reachable.
  */
+const DEFAULT_ESTIMATES_BY_TYPE: Record<
+  IntakeRequestRecord["requestType"],
+  { laborHours: number; laborCostUsd: number; partnerCostUsd: number; contractedRevenueUsd: number }
+> = {
+  IMPLEMENTATION: { laborHours: 80, laborCostUsd: 12000, partnerCostUsd: 0, contractedRevenueUsd: 48000 },
+  PILOT_ASSESSMENT: { laborHours: 24, laborCostUsd: 3600, partnerCostUsd: 0, contractedRevenueUsd: 18000 },
+  ASSURANCE_PREVIEW: { laborHours: 16, laborCostUsd: 2400, partnerCostUsd: 0, contractedRevenueUsd: 12000 },
+  ARCHITECTURE_REVIEW: { laborHours: 12, laborCostUsd: 1800, partnerCostUsd: 0, contractedRevenueUsd: 9000 },
+};
+
+function parsePositiveEnvNumber(raw: string | undefined, fallback: number): number {
+  if (!raw) return fallback;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
+
 export async function promoteRequestToS14(req: IntakeRequestRecord): Promise<S14PromotionOutcome> {
   const baseUrl = (process.env.UACRF_S14_BASE_URL || "http://localhost:8093").replace(/\/+$/, "");
-  const tenantId = process.env.UACRF_S14_TENANT_ID || "11111111-1111-7111-8111-111111111111";
-  const environmentId = process.env.UACRF_S14_ENVIRONMENT_ID || "22222222-2222-7222-8222-222222222222";
+  const configuredTenantId = process.env.UACRF_S14_TENANT_ID?.trim() || "";
+  const configuredEnvironmentId = process.env.UACRF_S14_ENVIRONMENT_ID?.trim() || "";
+  if (process.env.NODE_ENV === "production" && (!configuredTenantId || !configuredEnvironmentId)) {
+    return {
+      ok: false,
+      engagementId: null,
+      syncStatus: "S14_SCOPE_UNCONFIGURED",
+      message:
+        "S14 promotion paused in production: configure UACRF_S14_TENANT_ID and UACRF_S14_ENVIRONMENT_ID for a target tenant scope.",
+    };
+  }
+  const tenantId = configuredTenantId || "11111111-1111-7111-8111-111111111111";
+  const environmentId = configuredEnvironmentId || "22222222-2222-7222-8222-222222222222";
   const bearer = process.env.UACRF_S14_BEARER_TOKEN || "";
+  const tierDefaults = DEFAULT_ESTIMATES_BY_TYPE[req.requestType] || DEFAULT_ESTIMATES_BY_TYPE.PILOT_ASSESSMENT;
+  const laborHours = parsePositiveEnvNumber(process.env.UACRF_S14_EST_LABOR_HOURS, tierDefaults.laborHours);
+  const laborCostUsd = parsePositiveEnvNumber(process.env.UACRF_S14_EST_LABOR_COST_USD, tierDefaults.laborCostUsd);
+  const partnerCostUsd = parsePositiveEnvNumber(
+    process.env.UACRF_S14_EST_PARTNER_COST_USD,
+    tierDefaults.partnerCostUsd
+  );
+  const contractedRevenueUsd = parsePositiveEnvNumber(
+    process.env.UACRF_S14_EST_REVENUE_USD,
+    tierDefaults.contractedRevenueUsd
+  );
 
   const payload = {
     tenantId,
@@ -35,10 +73,10 @@ export async function promoteRequestToS14(req: IntakeRequestRecord): Promise<S14
     raciEvidence: "S04 Evidence Steward",
     raciValidation: "S07 Independent Reviewer",
     raciApproval: "S10 Two-Person Approver",
-    laborHours: 24,
-    laborCostUsd: 3600,
-    partnerCostUsd: 0,
-    contractedRevenueUsd: 48000,
+    laborHours,
+    laborCostUsd,
+    partnerCostUsd,
+    contractedRevenueUsd,
   };
 
   try {
