@@ -420,19 +420,21 @@ export function ChaosSandboxSimulator() {
           source: "Browser Simulation",
         };
 
+    const targetSlug = (profile.services[0] || "service").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
     const deltaGate: GateCard = faults.graph_widened
       ? {
           name: "Mid-Approval Delta Guard",
           status: "BLOCKED · 409 Widened",
           tone: "rose",
-          detail: "Dependency blast radius grew after sign-off (MATERIAL_GRAPH_DELTA_INVALIDATED).",
+          detail: `Dependency blast radius grew after sign-off (MATERIAL_GRAPH_DELTA_INVALIDATED for val-plan-${targetSlug}).`,
           source: "Browser Simulation",
         }
       : {
           name: "Mid-Approval Delta Guard",
-          status: "IMMATERIAL",
+          status: "IMMATERIAL · Plan Bound",
           tone: "emerald",
-          detail: "Approved graph hash matches live topology at execution time.",
+          detail: `Approved graph digest matches live topology; derived val-plan-${targetSlug} & comp-failover-${targetSlug}.`,
           source: "Browser Simulation",
         };
 
@@ -441,16 +443,26 @@ export function ChaosSandboxSimulator() {
           name: "8-Layer Recovery & Auto-Undo",
           status: "COMPENSATED · 7/8 Healthy",
           tone: "rose",
-          detail: "Layer 8 Journey Probe failed after shift; UACRF rolled back cleanly.",
+          detail: `Synthetic HTTP probe failed in CrossLayerValidator; rolled back via comp-failover-${targetSlug} -> prior verified snapshot.`,
           source: "Browser Simulation",
         }
-      : {
-          name: "8-Layer Recovery & Auto-Undo",
-          status: "SUCCEEDED · 8/8 Healthy",
-          tone: "emerald",
-          detail: "All 8 verification layers—including synthetic checkout journey—verified healthy.",
-          source: "Browser Simulation",
-        };
+      : faults.rds_throttle || faults.cosmos_429_throttle || faults.telemetry_blackout
+        ? {
+            name: "8-Layer Recovery & Auto-Undo",
+            status: "HOLD · HITL DRY_RUN_SIMULATED",
+            tone: "amber",
+            detail:
+              "CrossLayerValidator detected S05 CRITICAL/UNKNOWN or unverified S04 evidence; DRY_RUN_SIMULATED awaits confirm-manual.",
+            source: "Browser Simulation",
+          }
+        : {
+            name: "8-Layer Recovery & Auto-Undo",
+            status: "SUCCEEDED · 8/8 Healthy",
+            tone: "emerald",
+            detail:
+              "All 8 CrossLayerValidator layers (S05 eval + S04 evidence + optional synthetic-probe-url) verified healthy.",
+            source: "Browser Simulation",
+          };
 
     const aiGate: GateCard =
       faults.ai_drift_score > 0.15
@@ -458,14 +470,14 @@ export function ChaosSandboxSimulator() {
             name: "AI Safety & Drift Guard",
             status: "DEMOTED TO SHADOW",
             tone: "rose",
-            detail: `Drift score ${faults.ai_drift_score.toFixed(2)} > 0.15; AI autonomy revoked automatically.`,
+            detail: `MLT01 drift ${faults.ai_drift_score.toFixed(2)} > 0.15 triggered S08 auto-demotion to SHADOW; S09 P7 Critic dissent preserved.`,
             source: "Browser Simulation",
           }
         : {
             name: "AI Safety & Drift Guard",
-            status: "BOUNDED AUTOMATION",
+            status: "BOUNDED · S09 3-Role + SHADOW",
             tone: "emerald",
-            detail: `Drift score ${faults.ai_drift_score.toFixed(2)} within safe bounds (<= 0.15).`,
+            detail: `MLT01 drift ${faults.ai_drift_score.toFixed(2)} <= 0.15; S09 3-Role Coordinated pipeline (EVIDENCE_READER -> PLANNER -> CRITIC) + P7 active.`,
             source: "Browser Simulation",
           };
 
@@ -474,7 +486,7 @@ export function ChaosSandboxSimulator() {
       sli,
       gates: [sloGate, policyGate, pathGate, deltaGate, recoveryGate, aiGate],
     };
-  }, [faults, profile.sharedFateTraps]);
+  }, [faults, profile.services, profile.sharedFateTraps]);
 
   const activeEval =
     backend === "workbench" && workbenchReachable && workbenchSnapshot
@@ -579,15 +591,19 @@ export function ChaosSandboxSimulator() {
     }
   };
 
-  const runSecurityProbe = async (kind: "spoof" | "prompt") => {
+  const runSecurityProbe = async (kind: "spoof" | "prompt" | "coordinated") => {
     if (backend === "workbench" && workbenchReachable) {
-      const resp = await fetch(`${WORKBENCH_URL}/admin/security-probe`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind }),
-      }).then((r) => r.json());
-      setSecurityLog(resp);
-      return;
+      try {
+        const resp = await fetch(`${WORKBENCH_URL}/admin/security-probe`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind }),
+        }).then((r) => r.json());
+        setSecurityLog(resp);
+        return;
+      } catch {
+        setWorkbenchReachable(false);
+      }
     }
 
     if (kind === "spoof") {
@@ -597,6 +613,14 @@ export function ChaosSandboxSimulator() {
         outcome: "UNAUTHORIZED_MISSING_JWT",
         detail:
           "Missing Bearer JWT + mismatched tenant claim rejected at edge verification gate before backend execution.",
+        mode: "browser",
+      });
+    } else if (kind === "coordinated") {
+      setSecurityLog({
+        label: "3-Role Coordinated Agent + S08 Drift Probe",
+        httpCode: 200,
+        outcome: "CRITIC_DISSENT_PRESERVED",
+        detail: `Executed S09 3-role pipeline (EVIDENCE_READER -> RECOVERY_PLANNER -> ADVERSARIAL_CRITIC) grounded in S04/S06/S07/S08; P7 DeterministicArbiter preserved Critic dissent; MLT01 drift=${faults.ai_drift_score.toFixed(2)} (${faults.ai_drift_score > 0.15 ? "AUTO_DEMOTED -> SHADOW" : "BOUNDED_AUTOMATION"}).`,
         mode: "browser",
       });
     } else {
@@ -1035,7 +1059,7 @@ export function ChaosSandboxSimulator() {
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-rose-600" />
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
-                Adversarial Security Probes
+                Adversarial &amp; Agent Safety Probes
               </span>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -1053,20 +1077,47 @@ export function ChaosSandboxSimulator() {
               >
                 Test Prompt Injection Payload
               </button>
+              <button
+                type="button"
+                onClick={() => runSecurityProbe("coordinated")}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-900"
+              >
+                Run 3-Role Coordinated Agent + Drift
+              </button>
             </div>
 
             {securityLog && (
-              <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50/70 p-3 text-xs text-rose-950">
+              <div
+                className={`mt-3 rounded-xl border p-3 text-xs ${
+                  Number(securityLog.httpCode) >= 400
+                    ? "border-rose-200 bg-rose-50/70 text-rose-950"
+                    : "border-emerald-200 bg-emerald-50/70 text-emerald-950"
+                }`}
+              >
                 <div className="flex items-center justify-between gap-2 font-semibold">
                   <span>{securityLog.label}</span>
-                  <span className="rounded bg-rose-100 px-2 py-0.5 font-mono text-[11px] text-rose-800">
+                  <span
+                    className={`rounded px-2 py-0.5 font-mono text-[11px] ${
+                      Number(securityLog.httpCode) >= 400
+                        ? "bg-rose-100 text-rose-800"
+                        : "bg-emerald-100 text-emerald-800"
+                    }`}
+                  >
                     HTTP {securityLog.httpCode}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-[11px] text-rose-800">
+                <p
+                  className={`mt-1 font-mono text-[11px] ${
+                    Number(securityLog.httpCode) >= 400 ? "text-rose-800" : "text-emerald-800"
+                  }`}
+                >
                   {securityLog.outcome}
                 </p>
-                <p className="mt-1 leading-relaxed text-rose-900/90">
+                <p
+                  className={`mt-1 leading-relaxed ${
+                    Number(securityLog.httpCode) >= 400 ? "text-rose-900/90" : "text-emerald-900/90"
+                  }`}
+                >
                   {securityLog.detail}
                 </p>
               </div>
