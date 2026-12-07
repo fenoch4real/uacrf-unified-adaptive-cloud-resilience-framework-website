@@ -8,7 +8,7 @@ Standalone enterprise web application for **UACRF (Unified Adaptive Cloud Resili
 - **2-Axis Readiness Self-Check (`/#readiness-check`):** Unweighted governance/telemetry diagnostic highlighting blind spots without fabricated ROI multipliers.
 - **Multi-Intent Customer Intake (`/request`):** Captures implementation inquiries, scoped journey assessments, auditor dossier requests, and AI governance architecture reviews into persistent SQLite (`node:sqlite`), issuing a private customer tracking ticket (`UACRF-2026-XXXX`).
 - **Customer Request Tracker (`/track/[code]`):** Two-way status & conversation portal where prospects view updates and reply directly.
-- **Remote Operator Command Desk (`/ops`):** Session-authenticated workspace where you can remotely triage leads, adjust lifecycle statuses, send official responses back to customers, log private internal notes, and **promote qualified requests into UACRF `S14` (`POST /v1/reporting/engagements`) with one click**.
+- **Remote Operator Command Desk (`/ops`):** Session-authenticated workspace where you can remotely triage leads, adjust lifecycle statuses, send official responses back to customers, log private internal notes, and **promote qualified requests into UACRF `S14` (`POST /v1/reporting/engagements`) with one click** (in `NODE_ENV=production`, requires explicit `UACRF_S14_TENANT_ID` & `UACRF_S14_ENVIRONMENT_ID` or returns `S14_SCOPE_UNCONFIGURED`, applies request-type tier pricing or `UACRF_S14_EST_*` overrides, and reports `domainsVerified`/`verificationLayers` as `null` on `GET /api/live-status` when gateway telemetry is offline).
 
 ## Quick Start
 ```bash
@@ -21,6 +21,8 @@ npm run dev
 # Setup & Chaos:    http://127.0.0.1:3000/guide
 # Remote Ops Desk:  http://127.0.0.1:3000/ops  (default dev passcode in .env.example: uacrf-ops-dev-2026)
 ```
+
+> **Production Cutover (Pending Work Register):** Before internet-facing launch, set unique production `UACRF_SESSION_SECRET` & `UACRF_OPS_PASSWORD`, configure target `UACRF_S14_TENANT_ID` & `UACRF_S14_ENVIRONMENT_ID`, and remove the `/track` `"demo-pin-1042"` convenience prefill.
 
 ## Verification
 ```bash
