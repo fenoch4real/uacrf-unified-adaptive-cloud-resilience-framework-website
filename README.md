@@ -4,7 +4,7 @@ Standalone enterprise web application for **UACRF (Unified Adaptive Cloud Resili
 
 ## Features
 - **Public Brand & Product Showcase (`/` · `/platform` · `/trust`):** Light Slate & Emerald executive UI showcasing **Assess · Control · Recover · Evidence**, fail-closed governance, and multi-framework Trust Center (`SOC 2`, `ISO 27001/22301/42001`, `EU DORA`, `HIPAA`, `FedRAMP`).
-- **Training, Architecture & Setup Guide (`/guide`):** Plain-English walkthroughs, system architecture landscapes, verified local/Docker (`--profile uacrf`) and Helm setup commands, plus the **Interactive Chaos Sandbox Simulator** (aligned with `:8490/` and supporting both standalone browser simulation and live connection to `http://127.0.0.1:8490`).
+- **Training, Architecture & Setup Guide (`/guide`):** Plain-English walkthroughs, system architecture landscapes, verified local/Docker (`--profile uacrf`) and Helm setup commands, plus the self-contained **Interactive Chaos Sandbox Simulator** (pure browser simulation for `Production` and `Staging` lanes; developers can launch the separate local Python Workbench on `:8490` for live UACRF `:8080` API verification).
 - **2-Axis Readiness Self-Check (`/#readiness-check`):** Unweighted governance/telemetry diagnostic highlighting blind spots without fabricated ROI multipliers.
 - **Multi-Intent Customer Intake (`/request`):** Captures implementation inquiries, scoped journey assessments, auditor dossier requests, and AI governance architecture reviews into persistent SQLite (`node:sqlite`), issuing a private customer tracking ticket (`UACRF-2026-XXXX`).
 - **Customer Request Tracker (`/track/[code]`):** Two-way status & conversation portal where prospects view updates and reply directly.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -8,7 +8,6 @@ import {
   Cpu,
   Database,
   Layers,
-  Link2,
   RotateCcw,
   Server,
   ShieldAlert,
@@ -18,8 +17,6 @@ import {
 } from "lucide-react";
 
 type CaseStudyKey = "northstar" | "aws-retail" | "gcp-boutique" | "azure-store";
-type ExecutionBackend = "browser" | "workbench";
-type WorkbenchTargetMode = "standalone" | "live";
 type VerdictTone = "emerald" | "amber" | "rose";
 
 interface CaseStudyProfile {
@@ -240,15 +237,7 @@ const VERIFIED_SCORECARD_FALLBACK: {
   ],
 };
 
-const WORKBENCH_URL = "http://127.0.0.1:8490";
-
 export function ChaosSandboxSimulator() {
-  const [backend, setBackend] = useState<ExecutionBackend>("browser");
-  const [workbenchMode, setWorkbenchMode] = useState<WorkbenchTargetMode>("standalone");
-  const [workbenchReachable, setWorkbenchReachable] = useState<boolean | null>(null);
-  const [liveEdgeUrl, setLiveEdgeUrl] = useState<string>("http://127.0.0.1:8080");
-  const [liveGatewayOk, setLiveGatewayOk] = useState<boolean>(false);
-
   const [selectedStudy, setSelectedStudy] = useState<CaseStudyKey>("aws-retail");
   const [faults, setFaults] = useState<FaultState>({
     ...HEALTHY_STATE,
@@ -257,58 +246,7 @@ export function ChaosSandboxSimulator() {
   });
   const [activePreset, setActivePreset] = useState<string>("aws-trap");
   const [securityLog, setSecurityLog] = useState<SecurityCheckLog | null>(null);
-  const [workbenchSnapshot, setWorkbenchSnapshot] = useState<{
-    sliPct: number;
-    degraded: boolean;
-    gates: GateCard[];
-  } | null>(null);
-  const [scorecard, setScorecard] = useState(VERIFIED_SCORECARD_FALLBACK);
-
-  const syncFromWorkbench = useCallback(async () => {
-    try {
-      const [wbResp, scResp] = await Promise.all([
-        fetch(`${WORKBENCH_URL}/admin/workbench-state`),
-        fetch(`${WORKBENCH_URL}/admin/scorecard`),
-      ]);
-      if (!wbResp.ok) throw new Error("Workbench unavailable");
-      const wb = await wbResp.json();
-      setWorkbenchReachable(true);
-      setWorkbenchMode(wb.mode === "live" ? "live" : "standalone");
-      setLiveEdgeUrl(wb.liveEdgeUrl || "http://127.0.0.1:8080");
-      setLiveGatewayOk(Boolean(wb.liveGateway?.reachable));
-      setSelectedStudy(wb.activeCaseStudy || "aws-retail");
-      setFaults({
-        environmentKind: wb.environmentKind === "nonproduction" ? "nonproduction" : "production",
-        telemetry_blackout: Boolean(wb.faults?.telemetry_blackout),
-        opa_down: Boolean(wb.faults?.opa_down),
-        rds_throttle: Boolean(wb.faults?.rds_throttle),
-        cosmos_429_throttle: Boolean(wb.faults?.cosmos_429_throttle),
-        mq_backpressure: Boolean(wb.faults?.mq_backpressure),
-        shared_dependency_injected: Boolean(wb.faults?.shared_dependency_injected),
-        graph_widened: Boolean(wb.faults?.graph_widened),
-        probe_failure_after_recovery: Boolean(wb.faults?.probe_failure_after_recovery),
-        redis_latency_ms: Number(wb.faults?.redis_latency_ms ?? 32),
-        ai_drift_score: Number(wb.faults?.ai_drift_score ?? 0.04),
-      });
-      setWorkbenchSnapshot({
-        sliPct: Number(wb.sliPct ?? 99.7),
-        degraded: Boolean(wb.degraded),
-        gates: wb.gates || [],
-      });
-      if (scResp.ok) {
-        const sc = await scResp.json();
-        if (sc.results?.length) setScorecard(sc);
-      }
-    } catch {
-      setWorkbenchReachable(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (backend === "workbench") {
-      syncFromWorkbench();
-    }
-  }, [backend, syncFromWorkbench]);
+  const scorecard = VERIFIED_SCORECARD_FALLBACK;
 
   const profile = CASE_STUDIES[selectedStudy];
 
@@ -488,54 +426,17 @@ export function ChaosSandboxSimulator() {
     };
   }, [faults, profile.services, profile.sharedFateTraps]);
 
-  const activeEval =
-    backend === "workbench" && workbenchReachable && workbenchSnapshot
-      ? {
-          isDegraded: workbenchSnapshot.degraded,
-          sli: workbenchSnapshot.sliPct,
-          gates: workbenchSnapshot.gates,
-        }
-      : localEvaluation;
+  const activeEval = localEvaluation;
 
-  const pushWorkbenchTargetMode = async (patch: {
-    mode?: WorkbenchTargetMode;
-    liveEdgeUrl?: string;
-    environmentKind?: "production" | "nonproduction";
-  }) => {
-    if (patch.environmentKind) {
-      setFaults((p) => ({ ...p, environmentKind: patch.environmentKind! }));
-    }
-    if (backend === "workbench" && workbenchReachable) {
-      try {
-        await fetch(`${WORKBENCH_URL}/admin/target-mode`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(patch),
-        });
-        await syncFromWorkbench();
-      } catch {
-        setWorkbenchReachable(false);
-      }
-    }
+  const setEnvironmentKind = (environmentKind: "production" | "nonproduction") => {
+    setFaults((p) => ({ ...p, environmentKind }));
   };
 
-  const handleSelectStudy = async (study: CaseStudyKey) => {
+  const handleSelectStudy = (study: CaseStudyKey) => {
     setSelectedStudy(study);
-    if (backend === "workbench" && workbenchReachable) {
-      try {
-        await fetch(`${WORKBENCH_URL}/case-study/select`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ case_study: study }),
-        });
-        await syncFromWorkbench();
-      } catch {
-        setWorkbenchReachable(false);
-      }
-    }
   };
 
-  const applyPreset = async (preset: ScenarioPreset) => {
+  const applyPreset = (preset: ScenarioPreset) => {
     setActivePreset(preset.id);
     if (preset.recommendedStudy) {
       setSelectedStudy(preset.recommendedStudy);
@@ -543,93 +444,26 @@ export function ChaosSandboxSimulator() {
     const nextFaults = { ...HEALTHY_STATE, environmentKind: faults.environmentKind, ...preset.patch };
     setFaults(nextFaults);
     setSecurityLog(null);
-
-    if (backend === "workbench" && workbenchReachable) {
-      try {
-        if (preset.recommendedStudy) {
-          await fetch(`${WORKBENCH_URL}/case-study/select`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ case_study: preset.recommendedStudy }),
-          });
-        }
-        const { environmentKind: _env, ...apiPatch } = nextFaults;
-        await fetch(`${WORKBENCH_URL}/admin/faults`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ updates: apiPatch }),
-        });
-        await syncFromWorkbench();
-      } catch {
-        setWorkbenchReachable(false);
-      }
-    }
   };
 
-  const toggleFault = async (key: keyof FaultState) => {
+  const toggleFault = (key: keyof FaultState) => {
     setActivePreset("custom");
     const nextVal = typeof faults[key] === "boolean" ? !faults[key] : faults[key];
     setFaults((prev) => ({ ...prev, [key]: nextVal }));
-
-    if (backend === "workbench" && workbenchReachable) {
-      try {
-        await fetch(`${WORKBENCH_URL}/admin/faults`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ updates: { [key]: nextVal } }),
-        });
-        await syncFromWorkbench();
-      } catch {
-        setWorkbenchReachable(false);
-      }
-    }
   };
 
-  const updateNumericFault = async (key: "redis_latency_ms" | "ai_drift_score", value: number) => {
+  const updateNumericFault = (key: "redis_latency_ms" | "ai_drift_score", value: number) => {
     setActivePreset("custom");
     setFaults((prev) => ({ ...prev, [key]: value }));
-    if (backend === "workbench" && workbenchReachable) {
-      try {
-        await fetch(`${WORKBENCH_URL}/admin/faults`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ updates: { [key]: value } }),
-        });
-        await syncFromWorkbench();
-      } catch {
-        setWorkbenchReachable(false);
-      }
-    }
   };
 
-  const handleReset = async () => {
+  const handleReset = () => {
     setActivePreset("healthy");
     setFaults({ ...HEALTHY_STATE, environmentKind: faults.environmentKind });
     setSecurityLog(null);
-    if (backend === "workbench" && workbenchReachable) {
-      try {
-        await fetch(`${WORKBENCH_URL}/admin/reset`, { method: "POST" });
-        await syncFromWorkbench();
-      } catch {
-        setWorkbenchReachable(false);
-      }
-    }
   };
 
-  const runSecurityProbe = async (kind: "spoof" | "prompt" | "coordinated") => {
-    if (backend === "workbench" && workbenchReachable) {
-      try {
-        const resp = await fetch(`${WORKBENCH_URL}/admin/security-probe`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind }),
-        }).then((r) => r.json());
-        setSecurityLog(resp);
-        return;
-      } catch {
-        setWorkbenchReachable(false);
-      }
-    }
+  const runSecurityProbe = (kind: "spoof" | "prompt" | "coordinated") => {
 
     if (kind === "spoof") {
       setSecurityLog({
@@ -696,42 +530,16 @@ export function ChaosSandboxSimulator() {
             Test UACRF Safety Gates Across Cloud Topologies
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Runs identically in standalone browser simulation or wired directly into your local FastAPI Chaos Workbench (:8490) and live UACRF Docker stack (:8080).
+            Zero-dependency interactive browser simulation modeling UACRF&apos;s fail-closed gates (`P2`/`P3`/`P5`/`P6`/`P7`, `S09`, &amp; `MLT01`) across cloud topologies.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Execution Backend Toggle */}
+          {/* Environment Lane Toggle */}
           <div className="inline-flex rounded-full border border-slate-200 bg-white p-1 text-xs font-semibold">
             <button
               type="button"
-              onClick={() => setBackend("browser")}
-              className={`rounded-full px-3 py-1 transition ${
-                backend === "browser"
-                  ? "bg-emerald-700 text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Browser Simulation
-            </button>
-            <button
-              type="button"
-              onClick={() => setBackend("workbench")}
-              className={`rounded-full px-3 py-1 transition ${
-                backend === "workbench"
-                  ? "bg-emerald-700 text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Live Workbench (:8490)
-            </button>
-          </div>
-
-          {/* Environment Toggle */}
-          <div className="inline-flex rounded-full border border-slate-200 bg-white p-1 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => pushWorkbenchTargetMode({ environmentKind: "production" })}
+              onClick={() => setEnvironmentKind("production")}
               className={`rounded-full px-3 py-1 transition ${
                 faults.environmentKind === "production"
                   ? "bg-slate-900 text-white"
@@ -742,7 +550,7 @@ export function ChaosSandboxSimulator() {
             </button>
             <button
               type="button"
-              onClick={() => pushWorkbenchTargetMode({ environmentKind: "nonproduction" })}
+              onClick={() => setEnvironmentKind("nonproduction")}
               className={`rounded-full px-3 py-1 transition ${
                 faults.environmentKind === "nonproduction"
                   ? "bg-slate-900 text-white"
@@ -764,148 +572,29 @@ export function ChaosSandboxSimulator() {
         </div>
       </div>
 
-      {/* Live Workbench Connection Strip (visible when Live Workbench (:8490) selected) */}
-      {backend === "workbench" && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs">
-          {workbenchReachable ? (
-            <>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-                  <Link2 className="h-3.5 w-3.5" />
-                  Connected to FastAPI Workbench ({WORKBENCH_URL})
-                </span>
-                <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => pushWorkbenchTargetMode({ mode: "standalone" })}
-                    className={`rounded-full px-2.5 py-1 transition ${
-                      workbenchMode === "standalone"
-                        ? "bg-emerald-700 text-white"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    Standalone State
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => pushWorkbenchTargetMode({ mode: "live", liveEdgeUrl })}
-                    className={`rounded-full px-2.5 py-1 transition ${
-                      workbenchMode === "live"
-                        ? "bg-emerald-700 text-white"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    Live UACRF Instance
-                  </button>
-                </div>
-                {workbenchMode === "live" && (
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      type="text"
-                      value={liveEdgeUrl}
-                      onChange={(e) => setLiveEdgeUrl(e.target.value)}
-                      className="w-48 rounded-lg border border-slate-200 px-2.5 py-1 font-mono text-[11px] text-slate-800"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => pushWorkbenchTargetMode({ mode: "live", liveEdgeUrl })}
-                      className="rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 font-semibold text-slate-800 hover:bg-slate-200"
-                    >
-                      Connect
-                    </button>
-                  </div>
-                )}
-              </div>
-              <span
-                className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
-                  workbenchMode === "standalone"
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                    : liveGatewayOk
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                      : "border-rose-200 bg-rose-50 text-rose-800"
-                }`}
-              >
-                {workbenchMode === "standalone"
-                  ? "Python Simulator Active"
-                  : liveGatewayOk
-                    ? `Live UACRF Online (${liveEdgeUrl})`
-                    : `Live UACRF Unreachable (${liveEdgeUrl})`}
-              </span>
-            </>
-          ) : (
-            <div className="flex w-full flex-wrap items-center justify-between gap-2 text-rose-800">
-              <span>
-                Could not reach local FastAPI Workbench at{" "}
-                <code className="font-mono font-semibold">{WORKBENCH_URL}</code> — showing instant Browser Simulation instead.
-              </span>
-              <button
-                type="button"
-                onClick={syncFromWorkbench}
-                className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-semibold text-rose-800 hover:bg-rose-100"
-              >
-                Retry :8490
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Mode × Environment Combinations Guide */}
+      {/* Environment Lane Guide (Browser Simulation) */}
       <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
-            How Backend Mode &amp; Environment Lane Combine
+            Environment Lane Policy Behavior (Browser Simulation)
           </span>
           <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
-            {backend === "browser"
-              ? "Browser Simulation"
-              : workbenchReachable && workbenchMode === "live"
-                ? "Live UACRF (:8080)"
-                : "Workbench (:8490 Standalone)"}{" "}
-            × {faults.environmentKind === "production" ? "Production" : "Staging"}
+            Browser Simulation × {faults.environmentKind === "production" ? "Production" : "Staging"}
           </span>
         </div>
-        <p className="mt-1.5 text-xs text-slate-600">
-          <strong>Production</strong> and <strong>Staging</strong> apply to both local simulation modes (Browser &amp;{" "}
-          <code className="font-mono">:8490</code> Standalone) and <strong>Live UACRF Instance</strong> (<code className="font-mono">:8080</code>):
-        </p>
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
           {[
             {
-              title: "Browser / Standalone × Production",
-              active:
-                (backend === "browser" || workbenchMode === "standalone") &&
-                faults.environmentKind === "production",
-              tag: "Sim + Strict Approval",
-              desc: "In-memory simulation with no containers needed; OPA Policy Gate enforces APPROVAL REQUIRED (two-person sign-off).",
+              title: "Production Lane",
+              active: faults.environmentKind === "production",
+              tag: "Strict Dual Custody",
+              desc: "OPA Policy Gate enforces APPROVAL REQUIRED — remediations require two-person sign-off before execution token issuance.",
             },
             {
-              title: "Browser / Standalone × Staging",
-              active:
-                (backend === "browser" || workbenchMode === "standalone") &&
-                faults.environmentKind === "nonproduction",
-              tag: "Sim + Auto-Safe",
-              desc: "In-memory Staging simulation; healthy, reversible, low-blast-radius remediations evaluate as PREAUTHORIZED.",
-            },
-            {
-              title: "Live UACRF × Production",
-              active:
-                backend === "workbench" &&
-                Boolean(workbenchReachable) &&
-                workbenchMode === "live" &&
-                faults.environmentKind === "production",
-              tag: "Real APIs + Dual Custody",
-              desc: "Calls live :8080 services; OPA (:8181) requires independent second-approver sign-off before JWS execution token minting.",
-            },
-            {
-              title: "Live UACRF × Staging",
-              active:
-                backend === "workbench" &&
-                Boolean(workbenchReachable) &&
-                workbenchMode === "live" &&
-                faults.environmentKind === "nonproduction",
-              tag: "Real APIs + Preauthorized",
-              desc: "Calls live :8080 services with environmentKind=nonproduction so qualified reversible steps resolve to PREAUTHORIZED.",
+              title: "Staging (Non-Production) Lane",
+              active: faults.environmentKind === "nonproduction",
+              tag: "Bounded Preauthorized",
+              desc: "OPA Policy Gate returns PREAUTHORIZED for healthy, reversible, low-blast-radius remediations (or use the local :8490 Workbench against :8080).",
             },
           ].map((combo) => (
             <div
@@ -1246,11 +935,7 @@ export function ChaosSandboxSimulator() {
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
                 <Cpu className="h-3.5 w-3.5 text-emerald-600" />
-                {backend === "workbench" && workbenchReachable
-                  ? workbenchMode === "live"
-                    ? `Live UACRF (${liveEdgeUrl})`
-                    : "FastAPI Standalone Engine (:8490)"
-                  : "Zero-Trust Fail-Closed Engine"}
+                Zero-Trust Fail-Closed Engine
               </span>
             </div>
 
@@ -1296,18 +981,13 @@ export function ChaosSandboxSimulator() {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
                 <span>
-                  Identical layout and live API toggle available in the standalone FastAPI Workbench.
+                  Browser Simulation models UACRF&apos;s deterministic gates safely with zero containers. For Live UACRF API checks (<code className="font-mono">:8080</code>), launch the local Python Workbench via <code className="font-mono">docker compose --profile uacrf up</code>.
                 </span>
               </div>
-              <a
-                href={WORKBENCH_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-700 hover:underline"
-              >
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-700">
                 <Terminal className="h-3.5 w-3.5" />
-                Open Workbench (:8490)
-              </a>
+                Local Workbench · :8490
+              </span>
             </div>
           </div>
         </div>
