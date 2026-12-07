@@ -502,27 +502,36 @@ export function ChaosSandboxSimulator() {
     liveEdgeUrl?: string;
     environmentKind?: "production" | "nonproduction";
   }) => {
-    if (backend === "workbench" && workbenchReachable) {
-      await fetch(`${WORKBENCH_URL}/admin/target-mode`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(patch),
-      });
-      await syncFromWorkbench();
-    } else if (patch.environmentKind) {
+    if (patch.environmentKind) {
       setFaults((p) => ({ ...p, environmentKind: patch.environmentKind! }));
+    }
+    if (backend === "workbench" && workbenchReachable) {
+      try {
+        await fetch(`${WORKBENCH_URL}/admin/target-mode`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        });
+        await syncFromWorkbench();
+      } catch {
+        setWorkbenchReachable(false);
+      }
     }
   };
 
   const handleSelectStudy = async (study: CaseStudyKey) => {
     setSelectedStudy(study);
     if (backend === "workbench" && workbenchReachable) {
-      await fetch(`${WORKBENCH_URL}/case-study/select`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ case_study: study }),
-      });
-      await syncFromWorkbench();
+      try {
+        await fetch(`${WORKBENCH_URL}/case-study/select`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ case_study: study }),
+        });
+        await syncFromWorkbench();
+      } catch {
+        setWorkbenchReachable(false);
+      }
     }
   };
 
@@ -536,20 +545,24 @@ export function ChaosSandboxSimulator() {
     setSecurityLog(null);
 
     if (backend === "workbench" && workbenchReachable) {
-      if (preset.recommendedStudy) {
-        await fetch(`${WORKBENCH_URL}/case-study/select`, {
+      try {
+        if (preset.recommendedStudy) {
+          await fetch(`${WORKBENCH_URL}/case-study/select`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ case_study: preset.recommendedStudy }),
+          });
+        }
+        const { environmentKind: _env, ...apiPatch } = nextFaults;
+        await fetch(`${WORKBENCH_URL}/admin/faults`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ case_study: preset.recommendedStudy }),
+          body: JSON.stringify({ updates: apiPatch }),
         });
+        await syncFromWorkbench();
+      } catch {
+        setWorkbenchReachable(false);
       }
-      const { environmentKind: _env, ...apiPatch } = nextFaults;
-      await fetch(`${WORKBENCH_URL}/admin/faults`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ updates: apiPatch }),
-      });
-      await syncFromWorkbench();
     }
   };
 
@@ -559,12 +572,16 @@ export function ChaosSandboxSimulator() {
     setFaults((prev) => ({ ...prev, [key]: nextVal }));
 
     if (backend === "workbench" && workbenchReachable) {
-      await fetch(`${WORKBENCH_URL}/admin/faults`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ updates: { [key]: nextVal } }),
-      });
-      await syncFromWorkbench();
+      try {
+        await fetch(`${WORKBENCH_URL}/admin/faults`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ updates: { [key]: nextVal } }),
+        });
+        await syncFromWorkbench();
+      } catch {
+        setWorkbenchReachable(false);
+      }
     }
   };
 
@@ -572,12 +589,16 @@ export function ChaosSandboxSimulator() {
     setActivePreset("custom");
     setFaults((prev) => ({ ...prev, [key]: value }));
     if (backend === "workbench" && workbenchReachable) {
-      await fetch(`${WORKBENCH_URL}/admin/faults`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ updates: { [key]: value } }),
-      });
-      await syncFromWorkbench();
+      try {
+        await fetch(`${WORKBENCH_URL}/admin/faults`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ updates: { [key]: value } }),
+        });
+        await syncFromWorkbench();
+      } catch {
+        setWorkbenchReachable(false);
+      }
     }
   };
 
@@ -586,8 +607,12 @@ export function ChaosSandboxSimulator() {
     setFaults({ ...HEALTHY_STATE, environmentKind: faults.environmentKind });
     setSecurityLog(null);
     if (backend === "workbench" && workbenchReachable) {
-      await fetch(`${WORKBENCH_URL}/admin/reset`, { method: "POST" });
-      await syncFromWorkbench();
+      try {
+        await fetch(`${WORKBENCH_URL}/admin/reset`, { method: "POST" });
+        await syncFromWorkbench();
+      } catch {
+        setWorkbenchReachable(false);
+      }
     }
   };
 
@@ -824,6 +849,90 @@ export function ChaosSandboxSimulator() {
           )}
         </div>
       )}
+
+      {/* Mode × Environment Combinations Guide */}
+      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+            How Backend Mode &amp; Environment Lane Combine
+          </span>
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
+            {backend === "browser"
+              ? "Browser Simulation"
+              : workbenchReachable && workbenchMode === "live"
+                ? "Live UACRF (:8080)"
+                : "Workbench (:8490 Standalone)"}{" "}
+            × {faults.environmentKind === "production" ? "Production" : "Staging"}
+          </span>
+        </div>
+        <p className="mt-1.5 text-xs text-slate-600">
+          <strong>Production</strong> and <strong>Staging</strong> apply to both local simulation modes (Browser &amp;{" "}
+          <code className="font-mono">:8490</code> Standalone) and <strong>Live UACRF Instance</strong> (<code className="font-mono">:8080</code>):
+        </p>
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              title: "Browser / Standalone × Production",
+              active:
+                (backend === "browser" || workbenchMode === "standalone") &&
+                faults.environmentKind === "production",
+              tag: "Sim + Strict Approval",
+              desc: "In-memory simulation with no containers needed; OPA Policy Gate enforces APPROVAL REQUIRED (two-person sign-off).",
+            },
+            {
+              title: "Browser / Standalone × Staging",
+              active:
+                (backend === "browser" || workbenchMode === "standalone") &&
+                faults.environmentKind === "nonproduction",
+              tag: "Sim + Auto-Safe",
+              desc: "In-memory Staging simulation; healthy, reversible, low-blast-radius remediations evaluate as PREAUTHORIZED.",
+            },
+            {
+              title: "Live UACRF × Production",
+              active:
+                backend === "workbench" &&
+                Boolean(workbenchReachable) &&
+                workbenchMode === "live" &&
+                faults.environmentKind === "production",
+              tag: "Real APIs + Dual Custody",
+              desc: "Calls live :8080 services; OPA (:8181) requires independent second-approver sign-off before JWS execution token minting.",
+            },
+            {
+              title: "Live UACRF × Staging",
+              active:
+                backend === "workbench" &&
+                Boolean(workbenchReachable) &&
+                workbenchMode === "live" &&
+                faults.environmentKind === "nonproduction",
+              tag: "Real APIs + Preauthorized",
+              desc: "Calls live :8080 services with environmentKind=nonproduction so qualified reversible steps resolve to PREAUTHORIZED.",
+            },
+          ].map((combo) => (
+            <div
+              key={combo.title}
+              className={`rounded-xl border p-3 text-xs transition ${
+                combo.active
+                  ? "border-emerald-300 bg-emerald-50/60"
+                  : "border-slate-200 bg-slate-50/70"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-1 font-bold text-slate-900">
+                <span className="text-[11px]">{combo.title}</span>
+                <span
+                  className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                    combo.active
+                      ? "border-emerald-200 bg-emerald-100 text-emerald-800"
+                      : "border-blue-200 bg-blue-50 text-blue-700"
+                  }`}
+                >
+                  {combo.tag}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">{combo.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* Step 1: Cloud Case Study Selector */}
       <div className="mt-6">
