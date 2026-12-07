@@ -6,7 +6,10 @@ import {
   CheckCircle2,
   Cloud,
   Cpu,
+  EyeOff,
+  FileCheck2,
   GitBranch,
+  Layers,
   Lock,
   Minus,
   RotateCcw,
@@ -124,58 +127,86 @@ export default function PlatformPage() {
       {/* REAL ENGINEERING & RELIABILITY BENEFITS */}
       <section id="benefits" className="light-grid px-6 pt-16 pb-8">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
-              Why Platform Teams Adopt UACRF
+              Why Platform Teams Adopt UACRF · 10 Problems Solved
             </p>
             <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-              Built to eliminate silent failover traps and risky crisis execution.
+              Ten resilience, AI, and audit problems closed in one control plane.
             </h2>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
-              {
-                icon: GitBranch,
-                pill: "35.5% 3rd-party breaches",
-                title: "Expose Hidden Shared Bottlenecks Early",
-                desc: "Discover whether primary and disaster recovery paths secretly share a KMS key, DNS provider, identity provider, CI/CD release, or AI vendor before a real outage hits.",
-                stat: "Reaching 46.7% in Energy & Utilities (SecurityScorecard).",
-              },
               {
                 icon: ShieldAlert,
                 pill: "44% detect >30 min",
-                title: "End False-Green Monitoring Confidence",
-                desc: "When telemetry collectors lag or drop, dashboards can stay stale green. UACRF fails safely to hold unsafe automation until live signals confirm health.",
-                stat: "High-impact outage detection lag benchmark (New Relic, 2025).",
+                title: "1. End False-Green Monitoring Confidence",
+                desc: "When telemetry collectors lag or drop, dashboards often display stale green metrics. UACRF rejects synthetic fallbacks and holds unsafe automation automatically until live signals confirm health.",
+                stat: "60% take >30 min to resolve at $2M/hr median outage cost (New Relic, 2025).",
               },
               {
-                icon: RotateCcw,
-                pill: "~40% low-tier CFR",
-                title: "Automatic Rollback Beyond '200 OK'",
-                desc: "Temporary cloud API success doesn't guarantee checkout works. UACRF verifies 8 layers—from compute up through live customer probes—and reverts on failure.",
-                stat: "AI speed adds stability pressure without strong gates (DORA, 2024).",
+                icon: GitBranch,
+                pill: "89% multi-cloud",
+                title: "2. Expose Hidden Cross-Cloud Shared SPOFs",
+                desc: "Prove whether primary and disaster-recovery regions secretly share an Identity Provider, KMS encryption key, DNS zone, CI runner, or third-party vendor before a live disruption exposes both.",
+                stat: "~66% of outages involve 3rd parties (Uptime Inst.); 35.5% breaches (SecurityScorecard).",
               },
               {
-                icon: Cloud,
-                pill: "~66% provider-linked",
-                title: "Out-of-Band Control Plane Resilience",
-                desc: "Designed to run separate from your primary production workload clusters (Helm + Istio STRICT mTLS) so a single region failure doesn't disable your recovery controls.",
-                stat: "Public disruptions involving cloud/network providers (Uptime Institute).",
+                icon: Layers,
+                pill: "57% >$100K outages",
+                title: "3. Connect Infrastructure Signals to Business Journeys",
+                desc: "Link cloud, Kubernetes, and AI workloads directly to Checkout, Payments, and Clinical Intake so teams see real customer impact instead of drowning in disconnected host alerts.",
+                stat: "~1 in 5 (20%) major outages exceed $1M in impact (Uptime Institute, 2024–2025).",
               },
               {
                 icon: Activity,
                 pill: "87% avoidable",
-                title: "Drift Detection on Live Topology",
-                desc: "Continuously reconciles real cloud inventory against your certified dependency graph to catch silent out-of-band configuration changes automatically.",
-                stat: "Preventable via stronger configuration & processes (Uptime Institute).",
+                title: "4. Catch Silent Configuration Drift & Blast Widening",
+                desc: "Continuously reconcile live cloud inventory against a canonical dependency graph to flag out-of-band configuration changes and cancel stale approvals if blast radius widens mid-incident.",
+                stat: "68% (2024) / ~60% (2025) breaches involve human error & misconfig (Verizon DBIR).",
+              },
+              {
+                icon: Lock,
+                pill: "85% procedure gaps",
+                title: "5. Prevent Runaway Automation & Self-Approval",
+                desc: "Keep initial discovery strictly read-only with least-privilege IAM packs, fail-closed policy checks, single-use execution tokens, and two-person approval queues that block self-signoff.",
+                stat: "Major human-error outages rooted in flawed/unfollowed runbooks (Uptime Institute).",
+              },
+              {
+                icon: RotateCcw,
+                pill: "~40% low-tier CFR",
+                title: "6. Verify Recovery Beyond '200 OK' With Safe Rollback",
+                desc: "Operate safely in Human-in-the-Loop proposal and verification mode by default, or enable 8-layer validation workflows that verify end-to-end journey health and revert automatically on failure.",
+                stat: "High delivery speed increases failure rate without verification gates (DORA, 2024).",
               },
               {
                 icon: Cpu,
                 pill: "63% lack AI policy",
-                title: "Safe AI Triage Without Risky Writes",
-                desc: "Advisors summarize root cause using privacy-scrubbed prompts across Vertex, Bedrock, OpenAI, Azure, or OCI GenAI—while strict policy gates keep execution control.",
-                stat: "20% of breached firms faced shadow-AI incidents (IBM, 2025).",
+                title: "7. Govern Enterprise AI & Shadow-AI Boundaries",
+                desc: "Inventory AI agents and upstream model dependencies, screen outbound prompts through injection firewalls, preserve safety critic dissent, and demote drifting ML models out of authority.",
+                stat: "20% faced shadow-AI breaches (+$670K); 97% lacked AI access controls (IBM, 2025).",
+              },
+              {
+                icon: EyeOff,
+                pill: "$4.44M avg breach",
+                title: "8. Scrub Sensitive PII/PHI & Enforce Tenant Isolation",
+                desc: "Redact payment cards, health records, and API keys before persistence or LLM routing while enforcing database-level row isolation cleanly between Sandbox labs and Live Production.",
+                stat: "Global avg $4.44M / U.S. avg $10.22M data breach cost (IBM Cost of a Data Breach, 2025).",
+              },
+              {
+                icon: FileCheck2,
+                pill: "60–800+ audit hrs",
+                title: "9. Eliminate Audit Screenshot Hunts & Tamper Risk",
+                desc: "Seal readiness checks and policy holds automatically in write-once immutable storage with cryptographic signatures, exporting proof across 13 mandates and watermarked Assurance Rooms.",
+                stat: "SOC 2 TCO $25K–$300K+; EU DORA Art. 35(8) up to 1% daily turnover penalties.",
+              },
+              {
+                icon: Cloud,
+                pill: "Zero Day-1 writes",
+                title: "10. Fast Self-Serve Onboarding & Closed-Loop Learning",
+                desc: "Launch in minutes via self-serve read-only cloud packs, Stripe-metered billing, and Sandbox labs—then turn post-incident lessons into dual-approved runbook and policy improvements.",
+                stat: "~66% provider-linked disruptions & 87% preventable via stronger process loops (Uptime Inst.).",
               },
             ].map((benefit) => (
               <div
