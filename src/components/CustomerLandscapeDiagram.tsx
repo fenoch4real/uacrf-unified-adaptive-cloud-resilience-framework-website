@@ -41,7 +41,7 @@ const NODE_DETAILS: Record<
   },
   core: {
     title: "UACRF Out-of-Band Resilience Core",
-    role: "9-Domain Path Proof & Fail-Closed Guardrails",
+    role: "9-Domain Path Proof & Zero-Assumption Guardrails",
     connection: "Single-Writer Graph + Path Independence Engine + OPA Rego Policy Gate",
     detail:
       "Operates in an out-of-band control plane so a primary-region outage does not blind recovery. Continuously proves failover isolation across 9 fault domains and pauses automation whenever telemetry goes missing.",

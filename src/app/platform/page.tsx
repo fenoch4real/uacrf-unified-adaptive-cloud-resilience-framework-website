@@ -170,7 +170,7 @@ export default function PlatformPage() {
                 icon: Lock,
                 pill: "85% procedure gaps",
                 title: "5. Prevent Runaway Automation & Self-Approval",
-                desc: "Keep initial discovery strictly read-only with least-privilege IAM packs, fail-closed policy checks, single-use execution tokens, and two-person approval queues that block self-signoff.",
+                desc: "Keep initial discovery strictly read-only with least-privilege IAM packs, zero-assumption policy checks, single-use execution tokens, and two-person approval queues that block self-signoff.",
                 stat: "Major human-error outages rooted in flawed/unfollowed runbooks (Uptime Institute).",
               },
               {

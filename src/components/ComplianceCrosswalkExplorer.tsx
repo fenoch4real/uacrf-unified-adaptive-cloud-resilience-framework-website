@@ -142,16 +142,16 @@ const CONTROLS: ControlItem[] = [
     controlRef: "AC-3 / AU-9 / SI-7",
     title: "Baseline Control Mapping, OSCAL 1.1.2 & Crypto Profile",
     enforcement:
-      "Combines fail-closed access policy, drift reconciliation, 3072-bit RSA FIPS profile, SBOM gates, and OSCAL 1.1.2 SSP export.",
+      "Combines zero-assumption access policy, drift reconciliation, 3072-bit RSA FIPS profile, SBOM gates, and OSCAL 1.1.2 SSP export.",
     status: "Technical Control Implemented",
   },
   {
     id: "nis2-cip",
     framework: "EU NIS2 / NERC CIP",
     controlRef: "Art. 21 / CIP-009",
-    title: "Critical Sector Fail-Closed & Human Gating",
+    title: "Critical Sector Zero-Assumption & Human Gating",
     enforcement:
-      "Halts automation fail-closed on stale telemetry, models Telecom and Energy profiles, and requires human approval for boundary actions.",
+      "Halts unverified automation automatically on stale telemetry, models Telecom and Energy profiles, and requires human approval for boundary actions.",
     status: "Technical Control Implemented",
   },
   {

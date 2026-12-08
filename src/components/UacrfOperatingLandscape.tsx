@@ -128,12 +128,12 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
     id: "gate",
     category: "Stage 4 · Control Boundary",
     title: "Policy & Human-Approval Gate",
-    badge: "Fail-Closed Enforced",
+    badge: "Zero-Assumption Enforced",
     badgeTone: "emerald",
     summary:
       "Enforces OPA Rego deterministic safety policies and two-person separation of duties before issuing single-use signed recovery authority tokens.",
     controls: [
-      "Pauses automation automatically (fail-closed) if telemetry signals are missing or stale",
+      "Pauses automation automatically (zero-assumption hold) if telemetry signals are missing or stale",
       "Requires independent dual-party approval for high-impact failovers and model fallbacks",
       "Issues short-lived, single-use authorization tokens with zero credential expansion",
     ],
@@ -288,7 +288,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
     controls: [
       "Tracks cross-region cluster, DNS, and gateway coupling through the Neo4j dependency graph",
       "Validates service restoration through live 8-layer probes and automatic rollback compensation",
-      "Maps continuity and fail-closed controls to EU NIS2, ISO 22301 & SOC 2 crosswalks",
+      "Maps continuity and zero-assumption controls to EU NIS2, ISO 22301 & SOC 2 crosswalks",
     ],
     platformMapping: "SectorProfileService (TELECOMMUNICATIONS) + K8s/DNS Adapters + NIS2",
     scopeNote:
@@ -301,13 +301,13 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
     badge: "Sector Profile + NERC CIP / NIS2",
     badgeTone: "blue",
     summary:
-      "Enforces strict fail-closed handling on stale telemetry and human-gated Level 2 boundary controls mapped to NERC CIP and EU NIS2.",
+      "Enforces strict zero-assumption handling on stale telemetry and human-gated Level 2 boundary controls mapped to NERC CIP and EU NIS2.",
     controls: [
-      "Halts automation fail-closed whenever signals go stale or missing across cyber-physical boundaries",
+      "Halts unverified automation automatically whenever signals go stale or missing across cyber-physical boundaries",
       "Keeps human approval mandatory (max autonomy Level 2) before executing cross-domain actions",
       "Maps operational recovery and incident learning closure directly to NERC CIP / EU NIS2 controls",
     ],
-    platformMapping: "SectorProfileService (ENERGY_INDUSTRIAL) + Fail-Closed OPA + NERC CIP",
+    platformMapping: "SectorProfileService (ENERGY_INDUSTRIAL) + Zero-Assumption OPA + NERC CIP",
     scopeNote:
       "Models cloud-side resilience, boundary isolation, and governance natively; direct OT/SCADA fieldbus controllers sit outside cloud adapters.",
   },
@@ -345,7 +345,7 @@ const CORE_STAGES: {
     id: "gate",
     step: "04",
     label: "Policy & Human-Approval Gate",
-    sublabel: "OPA Rego fail-closed rules · Dual-person token release",
+    sublabel: "Zero-assumption OPA Rego rules · Dual-person token release",
     icon: Lock,
   },
   {

@@ -20,7 +20,7 @@ const SCENES = [
     withoutUacrf:
       "Legacy dashboards keep showing cached green status, or automation triggers a risky regional failover off incomplete signals.",
     withUacrf:
-      "UACRF immediately freezes unsafe automation (Fail-Closed Hold) until live operational probes confirm clean telemetry.",
+      "UACRF immediately freezes unsafe automation (Zero-Assumption Hold) until live operational probes confirm clean telemetry.",
   },
   {
     step: "03",

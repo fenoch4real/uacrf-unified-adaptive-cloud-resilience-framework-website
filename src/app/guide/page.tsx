@@ -27,7 +27,7 @@ const TRAINING_PILLARS = [
   },
   {
     step: "02",
-    title: "Fail-Closed UNKNOWN (Never Fake Green)",
+    title: "Zero-Assumption UNKNOWN (Never Fake Green)",
     summary:
       "When metrics stop arriving or go stale, dashboards often stay green on cached values. UACRF immediately shifts risk state to UNKNOWN and rejects static docs or LLM guesses (SYNTHETIC_FALLBACK_FORBIDDEN).",
     accent: "text-amber-800 bg-amber-50 border-amber-200",
@@ -37,7 +37,7 @@ const TRAINING_PILLARS = [
     step: "03",
     title: "Strict OPA + Two-Person Custody",
     summary:
-      "The Policy Gate runs OPA 1.0.0 fail-closed in production: non-prod rules can preauthorize within blast limits, production actions require a distinct second human approver, and a widened Neo4j delta invalidates stale approvals.",
+      "The Policy Gate enforces zero-assumption OPA 1.0.0 rules in production: non-prod rules can preauthorize within blast limits, production actions require a distinct second human approver, and a widened Neo4j delta invalidates stale approvals.",
     accent: "text-emerald-700 bg-emerald-50 border-emerald-200",
     icon: Lock,
   },
@@ -80,7 +80,7 @@ const CURRICULUM_MODULES = [
     title: "Module 01 · Foundations & Why UACRF Exists",
     file: "docs/training/01_FOUNDATIONS_AND_WHY_UACRF_EXISTS.md",
     summary:
-      "The 4 non-negotiable engineering pillars, Advice != Authority, Fail-Closed UNKNOWN, FORCE RLS tenant isolation, and commercial product SKUs.",
+      "The 4 non-negotiable engineering pillars, Advice != Authority, Zero-Assumption UNKNOWN, FORCE RLS tenant isolation, and commercial product SKUs.",
   },
   {
     level: "Level 2A · Ingestion",
@@ -94,7 +94,7 @@ const CURRICULUM_MODULES = [
     title: "Module 03 · Rules, Assessments, OPA & Temporal",
     file: "docs/training/03_DEEP_DIVE_CONTROL_POLICY_AND_DURABLE_RECOVERY.md",
     summary:
-      "S05 deterministic rules, P5 9-axis shared-fate analysis, P1 RS256 envelopes, S10 OPA fail-closed + 409 widening check, and S11 8-layer auto-undo.",
+      "S05 deterministic rules, P5 9-axis shared-fate analysis, P1 RS256 envelopes, zero-assumption S10 OPA + 409 widening check, and S11 8-layer auto-undo.",
   },
   {
     level: "Level 3 · AI & Audit",
@@ -373,7 +373,7 @@ export default function GuidePage() {
               </div>
               <p className="text-sm leading-relaxed text-slate-600">
                 Helm defaults enable Istio <strong>STRICT mTLS</strong>, default-deny{" "}
-                <strong>NetworkPolicy</strong>, strict fail-closed{" "}
+                <strong>NetworkPolicy</strong>, zero-assumption{" "}
                 <strong>OPA 1.0.0 localhost sidecars</strong> on the Policy Service, and{" "}
                 <strong>Keycloak PKCE OIDC</strong> on the Operations Portal.
               </p>

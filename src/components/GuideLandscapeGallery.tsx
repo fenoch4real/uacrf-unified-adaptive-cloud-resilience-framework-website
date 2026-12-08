@@ -26,7 +26,7 @@ const PLATES: LandscapePlate[] = [
     summary:
       "Shows how external outages and configuration drift flow through Continuous Observability, 9-Domain Assessment, Adaptive Decisions, Strict OPA + Two-Person Gates, Temporal Recovery, and back into Governance & Learn->Adapt.",
     highlights: [
-      "Deterministic stages 01-05 never skip OPA fail-closed checks or human approval on production changes.",
+      "Deterministic stages 01-05 never skip zero-assumption OPA checks or human approval on production changes.",
       "Learn -> Adapt closes post-incident findings into dual-approved threshold, runbook, or drill proposals.",
       "5 Sector Profiles enforce autonomy ceilings across Financial Services, Healthcare, Government, Telecom & Energy.",
     ],
@@ -58,7 +58,7 @@ const PLATES: LandscapePlate[] = [
     summary:
       "Illustrates how Keycloak PKCE + Cloud HSM/Vault protect the private Kubernetes cluster (Istio STRICT mTLS + default-deny NetworkPolicy) while strictly isolating Read-Only Discovery from Single-Use Recovery Action roles across all 4 clouds.",
     highlights: [
-      "Policy Service runs with a 127.0.0.1:8181 OPA sidecar configured for strict fail-closed enforcement.",
+      "Policy Service runs with a 127.0.0.1:8181 OPA sidecar configured for strict zero-assumption enforcement.",
       "Read-only discovery credentials can never mutate customer workloads.",
       "Recovery execution identities require a fresh single-use RS256 authorization nonce tied to graph revision.",
     ],
@@ -74,7 +74,7 @@ const PLATES: LandscapePlate[] = [
     summary:
       "Demonstrates how the Chaos Toolkit orchestrator and Toxiproxy inject real blackouts, latency, throttling, and OPA outages across Northstar Checkout, AWS Retail Store, GCP Online Boutique, and Azure AKS Store Demo.",
     highlights: [
-      "10 automated experiments verify UNKNOWN fallback, OPA fail-closed DENY, JWT blocks, mid-approval delta invalidation, and 8-layer auto-undo.",
+      "10 automated experiments verify UNKNOWN fallback, zero-assumption OPA DENY, JWT blocks, mid-approval delta invalidation, and 8-layer auto-undo.",
       "Switches cleanly between local lightweight FastAPI targets and upstream AWS/GCP/Azure demo deployments.",
       "Outputs verified journals and Markdown/JSON/HTML Resilience Scorecards.",
     ],

@@ -135,7 +135,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between">
                   <Lock className="h-5 w-5 text-emerald-700" />
                   <span className="text-[11px] font-semibold tracking-wider text-emerald-700 uppercase">
-                    Fail-Closed Custody
+                    Zero-Assumption Custody
                   </span>
                 </div>
                 <h3 className="font-display mt-4 text-xl font-bold text-slate-950">
