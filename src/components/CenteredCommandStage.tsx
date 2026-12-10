@@ -139,17 +139,17 @@ export function CenteredCommandStage() {
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </div>
           <span className="font-mono-code text-xs text-slate-500">
-            app.uacrf.io / workspace / {journey.id}
+            {liveStatus.mode === "LIVE" ? `live.uacrf / ${journey.id}` : `tour-preview / ${journey.id}`}
           </span>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
               liveStatus.mode === "LIVE"
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border-slate-200 bg-white text-slate-600"
+                : "border-amber-200 bg-amber-50 text-amber-900"
             }`}
           >
-            <Radio className="h-3 w-3 text-emerald-600" />
-            {liveStatus.mode === "LIVE" ? "Live Telemetry Connected" : "Interactive Sample Scenario"}
+            <Radio className={`h-3 w-3 ${liveStatus.mode === "LIVE" ? "text-emerald-600" : "text-amber-600"}`} />
+            {liveStatus.mode === "LIVE" ? "Live Telemetry Connected" : "Product Tour · Sample Scenario"}
           </span>
         </div>
 

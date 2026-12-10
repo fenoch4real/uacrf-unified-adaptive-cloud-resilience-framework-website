@@ -74,6 +74,7 @@ export function RequestIntakeForm() {
     }
   }, [initialType, initialJourney, initialGaps]);
 
+  const [step, setStep] = useState<1 | 2>(initialJourney || initialGaps ? 2 : 1);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<{
@@ -87,10 +88,10 @@ export function RequestIntakeForm() {
     setter(list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function submitPayload() {
     setSubmitting(true);
     setError(null);
+    const selectedLabel = REQUEST_TYPES.find((t) => t.key === requestType)?.label || requestType;
     try {
       const resp = await fetch("/api/requests", {
         method: "POST",
@@ -103,8 +104,9 @@ export function RequestIntakeForm() {
           contactRole,
           cloudProviders: cloudProviders.length ? cloudProviders : ["AWS"],
           complianceTargets,
-          criticalJourney,
-          fundedProblem,
+          criticalJourney: criticalJourney.trim() || "Primary Revenue / Core Service Journey",
+          fundedProblem:
+            fundedProblem.trim() || `${selectedLabel} requested via UACRF onboarding desk.`,
           targetTimeline,
           currentTools,
           securityBlockers,
@@ -130,6 +132,20 @@ export function RequestIntakeForm() {
     } finally {
       setSubmitting(false);
     }
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    await submitPayload();
+  }
+
+  function handleNextStep() {
+    if (!organization.trim() || !contactName.trim() || !contactEmail.trim()) {
+      setError("Please fill in Organization Name, Your Name, and Work Email first.");
+      return;
+    }
+    setError(null);
+    setStep(2);
   }
 
   if (created) {
@@ -189,216 +205,288 @@ export function RequestIntakeForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"
+      className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"
     >
-      {/* 1. Engagement Tier */}
-      <div>
-        <label className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-          1. Select Engagement Edition
-        </label>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {REQUEST_TYPES.map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setRequestType(t.key)}
-              className={`rounded-xl border p-4 text-left transition ${
-                requestType === t.key
-                  ? "border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600/20"
-                  : "border-slate-200 bg-slate-50/60 hover:border-slate-300 hover:bg-white"
-              }`}
-            >
-              <div className="text-sm font-bold text-slate-950">{t.label}</div>
-              <div className="mt-1 text-xs leading-relaxed text-slate-600">{t.desc}</div>
-            </button>
-          ))}
+      {/* 2-Step Progress Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="flex items-center gap-2 text-xs font-semibold">
+          <button
+            type="button"
+            onClick={() => setStep(1)}
+            className={`rounded-full px-3 py-1 transition ${
+              step === 1
+                ? "bg-slate-950 text-white"
+                : "border border-emerald-200 bg-emerald-50 text-emerald-800"
+            }`}
+          >
+            1. Engagement &amp; Contact
+          </button>
+          <span className="text-slate-300">→</span>
+          <button
+            type="button"
+            onClick={() => {
+              if (step === 1) handleNextStep();
+            }}
+            className={`rounded-full px-3 py-1 transition ${
+              step === 2
+                ? "bg-slate-950 text-white"
+                : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
+            }`}
+          >
+            2. Architecture &amp; Scope (Optional)
+          </button>
         </div>
+        <span className="text-[11px] font-medium text-slate-500">Step {step} of 2</span>
       </div>
 
-      {/* 2. Contact & Organization */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-            Organization Name *
-          </label>
-          <input
-            required
-            value={organization}
-            onChange={(e) => setOrganization(e.target.value)}
-            placeholder="e.g. Acme Financial Clearing"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
-          />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">Your Name *</label>
-          <input
-            required
-            value={contactName}
-            onChange={(e) => setContactName(e.target.value)}
-            placeholder="e.g. Jordan Mercer"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
-          />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">Work Email *</label>
-          <input
-            required
-            type="email"
-            value={contactEmail}
-            onChange={(e) => setContactEmail(e.target.value)}
-            placeholder="jordan@company.com"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
-          />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">Role / Title</label>
-          <input
-            value={contactRole}
-            onChange={(e) => setContactRole(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
-          />
-        </div>
-      </div>
+      {step === 1 && (
+        <div className="space-y-6">
+          {/* 1. Engagement Tier */}
+          <div>
+            <label className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+              Select Engagement Edition
+            </label>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {REQUEST_TYPES.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => setRequestType(t.key)}
+                  className={`rounded-xl border p-4 text-left transition ${
+                    requestType === t.key
+                      ? "border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600/20"
+                      : "border-slate-200 bg-slate-50/60 hover:border-slate-300 hover:bg-white"
+                  }`}
+                >
+                  <div className="text-sm font-bold text-slate-950">{t.label}</div>
+                  <div className="mt-1 text-xs leading-relaxed text-slate-600">{t.desc}</div>
+                </button>
+              ))}
+            </div>
+          </div>
 
-      {/* 3. Clouds & Compliance */}
-      <div className="grid gap-6 md:grid-cols-2">
-        <div>
-          <label className="mb-2 block text-xs font-bold tracking-wider text-slate-500 uppercase">
-            Cloud &amp; Runtime Footprint
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {CLOUDS.map((cloud) => (
+          {/* 2. Contact & Organization */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                Organization Name *
+              </label>
+              <input
+                required
+                value={organization}
+                onChange={(e) => setOrganization(e.target.value)}
+                placeholder="e.g. Acme Financial Clearing"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">Your Name *</label>
+              <input
+                required
+                value={contactName}
+                onChange={(e) => setContactName(e.target.value)}
+                placeholder="e.g. Jordan Mercer"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">Work Email *</label>
+              <input
+                required
+                type="email"
+                value={contactEmail}
+                onChange={(e) => setContactEmail(e.target.value)}
+                placeholder="jordan@company.com"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">Role / Title</label>
+              <input
+                value={contactRole}
+                onChange={(e) => setContactRole(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {error && (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700">
+              {error}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <Lock className="h-3.5 w-3.5 text-emerald-600" />
+              Issues a private two-way tracking code immediately.
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
-                key={cloud}
                 type="button"
-                onClick={() => toggleValue(cloudProviders, cloud, setCloudProviders)}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                  cloudProviders.includes(cloud)
-                    ? "border border-emerald-600 bg-emerald-600 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
-                }`}
+                onClick={handleNextStep}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-slate-400"
               >
-                {cloud}
+                Scope Cloud &amp; Compliance
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label className="mb-2 block text-xs font-bold tracking-wider text-slate-500 uppercase">
-            Target Regulatory Mandates
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {FRAMEWORKS.map((fw) => (
               <button
-                key={fw}
-                type="button"
-                onClick={() => toggleValue(complianceTargets, fw, setComplianceTargets)}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                  complianceTargets.includes(fw)
-                    ? "border border-blue-600 bg-blue-600 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
-                }`}
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
               >
-                {fw}
+                {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                Submit Request
               </button>
-            ))}
+            </div>
           </div>
-        </div>
-      </div>
-
-      {/* 4. Scope */}
-      <div className="space-y-4">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Primary Critical Customer Journey *
-            </label>
-            <input
-              required
-              value={criticalJourney}
-              onChange={(e) => setCriticalJourney(e.target.value)}
-              placeholder="e.g. Checkout & Card Settlement"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Target Implementation Window
-            </label>
-            <select
-              value={targetTimeline}
-              onChange={(e) => setTargetTimeline(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
-            >
-              <option value="Immediate (Next 14 days)">Immediate (Next 14 days)</option>
-              <option value="30–60 days">30–60 days</option>
-              <option value="This Quarter (60–90 days)">This Quarter (60–90 days)</option>
-              <option value="Longer-Term Architecture Planning">Longer-Term Architecture Planning</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-            What Problem or Resilience Goal Are We Solving? *
-          </label>
-          <textarea
-            required
-            rows={4}
-            value={fundedProblem}
-            onChange={(e) => setFundedProblem(e.target.value)}
-            placeholder="Describe your multi-cloud failover gaps, incident delays, audit blockers, or AI safety goals..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
-          />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Current Observability / GitOps Tools (Optional)
-            </label>
-            <input
-              value={currentTools}
-              onChange={(e) => setCurrentTools(e.target.value)}
-              placeholder="e.g. Datadog, OpenTelemetry, ArgoCD, PagerDuty"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Known Security / Residency Requirements (Optional)
-            </label>
-            <input
-              value={securityBlockers}
-              onChange={(e) => setSecurityBlockers(e.target.value)}
-              placeholder="e.g. EU residency, FIPS KMS, read-only OIDC"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
-            />
-          </div>
-        </div>
-      </div>
-
-      {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700">
-          {error}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
-        <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Lock className="h-3.5 w-3.5 text-emerald-600" />
-          Issues a private two-way tracking code immediately upon submission.
+      {step === 2 && (
+        <div className="space-y-6">
+          {/* 3. Clouds & Compliance */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <div>
+              <label className="mb-2 block text-xs font-bold tracking-wider text-slate-500 uppercase">
+                Cloud &amp; Runtime Footprint
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {CLOUDS.map((cloud) => (
+                  <button
+                    key={cloud}
+                    type="button"
+                    onClick={() => toggleValue(cloudProviders, cloud, setCloudProviders)}
+                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                      cloudProviders.includes(cloud)
+                        ? "border border-emerald-600 bg-emerald-600 text-white"
+                        : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
+                    }`}
+                  >
+                    {cloud}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-2 block text-xs font-bold tracking-wider text-slate-500 uppercase">
+                Target Regulatory Mandates
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {FRAMEWORKS.map((fw) => (
+                  <button
+                    key={fw}
+                    type="button"
+                    onClick={() => toggleValue(complianceTargets, fw, setComplianceTargets)}
+                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                      complianceTargets.includes(fw)
+                        ? "border border-blue-600 bg-blue-600 text-white"
+                        : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
+                    }`}
+                  >
+                    {fw}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 4. Scope */}
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Primary Critical Customer Journey
+                </label>
+                <input
+                  value={criticalJourney}
+                  onChange={(e) => setCriticalJourney(e.target.value)}
+                  placeholder="e.g. Checkout & Card Settlement"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Target Implementation Window
+                </label>
+                <select
+                  value={targetTimeline}
+                  onChange={(e) => setTargetTimeline(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                >
+                  <option value="Immediate (Next 14 days)">Immediate (Next 14 days)</option>
+                  <option value="30–60 days">30–60 days</option>
+                  <option value="This Quarter (60–90 days)">This Quarter (60–90 days)</option>
+                  <option value="Longer-Term Architecture Planning">Longer-Term Architecture Planning</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                Resilience Goal or Failover Gap (Optional)
+              </label>
+              <textarea
+                rows={3}
+                value={fundedProblem}
+                onChange={(e) => setFundedProblem(e.target.value)}
+                placeholder="Describe your multi-cloud failover gaps, incident delays, audit blockers, or AI safety goals..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Current Observability / GitOps Tools (Optional)
+                </label>
+                <input
+                  value={currentTools}
+                  onChange={(e) => setCurrentTools(e.target.value)}
+                  placeholder="e.g. Datadog, OpenTelemetry, ArgoCD, PagerDuty"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Known Security / Residency Requirements (Optional)
+                </label>
+                <input
+                  value={securityBlockers}
+                  onChange={(e) => setSecurityBlockers(e.target.value)}
+                  placeholder="e.g. EU residency, FIPS KMS, read-only OIDC"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {error && (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700">
+              {error}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300"
+            >
+              ← Back to Contact Details
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
+            >
+              {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+              Submit Scoped Request
+            </button>
+          </div>
         </div>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
-        >
-          {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-          Submit Implementation Request
-        </button>
-      </div>
+      )}
     </form>
   );
 }

@@ -15,6 +15,10 @@ import {
 import { ChaosSandboxSimulator } from "@/components/ChaosSandboxSimulator";
 import { GuideCopyCode } from "@/components/GuideCopyCode";
 import { GuideLandscapeGallery } from "@/components/GuideLandscapeGallery";
+import { GuideSectionsShell } from "@/components/GuideSectionsShell";
+
+const REPO_BLOB_BASE =
+  "https://github.com/fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework/blob/main/";
 
 const TRAINING_PILLARS = [
   {
@@ -159,7 +163,7 @@ export default function GuidePage() {
   return (
     <div>
       {/* HERO HEADER */}
-      <section className="border-b border-slate-200 bg-white px-6 py-16">
+      <section className="border-b border-slate-200 bg-white px-6 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
@@ -173,39 +177,13 @@ export default function GuidePage() {
               step-by-step platform setup (Docker Compose &amp; Helm), and how to launch the Chaos
               Toolkit simulation sandbox across AWS, Google Cloud, and Azure commerce case studies.
             </p>
-
-            <div className="mt-7 flex flex-wrap gap-2.5 text-xs font-semibold">
-              <a
-                href="#training"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                1. Overview &amp; Training
-              </a>
-              <a
-                href="#landscapes"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                2. System &amp; Architecture Landscapes
-              </a>
-              <a
-                href="#setup-uacrf"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                3. Set Up UACRF Platform
-              </a>
-              <a
-                href="#setup-chaos"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                4. Chaos Sandbox &amp; Case Studies
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
+      <GuideSectionsShell>
       {/* 1. PLAIN-ENGLISH OVERVIEW & TRAINING */}
-      <section id="training" className="light-grid border-b border-slate-200 px-6 py-20">
+      <section id="training" data-guide-group="concepts" className="light-grid border-b border-slate-200 px-6 py-14">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
@@ -276,9 +254,14 @@ export default function GuidePage() {
                     </h4>
                     <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{mod.summary}</p>
                   </div>
-                  <p className="font-mono-code mt-3 truncate text-[11px] text-emerald-700">
-                    {mod.file}
-                  </p>
+                  <a
+                    href={`${REPO_BLOB_BASE}${mod.file}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-code mt-3 inline-flex items-center gap-1 truncate text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 hover:underline"
+                  >
+                    Read module on GitHub ↗
+                  </a>
                 </div>
               ))}
             </div>
@@ -287,7 +270,7 @@ export default function GuidePage() {
       </section>
 
       {/* 2. SYSTEM & ARCHITECTURE LANDSCAPE GALLERY */}
-      <section id="landscapes" className="border-b border-slate-200 bg-white px-6 py-20">
+      <section id="landscapes" data-guide-group="concepts" className="border-b border-slate-200 bg-white px-6 py-14">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
@@ -309,7 +292,7 @@ export default function GuidePage() {
       </section>
 
       {/* 3. HOW TO SET UP UACRF */}
-      <section id="setup-uacrf" className="light-grid border-b border-slate-200 px-6 py-20">
+      <section id="setup-uacrf" data-guide-group="setup" className="light-grid border-b border-slate-200 px-6 py-14">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
@@ -432,7 +415,7 @@ export default function GuidePage() {
       </section>
 
       {/* 4. HOW TO SET UP & RUN THE CHAOS SANDBOX */}
-      <section id="setup-chaos" className="bg-white px-6 py-20">
+      <section id="setup-chaos" data-guide-group="chaos" className="bg-white px-6 py-14">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-3xl">
@@ -523,6 +506,7 @@ export default function GuidePage() {
           </div>
         </div>
       </section>
+      </GuideSectionsShell>
     </div>
   );
 }

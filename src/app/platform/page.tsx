@@ -73,7 +73,7 @@ export default function PlatformPage() {
   return (
     <div>
       {/* CLEAN LIGHT PRODUCT HEADER */}
-      <section className="border-b border-slate-200 bg-white px-6 py-16">
+      <section className="border-b border-slate-200 bg-white px-6 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
@@ -87,45 +87,54 @@ export default function PlatformPage() {
               out-of-band control plane connects into your cloud estate, and how 8-layer recovery
               verification prevents blind cutovers.
             </p>
-
-            <div className="mt-7 flex flex-wrap gap-2.5 text-xs font-semibold">
-              <a
-                href="#benefits"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                Core Engineering Benefits
-              </a>
-              <a
-                href="#landscape"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                Environment Landscape
-              </a>
-              <a
-                href="#workflow"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                Operational Workflow
-              </a>
-              <a
-                href="#recovery"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                8-Layer Recovery Safety
-              </a>
-              <a
-                href="#editions"
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                Deployment Models
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
+      {/* STICKY SECTION SUB-NAV */}
+      <div className="sticky top-[61px] z-30 border-b border-slate-200 bg-white/95 px-6 py-3 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 text-xs font-semibold">
+          <a
+            href="#benefits"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
+          >
+            1. Core Benefits
+          </a>
+          <a
+            href="#landscape"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
+          >
+            2. Environment Landscape
+          </a>
+          <a
+            href="#workflow"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
+          >
+            3. Operational Workflow
+          </a>
+          <a
+            href="#recovery"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
+          >
+            4. 8-Layer Recovery
+          </a>
+          <a
+            href="#integrations"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
+          >
+            5. Verified Stack
+          </a>
+          <a
+            href="#editions"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
+          >
+            6. Deployment Editions
+          </a>
+        </div>
+      </div>
+
       {/* REAL ENGINEERING & RELIABILITY BENEFITS */}
-      <section id="benefits" className="light-grid px-6 pt-16 pb-8">
+      <section id="benefits" className="light-grid px-6 pt-12 pb-6">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
@@ -256,7 +265,7 @@ export default function PlatformPage() {
       </section>
 
       {/* VERIFIED STACK & ADAPTERS */}
-      <section id="integrations" className="border-y border-slate-200 bg-white px-6 py-20">
+      <section id="integrations" className="border-y border-slate-200 bg-white px-6 py-14">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
