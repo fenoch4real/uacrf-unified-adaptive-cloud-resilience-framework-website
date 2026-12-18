@@ -117,7 +117,7 @@ export function CustomerLandscapeDiagram() {
             <p className="mt-1.5 text-[11px] text-slate-500">AWS · GCP · Azure · OCI</p>
           </button>
 
-          <div className="hidden items-center justify-center text-slate-400 lg:flex">
+          <div className="hidden items-center justify-center text-slate-600 lg:flex">
             <ArrowRight className="h-4 w-4" />
           </div>
 
@@ -139,7 +139,7 @@ export function CustomerLandscapeDiagram() {
             <p className="mt-1.5 text-[11px] text-slate-500">Zero Workload Agents</p>
           </button>
 
-          <div className="hidden items-center justify-center text-slate-400 lg:flex">
+          <div className="hidden items-center justify-center text-slate-600 lg:flex">
             <ArrowRight className="h-4 w-4" />
           </div>
 
@@ -161,7 +161,7 @@ export function CustomerLandscapeDiagram() {
             <p className="mt-1.5 text-[11px] text-slate-500">9-Domain + Two-Person</p>
           </button>
 
-          <div className="hidden items-center justify-center text-slate-400 lg:flex">
+          <div className="hidden items-center justify-center text-slate-600 lg:flex">
             <ArrowRight className="h-4 w-4" />
           </div>
 

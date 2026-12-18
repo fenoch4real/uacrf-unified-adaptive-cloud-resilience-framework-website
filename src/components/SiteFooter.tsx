@@ -17,7 +17,7 @@ export function SiteFooter() {
             production recovery, and automating compliance assurance across multi-cloud and AI
             estates.
           </p>
-          <p className="mt-4 text-xs text-slate-400">
+          <p className="mt-4 text-xs text-slate-600">
             Grounded in peer-reviewed operational resilience research (Fabiyi &amp; Yeboah, 2026).{" "}
             <a
               href="https://github.com/fenoch4real/uacrf-unified-adaptive-cloud-resilience-framework"

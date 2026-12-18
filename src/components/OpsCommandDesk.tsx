@@ -266,12 +266,12 @@ export function OpsCommandDesk({
           {/* Request List */}
           <div className="space-y-2.5 lg:col-span-4">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-600" />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search org, code, contact..."
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-9 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-9 text-xs text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
@@ -350,7 +350,7 @@ export function OpsCommandDesk({
                       type="button"
                       disabled={busyAction !== null}
                       onClick={handlePromoteToS14}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-60"
                     >
                       <Rocket className="h-3.5 w-3.5" />
                       {selected.s14EngagementId ? "Re-Sync Onboarding" : "Provision Onboarding"}
@@ -449,7 +449,7 @@ export function OpsCommandDesk({
                             ({m.senderType})
                           </span>
                         </span>
-                        <span className="font-mono-code text-[10px] text-slate-400">
+                        <span className="font-mono-code text-[10px] text-slate-600">
                           {new Date(m.createdAt).toLocaleString()}
                         </span>
                       </div>
@@ -468,7 +468,7 @@ export function OpsCommandDesk({
                     value={replyBody}
                     onChange={(e) => setReplyBody(e.target.value)}
                     placeholder="Write scoping recommendations, rollout timeline, or Assurance Room invite..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
                   />
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <select

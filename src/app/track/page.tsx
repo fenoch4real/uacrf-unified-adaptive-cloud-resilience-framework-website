@@ -6,8 +6,9 @@ import { ArrowRight, CheckCircle2, MessageSquare, Search, ShieldCheck } from "lu
 
 export default function TrackLookupPage() {
   const router = useRouter();
-  const [code, setCode] = useState("UACRF-2026-1042");
-  const [token, setToken] = useState("demo-pin-1042");
+  const demoModeEnabled = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
+  const [code, setCode] = useState("");
+  const [token, setToken] = useState("");
 
   function handleLookup(e: React.FormEvent) {
     e.preventDefault();
@@ -50,9 +51,11 @@ export default function TrackLookupPage() {
               </label>
               <input
                 required
+                type="password"
+                autoComplete="off"
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
-                placeholder="e.g. demo-pin-1042"
+                placeholder="Enter private PIN issued with your intake receipt"
                 className="font-mono-code w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
               />
             </div>
@@ -64,16 +67,18 @@ export default function TrackLookupPage() {
               >
                 Open Live Thread <ArrowRight className="h-4 w-4 text-emerald-400" />
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setCode("UACRF-2026-1042");
-                  setToken("demo-pin-1042");
-                }}
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300"
-              >
-                Use Sample Ticket
-              </button>
+              {demoModeEnabled && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCode("UACRF-2026-1042");
+                    setToken("demo-pin-1042");
+                  }}
+                  className="rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300"
+                >
+                  Use Sample Ticket
+                </button>
+              )}
             </div>
           </form>
         </div>

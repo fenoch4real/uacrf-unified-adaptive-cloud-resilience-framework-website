@@ -109,7 +109,7 @@ export default function TrustCenterPage() {
             </div>
             <Link
               href="/request?type=ASSURANCE_PREVIEW"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
             >
               Request Assurance Dossier <ArrowRight className="h-4 w-4" />
             </Link>

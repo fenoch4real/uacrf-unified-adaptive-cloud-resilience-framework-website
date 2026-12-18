@@ -93,7 +93,7 @@ export function RecoveryPipelineExplorer() {
               }`}
             >
               <div className="flex items-center justify-between text-[10px] font-bold tracking-wider uppercase">
-                <span className={isFailed ? "text-rose-700" : "text-slate-400"}>
+                <span className={isFailed ? "text-rose-700" : "text-slate-600"}>
                   Layer {stage.id}
                 </span>
                 {isFailed ? (

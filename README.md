@@ -22,7 +22,7 @@ npm run dev
 # Remote Ops Desk:  http://127.0.0.1:3000/ops  (default dev passcode in .env.example: uacrf-ops-dev-2026)
 ```
 
-> **Production Cutover (Pending Work Register):** Before internet-facing launch, set unique production `UACRF_SESSION_SECRET` & `UACRF_OPS_PASSWORD`, configure target `UACRF_S14_TENANT_ID` & `UACRF_S14_ENVIRONMENT_ID`, and remove the `/track` `"demo-pin-1042"` convenience prefill.
+> **Production Cutover (Pending Work Register):** Before internet-facing launch, set unique production `UACRF_SESSION_SECRET` & `UACRF_OPS_PASSWORD` and configure target `UACRF_S14_TENANT_ID` & `UACRF_S14_ENVIRONMENT_ID` (public `/track` `"demo-pin-1042"` convenience prefill has been removed and security headers are enforced via `next.config.ts`).
 
 ## Verification
 ```bash

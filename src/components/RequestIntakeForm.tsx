@@ -276,7 +276,7 @@ export function RequestIntakeForm() {
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
                 placeholder="e.g. Acme Financial Clearing"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -286,7 +286,7 @@ export function RequestIntakeForm() {
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
                 placeholder="e.g. Jordan Mercer"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -297,12 +297,13 @@ export function RequestIntakeForm() {
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="jordan@company.com"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
               />
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-slate-700">Role / Title</label>
               <input
+                aria-label="Contact Role / Title"
                 value={contactRole}
                 onChange={(e) => setContactRole(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 focus:border-emerald-500 focus:bg-white focus:outline-none"
@@ -359,7 +360,7 @@ export function RequestIntakeForm() {
                     onClick={() => toggleValue(cloudProviders, cloud, setCloudProviders)}
                     className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                       cloudProviders.includes(cloud)
-                        ? "border border-emerald-600 bg-emerald-600 text-white"
+                        ? "border border-emerald-600 bg-emerald-700 text-white"
                         : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
                     }`}
                   >
@@ -403,7 +404,7 @@ export function RequestIntakeForm() {
                   value={criticalJourney}
                   onChange={(e) => setCriticalJourney(e.target.value)}
                   placeholder="e.g. Checkout & Card Settlement"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -432,7 +433,7 @@ export function RequestIntakeForm() {
                 value={fundedProblem}
                 onChange={(e) => setFundedProblem(e.target.value)}
                 placeholder="Describe your multi-cloud failover gaps, incident delays, audit blockers, or AI safety goals..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -445,7 +446,7 @@ export function RequestIntakeForm() {
                   value={currentTools}
                   onChange={(e) => setCurrentTools(e.target.value)}
                   placeholder="e.g. Datadog, OpenTelemetry, ArgoCD, PagerDuty"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -456,7 +457,7 @@ export function RequestIntakeForm() {
                   value={securityBlockers}
                   onChange={(e) => setSecurityBlockers(e.target.value)}
                   placeholder="e.g. EU residency, FIPS KMS, read-only OIDC"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
                 />
               </div>
             </div>

@@ -59,7 +59,7 @@ export function ExecutiveFaq() {
               >
                 <span className="text-sm font-bold text-slate-950">{item.q}</span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                  className={`h-4 w-4 shrink-0 text-slate-600 transition-transform ${
                     isOpen ? "rotate-180 text-emerald-600" : ""
                   }`}
                 />

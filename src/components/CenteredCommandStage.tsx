@@ -161,7 +161,7 @@ export function CenteredCommandStage() {
               onClick={() => setView(item.id)}
               className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                 view === item.id
-                  ? "bg-emerald-600 text-white shadow-xs"
+                  ? "bg-emerald-700 text-white shadow-xs"
                   : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-950"
               }`}
             >

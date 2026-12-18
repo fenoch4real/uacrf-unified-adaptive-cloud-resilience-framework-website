@@ -70,7 +70,7 @@ export function OutageStoryWalkthrough() {
             >
               <span
                 className={`block text-[10px] font-bold tracking-wider uppercase ${
-                  idx === i ? "text-emerald-400" : "text-slate-400"
+                  idx === i ? "text-emerald-400" : "text-slate-600"
                 }`}
               >
                 Stage {item.step}

@@ -40,7 +40,7 @@ export function GuideCopyCode({ label, code }: { label: string; code: string }) 
           )}
         </button>
       </div>
-      <pre className="font-mono-code overflow-x-auto p-4 text-xs leading-relaxed text-slate-800">
+      <pre tabIndex={0} className="font-mono-code overflow-x-auto p-4 text-xs leading-relaxed text-slate-800">
         <code>{code}</code>
       </pre>
     </div>

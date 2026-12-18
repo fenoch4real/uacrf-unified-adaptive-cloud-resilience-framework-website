@@ -651,7 +651,7 @@ export function ChaosSandboxSimulator() {
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                       active
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-emerald-700 text-white"
                         : "bg-slate-100 text-slate-600"
                     }`}
                   >
@@ -745,7 +745,7 @@ export function ChaosSandboxSimulator() {
             </div>
 
             <div className="mt-4 border-t border-slate-100 pt-3">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                 Active Services & Data Stores
               </span>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -762,7 +762,7 @@ export function ChaosSandboxSimulator() {
                     key={ds}
                     className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] text-slate-600"
                   >
-                    <Database className="h-2.5 w-2.5 text-slate-400" />
+                    <Database className="h-2.5 w-2.5 text-slate-600" />
                     {ds}
                   </span>
                 ))}
@@ -822,6 +822,7 @@ export function ChaosSandboxSimulator() {
                   </span>
                 </div>
                 <input
+                  aria-label="Redis / Cache Latency (ms)"
                   type="range"
                   min={15}
                   max={900}
@@ -840,6 +841,7 @@ export function ChaosSandboxSimulator() {
                   </span>
                 </div>
                 <input
+                  aria-label="AI Model Drift Score"
                   type="range"
                   min={0}
                   max={0.45}
@@ -968,7 +970,7 @@ export function ChaosSandboxSimulator() {
                       {gate.detail}
                     </p>
                     {gate.source && (
-                      <p className="mt-1.5 font-mono text-[10px] text-slate-400">
+                      <p className="mt-1.5 font-mono text-[10px] text-slate-600">
                         {gate.source}
                       </p>
                     )}
@@ -1003,7 +1005,7 @@ export function ChaosSandboxSimulator() {
             {scorecard.passedExperiments} / {scorecard.totalExperiments} Experiments Passed
           </span>
         </div>
-        <div className="mt-3 overflow-x-auto">
+        <div tabIndex={0} className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-semibold uppercase tracking-wider text-slate-500">

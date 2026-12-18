@@ -263,14 +263,14 @@ export function ReadinessDiagnostic() {
                       )}
                       <span>{f.riskLabel}</span>
                     </span>
-                    <span className="text-[10px] font-medium text-slate-400">{f.shortName}</span>
+                    <span className="text-[10px] font-medium text-slate-600">{f.shortName}</span>
                   </div>
                 ))
               )}
             </div>
 
             <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-500">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" />
               <span>
                 Categorical posture based strictly on flagged gaps (0 = Self-Reported Ready, 1 =
                 Elevated, 2+ = Critical; even 1 shared dependency can cascade). Unchecked items
@@ -283,7 +283,7 @@ export function ReadinessDiagnostic() {
             href={`/request?type=PILOT_ASSESSMENT${
               summaryParam ? `&gaps=${encodeURIComponent(summaryParam)}` : ""
             }`}
-            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
           >
             {flagged.length > 0
               ? `Verify ${flagged.length} Flagged Gap${flagged.length > 1 ? "s" : ""} With a Read-Only Pilot`

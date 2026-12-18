@@ -438,7 +438,7 @@ export function UacrfOperatingLandscape() {
               </p>
             </button>
             <div className="my-1.5 flex items-center gap-1.5 text-[10px] font-medium text-slate-500">
-              <ArrowDown className="h-3.5 w-3.5 text-slate-400" />
+              <ArrowDown className="h-3.5 w-3.5 text-slate-600" />
               <span>Continuous signals &amp; perturbations</span>
             </div>
           </div>
@@ -493,7 +493,7 @@ export function UacrfOperatingLandscape() {
                       <div
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
                           selected === stage.id
-                            ? "bg-emerald-600 text-white"
+                            ? "bg-emerald-700 text-white"
                             : "bg-slate-100 text-slate-700"
                         }`}
                       >

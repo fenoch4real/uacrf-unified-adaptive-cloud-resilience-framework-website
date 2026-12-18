@@ -125,7 +125,7 @@ export default function HomePage() {
                 <strong className="text-slate-700">Industry benchmark:</strong> Roughly{" "}
                 <strong>two-thirds (~66%)</strong> of publicly reported major infrastructure outages
                 involve third-party cloud, network, or hosting providers{" "}
-                <span className="text-slate-400">· Uptime Institute</span>
+                <span className="text-slate-600">· Uptime Institute</span>
               </p>
             </div>
 
@@ -156,7 +156,7 @@ export default function HomePage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
               <div className="flex items-center justify-between">
                 <RotateCcw className="h-5 w-5 text-emerald-600" />
-                <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                <span className="text-[11px] font-semibold text-slate-600 uppercase">
                   Beyond &ldquo;200 OK&rdquo;
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function HomePage() {
               <div>
                 <div className="flex items-center justify-between">
                   <Sparkles className="h-5 w-5 text-blue-600" />
-                  <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                  <span className="text-[11px] font-semibold text-slate-600 uppercase">
                     Safe Adaptive Speed
                   </span>
                 </div>
@@ -191,14 +191,14 @@ export default function HomePage() {
                 <strong className="text-slate-700">20%</strong> of breached firms had shadow-AI
                 incidents (+up to <strong className="text-slate-700">$670K</strong> cost);{" "}
                 <strong className="text-slate-700">63%</strong> lacked AI governance{" "}
-                <span className="text-slate-400">· IBM, 2025</span>
+                <span className="text-slate-600">· IBM, 2025</span>
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
               <div className="flex items-center justify-between">
                 <FileCheck2 className="h-5 w-5 text-emerald-600" />
-                <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                <span className="text-[11px] font-semibold text-slate-600 uppercase">
                   Zero Audit Hunts
                 </span>
               </div>
@@ -267,7 +267,7 @@ export default function HomePage() {
                   <strong>$1M</strong>.
                 </p>
               </div>
-              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-600 uppercase">
                 Uptime Institute · 2024–2025
               </p>
             </div>
@@ -283,7 +283,7 @@ export default function HomePage() {
                   <strong>$2M/hr</strong> median cost halved by full-stack visibility).
                 </p>
               </div>
-              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-600 uppercase">
                 New Relic Forecast · 2025
               </p>
             </div>
@@ -299,7 +299,7 @@ export default function HomePage() {
                   <strong>87%</strong> of impactful outages were avoidable overall.
                 </p>
               </div>
-              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-600 uppercase">
                 Uptime Institute · 2024–2025
               </p>
             </div>
@@ -315,7 +315,7 @@ export default function HomePage() {
                   infrastructure dependencies.
                 </p>
               </div>
-              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] font-semibold tracking-wider text-slate-600 uppercase">
                 Uptime Institute Analysis
               </p>
             </div>
@@ -337,7 +337,7 @@ export default function HomePage() {
                   "Offers no ready-to-submit auditor compliance dossiers",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
-                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -359,7 +359,7 @@ export default function HomePage() {
                   "Forces frantic manual screenshot prep ahead of audits",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
-                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -420,7 +420,7 @@ export default function HomePage() {
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href="/request"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
             >
               Book Demo / Pilot <ArrowRight className="h-4 w-4" />
             </Link>

@@ -163,7 +163,7 @@ function TrackThreadInner() {
                 className={`rounded-xl border px-3 py-2.5 text-xs transition ${
                   reached
                     ? "border-emerald-200 bg-emerald-50/70 text-emerald-950"
-                    : "border-slate-200 bg-slate-50 text-slate-400"
+                    : "border-slate-200 bg-slate-50 text-slate-600"
                 }`}
               >
                 <span className="block text-[10px] font-bold tracking-wider uppercase">
@@ -211,7 +211,7 @@ function TrackThreadInner() {
                     ({m.senderType})
                   </span>
                 </span>
-                <span className="font-mono-code text-[11px] text-slate-400">
+                <span className="font-mono-code text-[11px] text-slate-600">
                   {new Date(m.createdAt).toLocaleString()}
                 </span>
               </div>
@@ -227,7 +227,7 @@ function TrackThreadInner() {
             value={reply}
             onChange={(e) => setReply(e.target.value)}
             placeholder="Write a follow-up question, scope update, or preferred kickoff window..."
-            className="flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+            className="flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-950 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
           />
           <button
             type="submit"

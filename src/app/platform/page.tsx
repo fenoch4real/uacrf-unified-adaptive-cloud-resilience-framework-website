@@ -234,7 +234,7 @@ export default function PlatformPage() {
                   <h3 className="mt-4 text-base font-bold text-slate-950">{benefit.title}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600">{benefit.desc}</p>
                 </div>
-                <p className="mt-4 border-t border-slate-100 pt-2.5 text-[11px] text-slate-400">
+                <p className="mt-4 border-t border-slate-100 pt-2.5 text-[11px] text-slate-600">
                   {benefit.stat}
                 </p>
               </div>
@@ -466,7 +466,7 @@ export default function PlatformPage() {
                   href={tier.href}
                   className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold transition ${
                     tier.highlight
-                      ? "bg-emerald-600 text-white shadow-xs hover:bg-emerald-700"
+                      ? "bg-emerald-700 text-white shadow-xs hover:bg-emerald-700"
                       : "border border-slate-300 bg-slate-50 text-slate-900 hover:border-slate-400 hover:bg-white"
                   }`}
                 >

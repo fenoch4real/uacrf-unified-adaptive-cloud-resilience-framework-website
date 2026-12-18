@@ -491,7 +491,7 @@ export default function GuidePage() {
                     >
                       {cs.badge}
                     </span>
-                    <span className="font-mono-code text-[11px] text-slate-400">{cs.repo}</span>
+                    <span className="font-mono-code text-[11px] text-slate-600">{cs.repo}</span>
                   </div>
                   <h3 className="font-display mt-3 text-lg font-bold text-slate-950">
                     {cs.title}
