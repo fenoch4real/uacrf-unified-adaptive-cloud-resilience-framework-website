@@ -105,15 +105,16 @@ test("S14 bridge blocks production default tenant fallback and applies env/tier 
     if (prevEnv !== undefined) process.env.UACRF_S14_ENVIRONMENT_ID = prevEnv;
   }
 
-  let capturedPayload = null;
-  let capturedUrl = null;
+  const capturedCalls = [];
   const origFetch = globalThis.fetch;
   const prevBase = process.env.UACRF_S14_BASE_URL;
   const prevRev = process.env.UACRF_S14_EST_REVENUE_USD;
   try {
     globalThis.fetch = async (url, init) => {
-      capturedUrl = String(url);
-      capturedPayload = JSON.parse(String(init?.body || "{}"));
+      capturedCalls.push({
+        url: String(url),
+        payload: JSON.parse(String(init?.body || "{}")),
+      });
       return new Response(JSON.stringify({ engagementId: "eng-99" }), {
         status: 200,
         headers: { "content-type": "application/json" },
@@ -125,9 +126,12 @@ test("S14 bridge blocks production default tenant fallback and applies env/tier 
     assert.equal(synced.ok, true);
     assert.equal(synced.syncStatus, "SYNCED_TO_S14");
     assert.equal(synced.engagementId, "eng-99");
-    assert.equal(capturedUrl, "http://s14.local:8093/v1/reporting/engagements");
-    assert.equal(capturedPayload.laborHours, 80);
-    assert.equal(capturedPayload.contractedRevenueUsd, 75000);
+    assert.equal(capturedCalls.length, 2);
+    assert.equal(capturedCalls[0].url, "http://s14.local:8093/v1/reporting/engagements");
+    assert.equal(capturedCalls[0].payload.laborHours, 80);
+    assert.equal(capturedCalls[0].payload.contractedRevenueUsd, 75000);
+    assert.equal(capturedCalls[1].url, "http://s14.local:8093/v1/customer-journeys");
+    assert.equal(capturedCalls[1].payload.name, "SEPA Instant Settlement");
   } finally {
     globalThis.fetch = origFetch;
     if (prevBase === undefined) delete process.env.UACRF_S14_BASE_URL;

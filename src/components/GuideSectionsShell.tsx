@@ -15,7 +15,7 @@ export function GuideSectionsShell({ children }: { children: React.ReactNode }) 
   const [tab, setTab] = useState<GuideTab>("all");
 
   return (
-    <div data-guide-tab={tab}>
+    <div data-guide-tab={tab} className="overflow-x-clip">
       <div className="sticky top-[61px] z-30 border-b border-slate-200 bg-white/95 px-6 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">

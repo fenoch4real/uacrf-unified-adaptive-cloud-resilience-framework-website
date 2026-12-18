@@ -996,7 +996,7 @@ export function ChaosSandboxSimulator() {
       </div>
 
       {/* Step 4: Verified Chaos Toolkit Scorecard Table (aligned with :8490) */}
-      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div className="mt-6 min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
             Verified Chaos Toolkit Scorecard

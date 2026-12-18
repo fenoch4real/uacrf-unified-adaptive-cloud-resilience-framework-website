@@ -63,9 +63,9 @@ const TRAINING_PILLARS = [
   },
   {
     step: "06",
-    title: "5 Sectors, Learn->Adapt & 13 Crosswalks",
+    title: "6 Sectors, Learn->Adapt & 13 Crosswalks",
     summary:
-      "Pre-configured profiles for Finance, Healthcare, Government, Telecom, and Energy cap autonomy levels, while Knowledge turns post-incident lessons into dual-approved adaptations and Reporting exports SOC 2 / DORA / ISO / HIPAA / FedRAMP OSCAL proof.",
+      "Pre-configured profiles for Finance, Healthcare, Government, Telecom, Energy, and General Enterprise cap autonomy levels, while Knowledge turns post-incident lessons into dual-approved adaptations and Reporting exports SOC 2 / DORA / ISO / HIPAA / FedRAMP OSCAL proof.",
     accent: "text-slate-700 bg-slate-100 border-slate-200",
     icon: Layers,
   },
@@ -91,7 +91,7 @@ const CURRICULUM_MODULES = [
     title: "Module 02 · Discovery, Sectors, Evidence & Graph",
     file: "docs/training/02_DEEP_DIVE_INGESTION_EVIDENCE_AND_GRAPH.md",
     summary:
-      "S01 30s delegation JWTs, S02 5 Critical Sector autonomy caps, S03 4-cloud read-only polling + PII scrubbers, S04 WORM proof, and S06 Neo4j drift.",
+      "S01 30s delegation JWTs, S02 6 Critical Sector autonomy caps, S03 4-cloud read-only polling + PII scrubbers, S04 WORM proof, and S06 Neo4j drift.",
   },
   {
     level: "Level 2B · Recovery",
@@ -313,7 +313,7 @@ export default function GuidePage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
+            <div className="min-w-0 space-y-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
               <div className="flex items-center gap-2.5">
                 <Server className="h-5 w-5 text-emerald-600" />
                 <h3 className="font-display text-xl font-bold text-slate-950">
@@ -347,7 +347,7 @@ export default function GuidePage() {
               />
             </div>
 
-            <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
+            <div className="min-w-0 space-y-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="h-5 w-5 text-blue-600" />
                 <h3 className="font-display text-xl font-bold text-slate-950">

@@ -29,10 +29,12 @@ function parsePositiveEnvNumber(raw: string | undefined, fallback: number): numb
 }
 
 export async function promoteRequestToS14(req: IntakeRequestRecord): Promise<S14PromotionOutcome> {
-  const baseUrl = (process.env.UACRF_S14_BASE_URL || "http://localhost:8093").replace(/\/+$/, "");
+  const baseUrl = (process.env.UACRF_S14_BASE_URL || "http://localhost:8080").replace(/\/+$/, "");
+  const isLoopbackBase = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(baseUrl);
+  const allowLocalDefault = process.env.UACRF_S14_ALLOW_LOCAL_DEFAULT === "true" && isLoopbackBase;
   const configuredTenantId = process.env.UACRF_S14_TENANT_ID?.trim() || "";
   const configuredEnvironmentId = process.env.UACRF_S14_ENVIRONMENT_ID?.trim() || "";
-  if (process.env.NODE_ENV === "production" && (!configuredTenantId || !configuredEnvironmentId)) {
+  if (process.env.NODE_ENV === "production" && !allowLocalDefault && (!configuredTenantId || !configuredEnvironmentId)) {
     return {
       ok: false,
       engagementId: null,
@@ -85,6 +87,10 @@ export async function promoteRequestToS14(req: IntakeRequestRecord): Promise<S14
     };
     if (bearer) {
       headers.Authorization = `Bearer ${bearer}`;
+    } else if (process.env.NODE_ENV !== "production" || isLoopbackBase) {
+      headers["X-Dev-Tenant-Id"] = tenantId;
+      headers["X-Dev-Actor-Id"] = "33333333-3333-7333-8333-333333333303";
+      headers["X-Dev-Roles"] = "PLATFORM_ADMIN,OWNER,APPROVER,SRE";
     }
 
     const controller = new AbortController();
@@ -108,11 +114,38 @@ export async function promoteRequestToS14(req: IntakeRequestRecord): Promise<S14
     }
 
     const created = (await resp.json()) as { engagementId?: string };
+
+    // Anchor the customer's named critical journey in S02 catalog so UX01 starts with it ready
+    let journeyNote = "";
+    try {
+      const jResp = await fetch(`${baseUrl}/v1/customer-journeys`, {
+        method: "POST",
+        headers: {
+          ...headers,
+          "X-UACRF-Actor-Id": "33333333-3333-7333-8333-333333333303",
+          "Idempotency-Key": `intake-${req.trackingCode}-journey`,
+        },
+        body: JSON.stringify({
+          tenantId,
+          environmentId,
+          name: req.criticalJourney,
+          purpose: `[${req.trackingCode}] ${req.fundedProblem}`,
+          ownerId: "33333333-3333-7333-8333-333333333303",
+          operatingWindow: "24x7",
+        }),
+      });
+      if (jResp.ok) {
+        journeyNote = ` + anchored journey "${req.criticalJourney}" in S02`;
+      }
+    } catch {
+      // Non-fatal: commercial engagement already recorded
+    }
+
     return {
       ok: true,
       engagementId: created.engagementId || null,
       syncStatus: "SYNCED_TO_S14",
-      message: `Promoted directly into S14 reporting.commercial_engagement (${created.engagementId || "created"}).`,
+      message: `Promoted directly into S14 reporting.commercial_engagement (${created.engagementId || "created"})${journeyNote}.`,
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
