@@ -41,7 +41,8 @@ type LandscapeNodeId =
   | "sec-health"
   | "sec-gov"
   | "sec-telecom"
-  | "sec-energy";
+  | "sec-energy"
+  | "sec-enterprise";
 
 interface NodeSpec {
   id: LandscapeNodeId;
@@ -103,7 +104,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
       "Scores operational readiness across critical business journeys using deterministic rules",
       "Optional Keras + Ray ML forecasting surfaces early risk advisories in shadow mode",
     ],
-    platformMapping: "Graph Service + Assessment Service + Objectives Service + ML Trainer",
+    platformMapping: "control-core (Graph + Assessment + Objectives modules) + ML Trainer",
     scopeNote:
       "ML forecasting runs strictly in shadow advisory mode behind dual toggles and never overrides deterministic policy rules.",
   },
@@ -120,7 +121,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
       "Sandboxed AI advisors surface troubleshooting rationale while blocking critic objections remain visible",
       "Preserves causal context and provenance links for every proposed action",
     ],
-    platformMapping: "Advisory Service + Objectives Service + Catalog Service",
+    platformMapping: "Advisory Service + control-core (Objectives + Catalog modules)",
     scopeNote:
       "Advisory outputs propose ranked options only; execution requires deterministic policy and approval gates.",
   },
@@ -222,7 +223,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
       "Enforces risk-tiered autonomy ceilings (Levels 0-4) and dual-person approval on high-impact actions",
       "Continuously captures decision and control evidence into watermarked Auditor Rooms & OSCAL SSP exports",
     ],
-    platformMapping: "Policy Service + ComplianceAssuranceService (Reporting Service)",
+    platformMapping: "control-core (Policy + Reporting / ComplianceAssurance modules)",
     scopeNote:
       "Technical controls and evidence bundles are generated automatically; formal CPA, 3PAO, QSA, and BAA attestations remain customer Phase E4 sign-offs.",
   },
@@ -311,6 +312,23 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
     scopeNote:
       "Models cloud-side resilience, boundary isolation, and governance natively; direct OT/SCADA fieldbus controllers sit outside cloud adapters.",
   },
+  "sec-enterprise": {
+    id: "sec-enterprise",
+    category: "Sector Profile · Profile Implemented",
+    title: "General Enterprise Cloud",
+    badge: "Sector Profile + SOC 2 / ISO 27001",
+    badgeTone: "emerald",
+    summary:
+      "Protects SaaS, internal developer platforms, and multi-cloud enterprise customer journeys with SOC 2 / ISO 27001 crosswalks and Level 3 bounded autonomy.",
+    controls: [
+      "Prevents hidden cross-region KMS/IdP/DNS bottlenecks across critical SaaS customer journeys",
+      "Automates continuous control evidence collection mapped directly to SOC 2 Type II & ISO/IEC 27001",
+      "Caps bounded automation at Level 3 with dual-person custody for shared infrastructure mutations",
+    ],
+    platformMapping: "SectorProfileService (GENERAL_ENTERPRISE) + SOC 2 / ISO 27001",
+    scopeNote:
+      "Technical sector caps and automated SOC 2 / OSCAL exports run natively; formal CPA Type II attestation remains Phase E4.",
+  },
 };
 
 const CORE_STAGES: {
@@ -368,6 +386,7 @@ const SECTORS: {
   { id: "sec-gov", label: "Government", sub: "FedRAMP · OSCAL", icon: Building2 },
   { id: "sec-telecom", label: "Telecommunications", sub: "NIS2 · K8s Edge", icon: Radio },
   { id: "sec-energy", label: "Energy & Industrial", sub: "NERC CIP · NIS2", icon: Factory },
+  { id: "sec-enterprise", label: "General Enterprise", sub: "SOC 2 · ISO 27001", icon: Server },
 ];
 
 export function UacrfOperatingLandscape() {
@@ -607,15 +626,15 @@ export function UacrfOperatingLandscape() {
             <span>Sustained essential digital service delivery across critical sectors</span>
           </div>
 
-          {/* Bottom Bar: 5 Critical Digital Infrastructure Sectors */}
+          {/* Bottom Bar: 6 Digital Infrastructure Sector Profiles */}
           <div className="rounded-2xl border border-slate-200 bg-white p-3">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-[11px] font-bold tracking-wider text-slate-800 uppercase">
-                Protected Critical Digital Services (5 Sector Profiles)
+                Protected Critical Digital Services (6 Sector Profiles)
               </span>
               <span className="text-[10px] text-slate-500">Select a sector to inspect profile</span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
               {SECTORS.map((sec) => {
                 const SecIcon = sec.icon;
                 const isSel = selected === sec.id;

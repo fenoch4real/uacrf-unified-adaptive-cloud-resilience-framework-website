@@ -28,22 +28,22 @@ const PLATES: LandscapePlate[] = [
     highlights: [
       "Deterministic stages 01-05 never skip zero-assumption OPA checks or human approval on production changes.",
       "Learn -> Adapt closes post-incident findings into dual-approved threshold, runbook, or drill proposals.",
-      "5 Sector Profiles enforce autonomy ceilings across Financial Services, Healthcare, Government, Telecom & Energy.",
+      "6 Sector Profiles enforce autonomy ceilings across Financial Services, Healthcare, Government, Telecom, Energy & General Enterprise.",
     ],
     icon: Layers,
   },
   {
     id: "control-plane",
     tab: "2. Control Plane Services",
-    eyebrow: "Polyglot Architecture · 17 Maven Modules & Sidecars",
+    eyebrow: "Polyglot Architecture · 9 Maven Modules (Spring Modulith Core) & Sidecars",
     title: "Polyglot Authority Control Plane Blueprint",
     image: "/images/uacrf-control-plane-blueprint.svg",
     alt: "UACRF Polyglot Authority Control Plane Blueprint",
     summary:
-      "Maps every microservice and datastore role: Operations Portal (PKCE OIDC) calls Edge Gateway (JWT enforcement), routing to core domain services backed by PostgreSQL 17 RLS, Neo4j 5.26, Kafka Outbox, WORM Object Lock, OPA 1.0.0 sidecar, Temporal 1.25, and optional Keras 3 + Ray ml-trainer.",
+      "Maps every module and datastore role: Operations Portal (PKCE OIDC) calls Edge Gateway (JWT enforcement), routing to the Spring Modulith control-core and isolated discovery, recovery & advisory pods backed by PostgreSQL 17 RLS, Neo4j 5.26, Kafka Outbox, WORM Object Lock, OPA 1.0.0 sidecar, Temporal 1.25, and optional Keras 3 + Ray ml-trainer.",
     highlights: [
       "PostgreSQL 17 with FORCE ROW LEVEL SECURITY owns tenants, rules, approvals, and single-use nonces.",
-      "Graph Service is the sole Neo4j 5.26 writer enforcing the 58-label / 55-relationship ontology.",
+      "control-core (Graph module) is the sole Neo4j 5.26 writer enforcing the 58-label / 55-relationship ontology.",
       "ml-trainer (:8094) runs strictly in SHADOW advisory mode via Parquet or parameterized SQL exports.",
     ],
     icon: ShieldCheck,

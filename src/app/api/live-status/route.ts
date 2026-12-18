@@ -6,7 +6,7 @@ export async function GET() {
   const gatewayUrl = (
     process.env.UACRF_GATEWAY_URL ||
     process.env.UACRF_S14_BASE_URL ||
-    "http://localhost:8093"
+    "http://localhost:8080"
   ).replace(/\/+$/, "");
 
   let liveReachable = false;

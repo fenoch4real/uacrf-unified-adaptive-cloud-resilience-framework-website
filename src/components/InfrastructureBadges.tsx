@@ -70,7 +70,7 @@ const INFRA_ITEMS = [
   { label: "Azure & AKS", icon: <AzureMark /> },
   { label: "OCI & OKE", icon: <OciMark /> },
   {
-    label: "5 Sector Profiles",
+    label: "6 Sector Profiles",
     icon: <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />,
   },
   {
