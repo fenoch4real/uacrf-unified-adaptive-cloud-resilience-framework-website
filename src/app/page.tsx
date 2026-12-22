@@ -11,6 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { CenteredCommandStage } from "@/components/CenteredCommandStage";
+import { ClientAdoptionLoop } from "@/components/ClientAdoptionLoop";
 import { ExecutiveFaq } from "@/components/ExecutiveFaq";
 import { InfrastructureBadges } from "@/components/InfrastructureBadges";
 import { OutageStoryWalkthrough } from "@/components/OutageStoryWalkthrough";
@@ -388,6 +389,13 @@ export default function HomePage() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FULL CLIENT ADOPTION LOOP (ASSESSMENT -> MONITORING -> RECOVERY -> AUDIT) */}
+      <section id="how-clients-onboard" className="border-b border-slate-200 bg-white px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <ClientAdoptionLoop />
         </div>
       </section>
 

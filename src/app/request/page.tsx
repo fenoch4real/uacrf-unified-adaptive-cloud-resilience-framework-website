@@ -23,31 +23,41 @@ export default function RequestPage() {
             </p>
           </div>
 
-          {/* Balanced 3-Step Onboarding Timeline */}
-          <div className="space-y-4 border-t border-slate-200 pt-6">
+          {/* Complete 5-Stage Client Lifecycle Loop */}
+          <div className="space-y-3 border-t border-slate-200 pt-6">
             <p className="text-[11px] font-bold tracking-widest text-slate-500 uppercase">
-              Your Onboarding Timeline
+              Full Client Loop · Assessment to Monitoring
             </p>
             {[
               {
-                when: "Immediately",
-                title: "Private Tracking Portal Issued",
-                desc: "Receive your unique ticket code and two-way thread right after submitting.",
+                when: "1 · Day 0 (Instant)",
+                title: "Private Portal & Read-Only Scope",
+                desc: "Receive your tracking code, scope your Tier (Simple -> Highly Complex), and assign Cloud IAM & SRE owners.",
               },
               {
-                when: "Day 1 – Week 1",
-                title: "30-Minute Walkthrough & Read-Only Scope",
-                desc: "Confirm target customer journey and connect using short-lived read-only cloud roles.",
+                when: "2 · Days 1–4 (Zero Write)",
+                title: "Read-Only Cloud & AI Discovery",
+                desc: "Connect AWS, GCP, Azure, OCI & OTel with read-only IAM packs and normalized IaC tags (no workload agents).",
               },
               {
-                when: "Week 2",
-                title: "9-Domain Scorecard & Compliance Plan",
-                desc: "Review flagged shared dependencies and your mapped 13-framework assurance path.",
+                when: "3 · Week 1–2 (60 Min)",
+                title: "Journey & Two-Person BIA Workshop + M2 Readout",
+                desc: "Product, SRE & Finance/Risk dual-approve journey impact ($/hr) and review 9-domain P5 SPOFs & AI fallbacks.",
+              },
+              {
+                when: "4 · Weeks 2–4 (24/7)",
+                title: "Live Monitoring & Shift-Left CI Gate",
+                desc: "Enable zero-assumption UNKNOWN rules, PagerDuty freezes, SHADOW AI drift guards, and PR SPOF checks.",
+              },
+              {
+                when: "5 · Ongoing (Opt-In)",
+                title: "Guarded Recovery & OSCAL Audit Rooms",
+                desc: "Progress from DRY_RUN_SIMULATED HITL to 8-layer rollback, watermarked Auditor Rooms, & quarterly QVRs.",
               },
             ].map((step) => (
               <div
                 key={step.when}
-                className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+                className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs"
               >
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
@@ -55,8 +65,8 @@ export default function RequestPage() {
                   </span>
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                 </div>
-                <p className="mt-1.5 text-xs font-bold text-slate-950">{step.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{step.desc}</p>
+                <p className="mt-1 text-xs font-bold text-slate-950">{step.title}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{step.desc}</p>
               </div>
             ))}
           </div>
