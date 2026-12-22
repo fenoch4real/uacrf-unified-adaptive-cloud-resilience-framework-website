@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, Radio, RotateCcw, ShieldCheck } from "lucide-react";
 
 const STAGES = [
-  { id: 1, name: "Infrastructure", detail: "Multi-region compute, routing & VPC reachability" },
-  { id: 2, name: "Platform", detail: "Kubernetes clusters, node pools & message queues" },
-  { id: 3, name: "Application", detail: "Service health, API endpoints & pod readiness" },
-  { id: 4, name: "Data Tier", detail: "Database primary/standby replication & pool lag" },
-  { id: 5, name: "Identity & KMS", detail: "IAM role separation, TLS certificates & keys" },
-  { id: 6, name: "AI Guardrails", detail: "Feature drift, policy filters & advisor checks" },
-  { id: 7, name: "Experience SLO", detail: "P99 latency, error rate & checkout throughput" },
-  { id: 8, name: "Customer Probe", detail: "Synthetic end-to-end payment transaction test" },
+  { id: 1, name: "Infrastructure", mandatory: true, detail: "Compute & pod readiness precheck (node-pod-ready-check)" },
+  { id: 2, name: "Platform", mandatory: true, detail: "Mesh ingress & workload routing precheck (mesh-ingress-route-check)" },
+  { id: 3, name: "Application", mandatory: true, detail: "Live S05 HTTP error-rate window evaluation (http-error-rate-window)" },
+  { id: 4, name: "Data Tier", mandatory: true, detail: "Live S04 persistence & schema readiness contract (db-schema-compat-check)" },
+  { id: 5, name: "Security & mTLS", mandatory: true, detail: "SPIFFE mTLS identity attestation & P3 single-use authorization" },
+  { id: 6, name: "AI Guardrails", mandatory: false, detail: "Advisory fallback & AI workload guard (non-blocking optional gate)" },
+  { id: 7, name: "Experience SLO", mandatory: true, detail: "Live S05 error-budget stabilization check (error-budget-stabilized)" },
+  { id: 8, name: "Journey Probe", mandatory: true, detail: "Synthetic end-to-end customer journey HTTP endpoint probe" },
 ];
 
 export function RecoveryPipelineExplorer() {
@@ -45,11 +45,12 @@ export function RecoveryPipelineExplorer() {
             </span>
           </div>
           <h3 className="font-display mt-1 text-2xl font-bold text-slate-950">
-            8-Layer Verification &amp; Instant Rollback Protection
+            8-Layer Verification &amp; Automatic Compensation Rollback
           </h3>
           <p className="mt-1 text-sm text-slate-600">
             Cloud APIs returning &ldquo;200 OK&rdquo; does not prove your application works. Click any
-            layer below to see how UACRF catches hidden post-failover issues and restores state.
+            layer below to inspect the P6 validation DAG (7 mandatory + 1 optional AI gate) and how
+            automatic compensation protects recovery transitions.
           </p>
         </div>
 
@@ -110,36 +111,55 @@ export function RecoveryPipelineExplorer() {
       </div>
 
       {/* Live Verdict Banner */}
-      <div
-        className={`mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4 text-sm ${
-          failedLayer !== null
-            ? "border-rose-200 bg-rose-50 text-rose-950"
-            : "border-emerald-200 bg-emerald-50 text-emerald-950"
-        }`}
-      >
-        <div className="flex items-start gap-3">
-          {failedLayer !== null ? (
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
-          ) : (
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-          )}
-          <div>
-            <p className="font-bold">
-              {failedLayer !== null
-                ? `Layer ${failedLayer} (${STAGES[failedLayer - 1]?.name}) Failed — Automatic Compensation Rollback Executed`
-                : "All 8 Proof Layers Verified — Recovery Signed & Sealed"}
-            </p>
-            <p className="mt-0.5 text-xs opacity-85">
-              {failedLayer !== null
-                ? "UACRF immediately halted traffic cutover, restored the prior verified configuration, and attached full diagnostics to your incident ticket."
-                : "Zero blind transitions. Click any layer above to simulate an unexpected post-recovery degradation."}
-            </p>
+      {(() => {
+        const selectedStage = failedLayer !== null ? STAGES[failedLayer - 1] : null;
+        const mandatoryFailure = Boolean(selectedStage && selectedStage.mandatory);
+        const optionalWarning = Boolean(selectedStage && !selectedStage.mandatory);
+        return (
+          <div
+            className={`mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4 text-sm ${
+              mandatoryFailure
+                ? "border-rose-200 bg-rose-50 text-rose-950"
+                : optionalWarning
+                  ? "border-amber-200 bg-amber-50 text-amber-950"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-950"
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              {mandatoryFailure ? (
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+              ) : optionalWarning ? (
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              ) : (
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              )}
+              <div>
+                <p className="font-bold">
+                  {mandatoryFailure && selectedStage
+                    ? `Layer ${selectedStage.id} (${selectedStage.name}) Failed — Automatic Compensation Rollback Executed`
+                    : optionalWarning && selectedStage
+                      ? `Layer ${selectedStage.id} (${selectedStage.name}) Advisory Degraded — Optional Gate Did Not Block Mandatory Pass`
+                      : "All Mandatory Proof Layers Verified — Compensation Not Needed"}
+                </p>
+                <p className="mt-0.5 text-xs opacity-85">
+                  {mandatoryFailure
+                    ? "UACRF marked execution COMPENSATED, invoked the provider compensation adapter to restore the prior verified state, and emitted an outbox audit event."
+                    : optionalWarning
+                      ? "CrossLayerValidator marks AI_WORKLOAD mandatory=false so bounded fallback posture logs a warning while mandatory S05/S04/Journey gates decide rollback."
+                      : "DRY_RUN_SIMULATED previews this 8-layer DAG safely by default; LIVE_MUTATION_ENABLED requires customer execution IAM credentials. Click any layer above to simulate failure."}
+                </p>
+              </div>
+            </div>
+            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold shadow-xs">
+              {mandatoryFailure
+                ? "State: COMPENSATED"
+                : optionalWarning
+                  ? "Optional Advisory Warning"
+                  : "Mandatory Gates Passed"}
+            </span>
           </div>
-        </div>
-        <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold shadow-xs">
-          {failedLayer !== null ? "Safe Undo Triggered" : "Status: Production Healthy"}
-        </span>
-      </div>
+        );
+      })()}
     </div>
   );
 }

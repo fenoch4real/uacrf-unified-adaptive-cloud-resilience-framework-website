@@ -16,7 +16,6 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
-import { ClientAdoptionLoop } from "@/components/ClientAdoptionLoop";
 import { ClosedLoopWorkflow } from "@/components/ClosedLoopWorkflow";
 import { CustomerLandscapeDiagram } from "@/components/CustomerLandscapeDiagram";
 import { RecoveryPipelineExplorer } from "@/components/RecoveryPipelineExplorer";
@@ -112,12 +111,6 @@ export default function PlatformPage() {
             className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
           >
             3. Operational Workflow
-          </a>
-          <a
-            href="#adoption-loop"
-            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
-          >
-            3B. Client Onboarding Loop
           </a>
           <a
             href="#recovery"
@@ -261,13 +254,6 @@ export default function PlatformPage() {
       <section id="workflow" className="light-grid px-6 py-8">
         <div className="mx-auto max-w-7xl">
           <ClosedLoopWorkflow />
-        </div>
-      </section>
-
-      {/* CLIENT ADOPTION LOOP: ASSESSMENT -> MONITORING -> RECOVERY -> AUDIT */}
-      <section id="adoption-loop" className="border-y border-slate-200 bg-white px-6 py-16">
-        <div className="mx-auto max-w-7xl">
-          <ClientAdoptionLoop />
         </div>
       </section>
 

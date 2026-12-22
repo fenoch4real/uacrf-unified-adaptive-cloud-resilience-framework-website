@@ -34,11 +34,11 @@ const PLATES: LandscapePlate[] = [
   },
   {
     id: "control-plane",
-    tab: "2. Control Plane Services",
-    eyebrow: "Polyglot Architecture · 9 Maven Modules (Spring Modulith Core) & Sidecars",
-    title: "Polyglot Authority Control Plane Blueprint",
+    tab: "2. Control Plane Architecture",
+    eyebrow: "Spring Modulith Architecture · 9 Maven Modules (Core + 3 Isolated Pods + 3 Libs)",
+    title: "Spring Modulith & Trust-Boundary Control Plane Blueprint",
     image: "/images/uacrf-control-plane-blueprint.svg",
-    alt: "UACRF Polyglot Authority Control Plane Blueprint",
+    alt: "UACRF Spring Modulith and Trust-Boundary Control Plane Blueprint",
     summary:
       "Maps every module and datastore role: Operations Portal (PKCE OIDC) calls Edge Gateway (JWT enforcement), routing to the Spring Modulith control-core and isolated discovery, recovery & advisory pods backed by PostgreSQL 17 RLS, Neo4j 5.26, Kafka Outbox, WORM Object Lock, OPA 1.0.0 sidecar, Temporal 1.25, and optional Keras 3 + Ray ml-trainer.",
     highlights: [
@@ -68,14 +68,14 @@ const PLATES: LandscapePlate[] = [
     id: "chaos",
     tab: "4. Chaos Sandbox",
     eyebrow: "infra/chaos · Chaos Toolkit + Toxiproxy",
-    title: "Chaos Simulation Sandbox & 4 Multi-Cloud Shopping Case Studies",
+    title: "Chaos Simulation Sandbox & 5 Multi-Cloud Case Studies + Terraform Labs",
     image: "/images/uacrf-chaos-sandbox-blueprint.svg",
     alt: "UACRF Chaos Simulation Sandbox and Multi-Cloud Case Studies",
     summary:
-      "Demonstrates how the Chaos Toolkit orchestrator and Toxiproxy inject real blackouts, latency, throttling, and OPA outages across Northstar Checkout, AWS Retail Store, GCP Online Boutique, and Azure AKS Store Demo.",
+      "Demonstrates how the Chaos Toolkit orchestrator and Toxiproxy inject real blackouts, latency, throttling, and OPA outages across Northstar Checkout, AWS Retail Store, GCP Online Boutique, Azure AKS Store Demo, and OCI Cloud Native.",
     highlights: [
-      "10 automated experiments verify UNKNOWN fallback, zero-assumption OPA DENY, JWT blocks, mid-approval delta invalidation, and 8-layer auto-undo.",
-      "Switches cleanly between local lightweight FastAPI targets and upstream AWS/GCP/Azure demo deployments.",
+      "12 automated experiments verify UNKNOWN fallback, zero-assumption OPA DENY, JWT blocks, mid-approval delta invalidation, and 8-layer auto-undo.",
+      "Switches cleanly between local lightweight FastAPI targets, Terraform 4-cloud SPOF presets, and upstream cloud deployments.",
       "Outputs verified journals and Markdown/JSON/HTML Resilience Scorecards.",
     ],
     icon: Zap,

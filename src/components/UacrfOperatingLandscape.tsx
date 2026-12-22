@@ -384,7 +384,7 @@ const SECTORS: {
   { id: "sec-finance", label: "Financial Services", sub: "DORA · PCI · SOC 2", icon: Landmark },
   { id: "sec-health", label: "Healthcare", sub: "HIPAA · ISO 42001", icon: HeartPulse },
   { id: "sec-gov", label: "Government", sub: "FedRAMP · OSCAL", icon: Building2 },
-  { id: "sec-telecom", label: "Telecommunications", sub: "NIS2 · K8s Edge", icon: Radio },
+  { id: "sec-telecom", label: "Telecom & Edge", sub: "NIS2 · K8s Edge", icon: Radio },
   { id: "sec-energy", label: "Energy & Industrial", sub: "NERC CIP · NIS2", icon: Factory },
   { id: "sec-enterprise", label: "General Enterprise", sub: "SOC 2 · ISO 27001", icon: Server },
 ];
@@ -643,7 +643,7 @@ export function UacrfOperatingLandscape() {
                     key={sec.id}
                     type="button"
                     onClick={() => setSelected(sec.id)}
-                    className={`rounded-xl border px-2 py-2 text-center transition ${
+                    className={`min-w-0 overflow-hidden rounded-xl border px-2 py-2 text-center transition ${
                       isSel
                         ? "border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-600/20"
                         : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-white"

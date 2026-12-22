@@ -338,7 +338,7 @@ export default function GuidePage() {
                 code={`docker compose up -d postgres neo4j neo4j-init redpanda \\\n  minio minio-init keycloak opa temporal otel-collector`}
               />
               <GuideCopyCode
-                label="Step 2 · Boot Full Live UACRF Stack (All 14 Services + Gateway :8080, Portal :8081, Workbench :8490)"
+                label="Step 2 · Boot Full Live UACRF Stack (Capabilities S01–S14 + Gateway :8080, Portal :8081, Workbench :8490)"
                 code={`docker compose --profile uacrf up -d --build\n# Local / non-prod evaluation only; production deploys via Helm (Option B)`}
               />
               <GuideCopyCode
@@ -423,7 +423,7 @@ export default function GuidePage() {
                 Part 4 · Chaos Simulation Sandbox Setup
               </p>
               <h2 className="font-display mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-                Run 10 Chaos Toolkit experiments across 4 multi-cloud shopping apps.
+                Run 12 Chaos Toolkit experiments across 5 sample apps &amp; Terraform labs.
               </h2>
               <p className="mt-3 text-base text-slate-600">
                 Powered by Python <strong>Chaos Toolkit</strong> (<code className="font-mono-code rounded bg-slate-100 px-1.5 py-0.5 text-xs">chaostoolkit</code>) and{" "}
@@ -447,7 +447,7 @@ export default function GuidePage() {
             <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800">
               http://127.0.0.1:8490
             </code>{" "}
-            or execute all 10 verification experiments via the commands below:
+            or execute all 12 verification experiments via the commands below:
           </p>
 
           <div className="mt-4 grid gap-6 lg:grid-cols-2">
@@ -455,7 +455,7 @@ export default function GuidePage() {
               <div className="flex items-center gap-2">
                 <Terminal className="h-5 w-5 text-emerald-600" />
                 <h3 className="font-display text-lg font-bold text-slate-950">
-                  1. Install &amp; Run All 10 Chaos Experiments Locally
+                  1. Install &amp; Run All 12 Chaos Experiments Locally
                 </h3>
               </div>
               <GuideCopyCode
