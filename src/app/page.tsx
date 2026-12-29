@@ -44,9 +44,11 @@ export default function HomePage() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            UACRF goes beyond monitoring dashboards and static DR docs—continuously proving
-            cross-cloud failover independence, gating recovery behind automatic rollback, and
-            delivering audit-ready proof in one control plane.
+            UACRF unifies <strong>operational resilience</strong> and{" "}
+            <strong>executable governance</strong> in one out-of-band control plane—proving
+            9-domain cross-cloud failover independence, gating recovery behind OPA policy and
+            8-layer automatic rollback, and sealing WORM/OSCAL proof alongside your existing
+            observability and GRC stack.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">

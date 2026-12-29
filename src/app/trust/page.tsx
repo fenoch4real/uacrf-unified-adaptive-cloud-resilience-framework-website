@@ -18,8 +18,11 @@ export default function TrustCenterPage() {
                 Zero-trust isolation, verified receipts, and transparent compliance proof.
               </h1>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Engineered for regulated financial, healthcare, and cloud teams—every security claim
-                is backed by verifiable technical controls rather than manual screenshots.
+                Engineered for regulated financial, healthcare, government, and critical-infra
+                teams—UACRF sits underneath your existing GRC tools (ServiceNow GRC, Vanta, Drata)
+                and OpenTelemetry pipelines as the runtime enforcement and{" "}
+                <strong>OSCAL 1.1.2 / WORM</strong> proof layer across all 13 frameworks (powered by
+                patents P1–P7).
               </p>
             </div>
 
