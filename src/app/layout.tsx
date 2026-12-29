@@ -4,9 +4,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavbar } from "@/components/SiteNavbar";
 
 export const metadata: Metadata = {
-  title: "UACRF — Operational Resilience & Executable Governance Control Plane",
+  title: "UACRF — Unified Adaptive Cloud Resilience Framework",
   description:
-    "Unified operational resilience and executable governance for multi-cloud and AI workloads: prove 9-axis failover independence, enforce policy-gated two-person recovery with 8-layer auto-rollback, and seal OSCAL 1.1.2 / WORM compliance proof.",
+    "An independent operational resilience and executable governance control plane for multi-cloud and AI workloads: prove 9-axis failover independence, enforce policy-gated two-person recovery with 8-layer auto-rollback, and seal OSCAL 1.1.2 / WORM compliance proof.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
