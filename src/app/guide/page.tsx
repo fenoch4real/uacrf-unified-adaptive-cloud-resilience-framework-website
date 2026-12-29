@@ -338,7 +338,7 @@ export default function GuidePage() {
                 code={`docker compose up -d postgres neo4j neo4j-init redpanda \\\n  minio minio-init keycloak opa temporal otel-collector`}
               />
               <GuideCopyCode
-                label="Step 2 · Boot Full Live UACRF Stack (Capabilities S01–S14 + Gateway :8080, Portal :8081, Workbench :8490)"
+                label="Step 2 · Boot Full Live UACRF Stack (Capabilities S01–S14 + Unified Portal & Gateway :8080, Workbench :8490)"
                 code={`docker compose --profile uacrf up -d --build\n# Local / non-prod evaluation only; production deploys via Helm (Option B)`}
               />
               <GuideCopyCode
@@ -373,7 +373,7 @@ export default function GuidePage() {
 
           <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
             <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
-              Day-1 Portal Operator Workflow (:8081)
+              Day-1 Portal Operator Workflow (:8080)
             </p>
             <h3 className="font-display mt-1 text-xl font-bold text-slate-950">
               From blank sandbox to evaluated Multi-Service Fleet Heatmap (zero synthetic defaults)
