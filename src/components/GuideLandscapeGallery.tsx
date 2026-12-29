@@ -35,7 +35,7 @@ const PLATES: LandscapePlate[] = [
   {
     id: "control-plane",
     tab: "2. Control Plane Architecture",
-    eyebrow: "Spring Modulith Architecture · 9 Maven Modules (Core + 3 Isolated Pods + 3 Libs)",
+    eyebrow: "Spring Modulith Architecture · 8 Child Modules (Core + Edge + 3 Pods + 3 Libs)",
     title: "Spring Modulith & Trust-Boundary Control Plane Blueprint",
     image: "/images/uacrf-control-plane-blueprint.svg",
     alt: "UACRF Spring Modulith and Trust-Boundary Control Plane Blueprint",
