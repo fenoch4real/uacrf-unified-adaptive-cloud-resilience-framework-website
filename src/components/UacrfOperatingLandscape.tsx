@@ -138,7 +138,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
       "Requires independent dual-party approval for high-impact failovers and model fallbacks",
       "Issues short-lived, single-use authorization tokens with zero credential expansion",
     ],
-    platformMapping: "Policy Service (OPA Rego) + Identity Service (Keycloak OIDC)",
+    platformMapping: "control-core (Policy module + OPA Rego) + Keycloak OIDC",
     scopeNote:
       "Policy guardrails and dual-approval workflows run natively inside the UACRF control plane.",
   },
@@ -172,7 +172,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
       "Platform & Operations: Kubernetes scheduling, service meshes, GitOps pipelines, and incident response",
       "Infrastructure: multi-region compute, storage replication, networking, and DNS traffic shifting",
     ],
-    platformMapping: "Unified Dependency Graph across 10 canonical resource families",
+    platformMapping: "Unified Neo4j Dependency Graph (58 labels / 55 relationships across 10 domain groups)",
     scopeNote:
       "Governance and compliance oversight wraps all three operational layers continuously.",
   },
@@ -189,7 +189,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
       "Generates live OSCAL 1.1.2 exports and signed Auditor Room verification links",
       "Dispatches HMAC-SHA256 signed CloudEvents webhooks to downstream ITSM and SIEM tools",
     ],
-    platformMapping: "Evidence Service + Reporting Service + Outbox Event Stream",
+    platformMapping: "control-core (Evidence + Reporting modules) + Outbox Stream",
     scopeNote:
       "Technical evidence assembly runs continuously; formal third-party audit sign-off remains a customer governance step.",
   },
@@ -206,7 +206,7 @@ const NODE_SPECS: Record<LandscapeNodeId, NodeSpec> = {
       "AdaptationLifecycleService enforces dual-approval (proposer != reviewer) on every proposal",
       "Retrains Keras 3 + Ray ML risk estimators offline behind dual feature toggles",
     ],
-    platformMapping: "Knowledge Service + AdaptationLifecycleService + ML Trainer",
+    platformMapping: "control-core (Knowledge + AdaptationLifecycleService) + ML Trainer",
     scopeNote:
       "Adaptive changes require explicit human separation-of-duties approval rather than silent self-modification.",
   },
@@ -469,7 +469,7 @@ export function UacrfOperatingLandscape() {
                 UACRF Framework Boundary
               </span>
               <span className="text-[11px] font-medium text-slate-500">
-                Out-of-Band Multi-Cloud Control Plane
+                Independent Multi-Cloud Control Plane
               </span>
             </div>
 
