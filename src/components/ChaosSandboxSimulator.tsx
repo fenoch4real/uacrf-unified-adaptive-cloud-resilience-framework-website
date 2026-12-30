@@ -1007,7 +1007,7 @@ export function ChaosSandboxSimulator() {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
                 <span>
-                  Browser Simulation models UACRF&apos;s deterministic gates safely with zero containers. For Live UACRF API checks (<code className="font-mono">:8080</code>), launch the local Python Workbench via <code className="font-mono">docker compose --profile uacrf up</code>.
+                  Browser Simulation models UACRF&apos;s deterministic gates safely with zero containers. For live UACRF API checks (<code className="font-mono">:8080</code>), toggleable 12-surface telemetry streaming, and the interactive <strong>Quick Guide</strong> drawer, launch the local Python Workbench via <code className="font-mono">docker compose --profile uacrf up</code>.
                 </span>
               </div>
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-700">

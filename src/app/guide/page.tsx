@@ -414,9 +414,9 @@ export default function GuidePage() {
                 </p>
               </li>
               <li className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-                <div className="font-semibold text-slate-950">5. Evaluate Fleet &amp; CI Gate</div>
+                <div className="font-semibold text-slate-950">5. Evaluate Fleet, Propose &amp; CI Gate</div>
                 <p className="mt-1 text-xs leading-relaxed">
-                  Inspect <code className="font-mono-code">/control</code> Heatmap (<code className="font-mono-code">UNKNOWN</code> until evaluated), click Focus/Evaluate, and enable incident freezes or CI SPOF blocks in <code className="font-mono-code">/settings/webhooks</code>.
+                  Inspect <code className="font-mono-code">/control</code> Heatmap (<code className="font-mono-code">UNKNOWN</code> until evaluated), propose bounded fixes into <code className="font-mono-code">/control/approvals</code>, verify single-use JWS custody in <code className="font-mono-code">/recover</code>, and open <code className="font-mono-code">/help</code> anytime.
                 </p>
               </li>
             </ol>
@@ -453,10 +453,13 @@ export default function GuidePage() {
           <ChaosSandboxSimulator />
 
           <p className="mt-8 text-xs font-medium text-slate-500">
-            Prefer running the real FastAPI &amp; Chaos Toolkit harness locally? Launch the standalone interactive workbench on{" "}
+            Prefer running the real FastAPI &amp; Chaos Toolkit harness locally? Launch the interactive workbench on{" "}
             <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800">
               http://127.0.0.1:8490
             </code>{" "}
+            (complete with its built-in <strong>Quick Guide</strong> drawer and toggleable{" "}
+            <strong>12-Surface Live Telemetry Stream Simulator</strong> across AWS, GCP, Azure, OCI,
+            Inventory, Correlation, OTel OTLP, Prometheus, Datadog, PagerDuty v3, Traversal AI-SRE, and S05 Control)
             or execute all 12 verification experiments via the commands below:
           </p>
 
