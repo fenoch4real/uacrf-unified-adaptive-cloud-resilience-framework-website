@@ -157,6 +157,16 @@ const CASE_STUDY_CARDS = [
     proves:
       "Models store-front -> order-service -> Cosmos DB + Service Bus + Azure OpenAI: verifies CRITICAL RU throttling detection and mid-approval graph-widening 409 rejection before cutover.",
   },
+  {
+    key: "oci-cloud",
+    badge: "Case 4 · Oracle Cloud",
+    badgeClass: "border-orange-200 bg-orange-50 text-orange-800",
+    title: "OCI Enterprise Cloud Native",
+    repo: "oracle-samples/oci-cloud-native-sandbox",
+    cmd: "infra/chaos/.venv/bin/python infra/chaos/run_sandbox.py --case-study oci-cloud",
+    proves:
+      "Models oke-api-gateway -> oci-orders-svc -> Autonomous DB + OCI Streaming + OCI Vault KMS: verifies shared KMS OCID and single-region coupling detection alongside P1/OSCAL evidence.",
+  },
 ];
 
 export default function GuidePage() {
@@ -321,7 +331,7 @@ export default function GuidePage() {
                 </h3>
               </div>
               <p className="text-sm leading-relaxed text-slate-600">
-                Boot PostgreSQL 17 (12 isolated service databases with RLS), Neo4j 5.26,
+                Boot PostgreSQL 17 (4 isolated databases across 12 RLS-enforced schemas), Neo4j 5.26,
                 Redpanda/Kafka, LocalStack S3 Object Lock (via{" "}
                 <code className="font-mono-code rounded bg-slate-100 px-1 py-0.5 text-xs">
                   minio
@@ -357,7 +367,7 @@ export default function GuidePage() {
               <p className="text-sm leading-relaxed text-slate-600">
                 Helm defaults enable Istio <strong>STRICT mTLS</strong>, default-deny{" "}
                 <strong>NetworkPolicy</strong>, zero-assumption{" "}
-                <strong>OPA 1.0.0 localhost sidecars</strong> on the Policy Service, and{" "}
+                <strong>OPA 1.0.0 localhost sidecar</strong> on the <code className="font-mono-code rounded bg-slate-100 px-1 py-0.5 text-xs">uacrf-control-core</code> pod, and{" "}
                 <strong>Keycloak PKCE OIDC</strong> on the Operations Portal.
               </p>
               <GuideCopyCode

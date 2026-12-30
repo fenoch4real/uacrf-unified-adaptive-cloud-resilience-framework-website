@@ -58,7 +58,7 @@ const PLATES: LandscapePlate[] = [
     summary:
       "Illustrates how Keycloak PKCE + Cloud HSM/Vault protect the private Kubernetes cluster (Istio STRICT mTLS + default-deny NetworkPolicy) while strictly isolating Read-Only Discovery from Single-Use Recovery Action roles across all 4 clouds.",
     highlights: [
-      "Policy Service runs with a 127.0.0.1:8181 OPA sidecar configured for strict zero-assumption enforcement.",
+      "control-core (Policy module) runs with a 127.0.0.1:8181 OPA sidecar configured for strict zero-assumption enforcement.",
       "Read-only discovery credentials can never mutate customer workloads.",
       "Recovery execution identities require a fresh single-use RS256 authorization nonce tied to graph revision.",
     ],

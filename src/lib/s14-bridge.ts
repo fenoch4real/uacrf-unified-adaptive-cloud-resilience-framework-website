@@ -88,9 +88,9 @@ export async function promoteRequestToS14(req: IntakeRequestRecord): Promise<S14
     if (bearer) {
       headers.Authorization = `Bearer ${bearer}`;
     } else if (process.env.NODE_ENV !== "production" || isLoopbackBase) {
-      headers["X-Dev-Tenant-Id"] = tenantId;
-      headers["X-Dev-Actor-Id"] = "33333333-3333-7333-8333-333333333303";
-      headers["X-Dev-Roles"] = "PLATFORM_ADMIN,OWNER,APPROVER,SRE";
+      headers["X-UACRF-Tenant-Id"] = tenantId;
+      headers["X-UACRF-Environment-Id"] = environmentId;
+      headers["X-UACRF-Actor-Id"] = "33333333-3333-7333-8333-333333333303";
     }
 
     const controller = new AbortController();

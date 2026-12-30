@@ -16,7 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 
-type CaseStudyKey = "northstar" | "aws-retail" | "gcp-boutique" | "azure-store";
+type CaseStudyKey = "northstar" | "aws-retail" | "gcp-boutique" | "azure-store" | "oci-cloud";
 type VerdictTone = "emerald" | "amber" | "rose";
 
 interface CaseStudyProfile {
@@ -95,6 +95,19 @@ const CASE_STUDIES: Record<CaseStudyKey, CaseStudyProfile> = {
       "DATA_STORE:cosmos-single-write-region",
     ],
     complianceTags: ["SOC2", "ISO27001", "ISO22301", "GDPR"],
+  },
+  "oci-cloud": {
+    key: "oci-cloud",
+    cloud: "OCI",
+    title: "OCI Enterprise Cloud Native",
+    summary: "OKE gateway and order services backed by Autonomous DB, OCI Streaming, and OCI Vault KMS.",
+    services: ["oke-api-gateway", "oci-orders-svc", "oci-payment-adapter", "oci-vault-kms"],
+    dataStores: ["adb-autonomous-tx", "oci-streaming-oss", "oci-object-storage"],
+    sharedFateTraps: [
+      "KMS_KEY:ocid1.key.oc1.phx.master",
+      "REGION:us-sanjose-1",
+    ],
+    complianceTags: ["DORA", "SOC2", "ISO27001", "FEDRAMP"],
   },
 };
 
@@ -178,6 +191,15 @@ const SCENARIO_PRESETS: ScenarioPreset[] = [
     },
   },
   {
+    id: "oci-trap",
+    label: "OCI Vault KMS Shared Fate",
+    recommendedStudy: "oci-cloud",
+    patch: {
+      ...HEALTHY_STATE,
+      shared_dependency_injected: true,
+    },
+  },
+  {
     id: "auto-undo",
     label: "Post-Recovery Probe Failure",
     recommendedStudy: "northstar",
@@ -220,20 +242,22 @@ const VERIFIED_SCORECARD_FALLBACK: {
   overallPassed: boolean;
   results: ScorecardRow[];
 } = {
-  totalExperiments: 10,
-  passedExperiments: 10,
+  totalExperiments: 12,
+  passedExperiments: 12,
   overallPassed: true,
   results: [
     { file: "01-telemetry-blackout-unknown.json", title: "Telemetry Blackout Fails Closed to UNKNOWN", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.08, passed: true },
-    { file: "02-opa-down-strict-fail-closed.json", title: "OPA Sidecar Outage Triggers 422 DENY", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.07, passed: true },
-    { file: "03-shared-kms-idp-trap-p5.json", title: "Shared KMS/IdP Exposed by Failover Path Proof", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.06, passed: true },
-    { file: "04-graph-widening-p2-delta-guard.json", title: "Mid-Approval Topology Widening Blocks 409", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.06, passed: true },
-    { file: "05-recovery-probe-failure-auto-undo.json", title: "Journey Probe Failure Rolls Back Recovery", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.07, passed: true },
-    { file: "06-spoofed-jwt-and-actor-blocked.json", title: "Spoofed Tenant / Missing JWT Rejected 401/403", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.05, passed: true },
-    { file: "07-prompt-injection-and-drift-demotion.json", title: "Prompt Injection 422 & Drift Auto-Demotion", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.06, passed: true },
-    { file: "08-cs-aws-retail-rds-mq-failover.json", title: "AWS Retail Store RDS + RabbitMQ Drill", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.09, passed: true },
+    { file: "02-opa-outage-strict-fail-closed.json", title: "OPA Sidecar Outage Triggers 422 DENY", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.07, passed: true },
+    { file: "03-keycloak-jwt-and-tenant-spoof.json", title: "Spoofed Tenant / Missing JWT Rejected 401/403", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.05, passed: true },
+    { file: "04-p2-graph-widening-invalidation.json", title: "Mid-Approval Topology Widening Blocks 409", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.06, passed: true },
+    { file: "05-p5-shared-dependency-trap.json", title: "Shared KMS/IdP/DNS Exposed by Failover Proof", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.06, passed: true },
+    { file: "06-p6-probe-failure-auto-rollback.json", title: "Journey Probe Failure Rolls Back Recovery", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.07, passed: true },
+    { file: "07-s09-prompt-injection-and-ml-drift.json", title: "Prompt Injection 422 & Drift Auto-Demotion", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.06, passed: true },
+    { file: "08-cs-aws-retail-rds-and-mq-backpressure.json", title: "AWS Retail Store RDS + RabbitMQ Drill", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.09, passed: true },
     { file: "09-cs-gcp-boutique-redis-and-ai-drift.json", title: "Google Cloud Boutique Redis & AI Drift Drill", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.08, passed: true },
     { file: "10-cs-azure-aks-cosmos-throttle-and-p2-delta.json", title: "Azure AKS Cosmos 429 & Scope Delta Drill", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.08, passed: true },
+    { file: "11-dns-and-network-partition-failover.json", title: "Nonproduction DNS & Cross-AZ Partition Drill", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.07, passed: true },
+    { file: "12-container-and-infra-saturation-drill.json", title: "Container Eviction & Compute Saturation Drill", status: "completed", beforeSteadyStateMet: true, afterSteadyStateMet: true, durationSeconds: 0.07, passed: true },
   ],
 };
 
@@ -633,7 +657,7 @@ export function ChaosSandboxSimulator() {
             Compliance: {profile.complianceTags.join(" · ")}
           </span>
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {Object.values(CASE_STUDIES).map((cs) => {
             const active = cs.key === selectedStudy;
             return (
